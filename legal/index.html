@@ -83,7 +83,7 @@
   <div class="container">
     <div class="eyebrow">Legal</div>
     <h1>Imprint, privacy &amp; terms.</h1>
-    <p class="updated">Last updated: 4 November 2026 . Version 1.1</p>
+    <p class="updated">Last updated: 12 December 2026 . Version 1.2</p>
 
     <div class="toc">
       <h3>Contents</h3>
@@ -134,7 +134,7 @@
     <p>When you submit an audit request, an internal notification containing your name, email address, domain and any notes you provided is posted to our private operations channel on Slack so we can respond quickly. Slack and Google act as sub-processors under the safeguards listed in section 7.1. We do not use your contact details for advertising and we do not add you to any mailing list.</p>
 
     <h3>2.4 Retention</h3>
-    <p>Contact and audit-request emails: retained for the duration of the working relationship plus the statutory accounting period (5 years under Danish Bogføringsloven) where they form part of accounting records; otherwise deleted when no longer needed. Raw crawl data from one-off audits is deleted within 30 days of report delivery. Audit outputs and append-only audit-log entries are retained for the duration of the customer contract and up to 12 months thereafter. Forwarded email copies in the operator mailbox follow the same retention as contact emails. Database snapshots used for disaster recovery are rotated on a short cycle; data erased on request disappears from snapshots as they rotate out. Article 17 erasure requests are honoured within 30 days unless overridden by a legal obligation.</p>
+    <p>Contact and audit-request emails: retained for the duration of the working relationship plus the statutory accounting period (5 years under Danish Bogføringsloven) where they form part of accounting records; otherwise deleted when no longer needed. Raw crawl data from one-off audits is deleted within 30 days of report delivery. Audit outputs and audit-log entries are retained for the duration of the customer contract and up to 12 months thereafter. Forwarded email copies in the operator mailbox follow the same retention as contact emails. Database snapshots used for disaster recovery are rotated on a short cycle; data erased on request disappears from snapshots as they rotate out. Article 17 erasure requests are honoured within 30 days unless overridden by a legal obligation.</p>
 
     <h3>2.5 Your rights (GDPR Art. 15-22)</h3>
     <p>You have the right to access, rectify, erase, restrict, port, and object to processing of your personal data. To exercise these rights, email <a href="mailto:hello@citetome.com">hello@citetome.com</a>. We respond within 30 days as required by Art. 12(3).</p>
@@ -153,7 +153,7 @@
     <p>By using citetome.com or the api.citetome.com service, you agree to the following terms. These terms are governed by Danish law. Disputes are resolved by the courts of Copenhagen, Denmark, with the consumer's right of forum under Brussels Ia Regulation Art. 18 preserved where applicable.</p>
 
     <h3>4.1 Service description</h3>
-    <p>Citetome provides Answer-Engine Optimisation (AEO) and Generative-Engine Optimisation (GEO) auditing and governance for websites. The service produces audit reports, generates remediation proposals, and maintains an append-only audit log of approved changes.</p>
+    <p>Citetome provides Answer-Engine Optimisation (AEO) and Generative-Engine Optimisation (GEO) auditing and governance for websites. The service produces audit reports, generates remediation proposals, and keeps an audit log of approvals and rejections.</p>
 
     <h3>4.2 Acceptable use</h3>
     <ul>
@@ -174,9 +174,8 @@
     <h2 id="pact">05 . Governance pact</h2>
     <p>Every site enrolled in a managed plan signs the Citetome Governance Pact. The pact specifies:</p>
     <ul>
-      <li>That every change is proposed before it is applied, with a diff preview.</li>
-      <li>That the site owner retains a one-click reversal right for 30 days after any approved change.</li>
-      <li>That every action (proposal, approval, rejection, reversal) is written to an append-only audit log addressable from <code>api.citetome.com/governance</code>.</li>
+      <li>That every change is proposed to the site owner and applied only after the owner approves it.</li>
+      <li>That every action (proposal, approval, rejection) is recorded in an audit log.</li>
       <li>That tombstone-style deletion is supported, in line with GDPR Art. 17 and the EU AI Act transparency obligations applicable from August 2026.</li>
     </ul>
 

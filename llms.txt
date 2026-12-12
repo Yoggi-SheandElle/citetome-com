@@ -16,8 +16,18 @@ Operated by Yossra Benzad, Copenhagen, Denmark. Live product: https://api.citeto
 
 - [Customer dashboard](https://api.citetome.com/customer): per-tenant view
 - [Governance posture](https://api.citetome.com/governance): public governance state
-- [Entity record](https://api.citetome.com/kg/sitemap.xml): public identifiers and first-party facts
-- [Machine-readable directory](https://api.citetome.com/llms.txt): optional documentation endpoint
+
+## What the review covers
+
+- Fact and evidence ledger: each business fact stored with its sources; the owner approves, rejects or corrects it; conflicts flagged; duplicate records merged with undo
+- Business passport: an approved Schema.org JSON-LD summary the owner can publish
+- Products and prices: completeness and machine-readability of product, price, availability and hours data
+- Google Search Console data, used with the owner's access
+- Off-site presence: consistency of the business on outside listings and sources
+- Multilingual setup: hreflang, language variants and translated facts in EN, FR, AR and DA
+- Agent readiness: reported as findings, not a score
+- Site history from archived snapshots
+- Change alerts with owner-set limits, monthly human-reviewed reports and opportunity briefs
 
 ## Notes
 

@@ -950,6 +950,59 @@
           <p>Budgetter pr. kilde med 10 points tolerance. Dagligt delta. budget_breach- / regression- / streak_recovery-hændelser. Idempotent dedup pr. periode. Webhook-levering er på vej.</p>
         </div>
       </div>
+      <!-- review coverage: checks the product runs today -->
+      <div class="section-head reveal" id="coverage" style="margin-top:72px;">
+        <span class="eyebrow">Hvad gennemgangen dækker</span>
+        <h2>Tjekkene bag hver anbefaling</h2>
+        <p>Det er de tjek, Citetome kører i dag. En strateg gennemgår resultaterne, før noget bliver til en anbefaling, og intet ændres på dit website uden din godkendelse.</p>
+      </div>
+      <div class="reveal" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:16px;margin-top:24px;">
+          <div style="padding:22px;background:var(--bone);border:1px solid var(--rule);border-radius:12px;">
+            <div style="font-family:var(--mono);font-size:10px;letter-spacing:1.5px;color:var(--ink-mid);margin-bottom:8px;">01</div>
+            <h3 style="font-size:18px;margin-bottom:6px;">Register over fakta og dokumentation</h3>
+            <p style="font-size:13px;color:var(--ink-mid);margin:0;">Hvert faktum om din virksomhed gemmes med sine kilder. Du godkender, afviser eller retter det. Modstridende fakta markeres, og dubletter kan slås sammen og sammenlægningen fortrydes.</p>
+          </div>
+          <div style="padding:22px;background:var(--bone);border:1px solid var(--rule);border-radius:12px;">
+            <div style="font-family:var(--mono);font-size:10px;letter-spacing:1.5px;color:var(--ink-mid);margin-bottom:8px;">02</div>
+            <h3 style="font-size:18px;margin-bottom:6px;">Virksomhedspas</h3>
+            <p style="font-size:13px;color:var(--ink-mid);margin:0;">Et godkendt, struktureret resumé af din virksomhed (Schema.org JSON-LD), som du kan offentliggøre på dit eget website.</p>
+          </div>
+          <div style="padding:22px;background:var(--bone);border:1px solid var(--rule);border-radius:12px;">
+            <div style="font-family:var(--mono);font-size:10px;letter-spacing:1.5px;color:var(--ink-mid);margin-bottom:8px;">03</div>
+            <h3 style="font-size:18px;margin-bottom:6px;">Produkter og priser</h3>
+            <p style="font-size:13px;color:var(--ink-mid);margin:0;">Tjekker, om oplysninger om produkter, priser, lagerstatus og åbningstider er komplette og maskinlæsbare.</p>
+          </div>
+          <div style="padding:22px;background:var(--bone);border:1px solid var(--rule);border-radius:12px;">
+            <div style="font-family:var(--mono);font-size:10px;letter-spacing:1.5px;color:var(--ink-mid);margin-bottom:8px;">04</div>
+            <h3 style="font-size:18px;margin-bottom:6px;">Search Console-data</h3>
+            <p style="font-size:13px;color:var(--ink-mid);margin:0;">Med din adgang bruger vi data fra Google Search Console til at finde sider og søgninger med plads til vækst.</p>
+          </div>
+          <div style="padding:22px;background:var(--bone);border:1px solid var(--rule);border-radius:12px;">
+            <div style="font-family:var(--mono);font-size:10px;letter-spacing:1.5px;color:var(--ink-mid);margin-bottom:8px;">05</div>
+            <h3 style="font-size:18px;margin-bottom:6px;">Tilstedeværelse uden for sitet</h3>
+            <p style="font-size:13px;color:var(--ink-mid);margin:0;">Tjekker, hvor ensartet din virksomhed beskrives i opslagsværker og kilder uden for dit eget website.</p>
+          </div>
+          <div style="padding:22px;background:var(--bone);border:1px solid var(--rule);border-radius:12px;">
+            <div style="font-family:var(--mono);font-size:10px;letter-spacing:1.5px;color:var(--ink-mid);margin-bottom:8px;">06</div>
+            <h3 style="font-size:18px;margin-bottom:6px;">Flersproget opsætning</h3>
+            <p style="font-size:13px;color:var(--ink-mid);margin:0;">Hreflang, sprogversioner og oversatte fakta tjekket på engelsk, fransk, arabisk og dansk.</p>
+          </div>
+          <div style="padding:22px;background:var(--bone);border:1px solid var(--rule);border-radius:12px;">
+            <div style="font-family:var(--mono);font-size:10px;letter-spacing:1.5px;color:var(--ink-mid);margin-bottom:8px;">07</div>
+            <h3 style="font-size:18px;margin-bottom:6px;">Klar til AI-agenter</h3>
+            <p style="font-size:13px;color:var(--ink-mid);margin:0;">Tjekker, om en AI-agent kan finde det, den skal bruge for at handle for en kunde, fx booke eller købe. Rapporteres som fund, ikke som en score.</p>
+          </div>
+          <div style="padding:22px;background:var(--bone);border:1px solid var(--rule);border-radius:12px;">
+            <div style="font-family:var(--mono);font-size:10px;letter-spacing:1.5px;color:var(--ink-mid);margin-bottom:8px;">08</div>
+            <h3 style="font-size:18px;margin-bottom:6px;">Sitehistorik</h3>
+            <p style="font-size:13px;color:var(--ink-mid);margin:0;">Arkiverede øjebliksbilleder viser, hvornår vigtige sider eller fakta ændrede sig, så en tilbagegang kan spores.</p>
+          </div>
+          <div style="padding:22px;background:var(--bone);border:1px solid var(--rule);border-radius:12px;">
+            <div style="font-family:var(--mono);font-size:10px;letter-spacing:1.5px;color:var(--ink-mid);margin-bottom:8px;">09</div>
+            <h3 style="font-size:18px;margin-bottom:6px;">Alarmer og månedsrapporter</h3>
+            <p style="font-size:13px;color:var(--ink-mid);margin:0;">Ændringsalarmer med grænser, du selv sætter, en månedlig rapport gennemgået af et menneske og prioriterede vækstoplæg.</p>
+          </div>
+      </div>
     </div>
   </section>
 
@@ -1110,90 +1163,6 @@
         </div>
       </div>
 
-      <!-- benchmark: Dansk AI-synlighedsindeks, juni 2026 -->
-      <div class="section-head reveal" id="benchmark" style="margin-top:72px;" hidden aria-hidden="true">
-        <span class="eyebrow">Pensioneret forskning</span>
-        <h2>Dette interne udsnit publiceres ikke som produktevidens.</h2>
-        <p>Sektionen forbliver skjult, mens metode og målegrænser genvurderes.</p>
-      </div>
-      <div class="numbers has-viz" hidden aria-hidden="true">
-        <div class="stat reveal">
-          <div class="big" data-target="38">38</div>
-          <div class="label">Danske SMV-sites auditeret</div>
-        </div>
-        <div class="stat reveal d1">
-          <div class="big" data-target="83">83<small>/100</small></div>
-          <div class="label">Arkiveret mål</div>
-        </div>
-        <div class="stat reveal d2">
-          <div class="big" data-target="48">48<small>/100</small></div>
-          <div class="label">Arkiveret mål</div>
-        </div>
-        <div class="stat reveal d3">
-          <div class="big" data-target="0">0<small>/38</small></div>
-          <div class="label">Publicerer strukturerede priser</div>
-        </div>
-      </div>
-
-      <div class="bench-viz reveal" hidden aria-hidden="true">
-        <figure class="bench-card bench-chart">
-          <figcaption>
-            <span class="cap">Gennemsnitsscore pr. branche · 0-100</span>
-            <span class="bench-legend"><span><i class="sw-vis"></i>AI-synlighed</span><span><i class="sw-agent"></i>Agent-parathed</span></span>
-          </figcaption>
-          <svg viewBox="0 0 560 330" role="img" aria-label="Pensioneret intern forskningsvisualisering">
-            <line class="grid" x1="315" y1="8" x2="315" y2="296"/>
-            <line class="grid" x1="520" y1="8" x2="520" y2="296"/>
-            <line class="axis" x1="110" y1="8" x2="110" y2="296"/>
-            <text class="tick" x="110" y="312" text-anchor="middle">0</text>
-            <text class="tick" x="315" y="312" text-anchor="middle">50</text>
-            <text class="tick" x="520" y="312" text-anchor="middle">100</text>
-
-            <text class="vlabel" x="100" y="36" text-anchor="end">HÅNDVÆRK</text>
-            <rect x="110" y="16" width="353" height="14" rx="4" fill="#8E6F44"/>
-            <text class="val" x="471" y="28">86</text>
-            <rect x="110" y="32" width="172" height="14" rx="4" fill="#2F5D43"/>
-            <text class="val" x="290" y="44">42</text>
-
-            <text class="vlabel" x="100" y="96" text-anchor="end">DETAIL</text>
-            <rect x="110" y="76" width="349" height="14" rx="4" fill="#8E6F44"/>
-            <text class="val" x="467" y="88">85</text>
-            <rect x="110" y="92" width="217" height="14" rx="4" fill="#2F5D43"/>
-            <text class="val" x="335" y="104">53</text>
-
-            <text class="vlabel" x="100" y="156" text-anchor="end">SUNDHED</text>
-            <rect x="110" y="136" width="340" height="14" rx="4" fill="#8E6F44"/>
-            <text class="val" x="458" y="148">83</text>
-            <rect x="110" y="152" width="213" height="14" rx="4" fill="#2F5D43"/>
-            <text class="val" x="331" y="164">52</text>
-
-            <text class="vlabel" x="100" y="216" text-anchor="end">B2B-SERVICE</text>
-            <rect x="110" y="196" width="336" height="14" rx="4" fill="#8E6F44"/>
-            <text class="val" x="454" y="208">82</text>
-            <rect x="110" y="212" width="180" height="14" rx="4" fill="#2F5D43"/>
-            <text class="val" x="298" y="224">44</text>
-
-            <text class="vlabel" x="100" y="276" text-anchor="end">RESTAURANTER</text>
-            <rect x="110" y="256" width="332" height="14" rx="4" fill="#8E6F44"/>
-            <text class="val" x="450" y="268">81</text>
-            <rect x="110" y="272" width="201" height="14" rx="4" fill="#2F5D43"/>
-            <text class="val" x="319" y="284">49</text>
-          </svg>
-        </figure>
-        <figure class="bench-card bench-dots">
-          <figcaption><span class="cap">Maskinlæsbare priser, lagerstatus eller åbningstider</span></figcaption>
-          <div class="dots-zero">Arkiveret</div>
-          <svg viewBox="0 0 240 100" role="img" aria-label="38 tomme cirkler: ikke ét af de 38 auditerede sites publicerer strukturerede priser, lagerstatus eller åbningstider, en AI-agent kan handle på." style="margin-top:16px; max-width:260px;">
-            <g fill="none" stroke="#8A8377" stroke-width="1.5">
-              <circle cx="12" cy="12" r="8"/><circle cx="36" cy="12" r="8"/><circle cx="60" cy="12" r="8"/><circle cx="84" cy="12" r="8"/><circle cx="108" cy="12" r="8"/><circle cx="132" cy="12" r="8"/><circle cx="156" cy="12" r="8"/><circle cx="180" cy="12" r="8"/><circle cx="204" cy="12" r="8"/><circle cx="228" cy="12" r="8"/>
-              <circle cx="12" cy="36" r="8"/><circle cx="36" cy="36" r="8"/><circle cx="60" cy="36" r="8"/><circle cx="84" cy="36" r="8"/><circle cx="108" cy="36" r="8"/><circle cx="132" cy="36" r="8"/><circle cx="156" cy="36" r="8"/><circle cx="180" cy="36" r="8"/><circle cx="204" cy="36" r="8"/><circle cx="228" cy="36" r="8"/>
-              <circle cx="12" cy="60" r="8"/><circle cx="36" cy="60" r="8"/><circle cx="60" cy="60" r="8"/><circle cx="84" cy="60" r="8"/><circle cx="108" cy="60" r="8"/><circle cx="132" cy="60" r="8"/><circle cx="156" cy="60" r="8"/><circle cx="180" cy="60" r="8"/><circle cx="204" cy="60" r="8"/><circle cx="228" cy="60" r="8"/>
-              <circle cx="12" cy="84" r="8"/><circle cx="36" cy="84" r="8"/><circle cx="60" cy="84" r="8"/><circle cx="84" cy="84" r="8"/><circle cx="108" cy="84" r="8"/><circle cx="132" cy="84" r="8"/><circle cx="156" cy="84" r="8"/><circle cx="180" cy="84" r="8"/>
-            </g>
-          </svg>
-          <p class="dots-note">Dette pensionerede interne udsnit bruges ikke som produktevidens.</p>
-        </figure>
-      </div>
     </div>
   </section>
 
@@ -1263,11 +1232,6 @@
 
       <!-- accessible public endpoints grid -->
       <div class="net-grid reveal" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:24px;">
-        <a href="https://api.citetome.com/kg/sitemap.xml" target="_blank" rel="noopener" style="display:block;padding:22px;background:var(--bone);border:1px solid var(--rule);border-radius:12px;text-decoration:none;transition:border-color 0.2s var(--ease),transform 0.2s var(--ease);">
-          <div style="font-family:var(--mono);font-size:10px;letter-spacing:1.5px;color:var(--ink-mid);margin-bottom:8px;">VIDENSGRAF</div>
-          <h3 style="font-size:18px;margin-bottom:6px;">Entitetskatalog</h3>
-          <p style="font-size:13px;color:var(--ink-mid);margin:0;">Hver kanonisk entitet, adresserbar via et stabilt @id. Den flade, AI-motorerne crawler.</p>
-        </a>
         <a href="https://api.citetome.com/governance" target="_blank" rel="noopener" style="display:block;padding:22px;background:var(--bone);border:1px solid var(--rule);border-radius:12px;text-decoration:none;">
           <div style="font-family:var(--mono);font-size:10px;letter-spacing:1.5px;color:var(--ink-mid);margin-bottom:8px;">GOVERNANCE</div>
           <h3 style="font-size:18px;margin-bottom:6px;">Status &amp; revisionslog</h3>
@@ -1282,11 +1246,6 @@
           <div style="font-family:var(--mono);font-size:10px;letter-spacing:1.5px;color:var(--ink-mid);margin-bottom:8px;">ARBEJDSRUM</div>
           <h3 style="font-size:18px;margin-bottom:6px;">Kundeportal</h3>
           <p style="font-size:13px;color:var(--ink-mid);margin:0;">Dine audits, advarsler og evidens for crawl-forståelse ét sted. Log ind med det tenant-id og den læsenøgle, vi har sendt dig.</p>
-        </a>
-        <a href="https://api.citetome.com/llms.txt" target="_blank" rel="noopener" style="display:block;padding:22px;background:var(--bone);border:1px solid var(--rule);border-radius:12px;text-decoration:none;">
-          <div style="font-family:var(--mono);font-size:10px;letter-spacing:1.5px;color:var(--ink-mid);margin-bottom:8px;">AI . TXT</div>
-          <h3 style="font-size:18px;margin-bottom:6px;">LLMs-register</h3>
-          <p style="font-size:13px;color:var(--ink-mid);margin:0;">Et valgfrit dokumentationsendepunkt. Det supplerer, men erstatter ikke, crawlbare sider og synlige strukturerede data.</p>
         </a>
       </div>
     </div>
@@ -1463,8 +1422,6 @@
           <ul>
             <li><a href="/dashboard/">Kundeportal</a></li>
             <li><a href="https://api.citetome.com/governance" target="_blank" rel="noopener">Governance-status</a></li>
-            <li><a href="https://api.citetome.com/kg/sitemap.xml" target="_blank" rel="noopener">Vidensgraf</a></li>
-            <li><a href="https://api.citetome.com/llms.txt" target="_blank" rel="noopener">LLMs-register</a></li>
             <li><a href="https://api.citetome.com/customer" target="_blank" rel="noopener" title="For eksisterende kunder">Kundekonsol</a></li>
           </ul>
         </div>

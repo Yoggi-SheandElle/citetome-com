@@ -21,7 +21,7 @@
   <link rel="alternate" hreflang="en" href="https://citetome.com/pricing/">
   <link rel="alternate" hreflang="da" href="https://citetome.com/da/pricing/">
   <link rel="alternate" hreflang="fr" href="https://citetome.com/fr/pricing/">
-  <link rel="alternate" hreflang="x-default" href="https://citetome.com/pricing/">
+  <link rel="alternate" hreflang="x-default" href="https://citetome.com/da/pricing/">
   <link rel="sitemap" type="application/xml" href="/sitemap.xml">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 
@@ -127,6 +127,18 @@
     .free-scan-cta a{display:inline-block;width:100%;padding:12px 16px;border-radius:6px;border:1px solid var(--ink);background:var(--ink);color:var(--bone);font-size:13px;font-weight:500;text-align:center;transition:all .2s var(--ease)}
     .free-scan-cta a:hover{background:transparent;color:var(--ink)}
     .free-scan-note{display:block;margin-top:10px;font-size:12px;line-height:1.5;color:var(--ink-soft);text-align:center}
+    .fixpack{margin-bottom:22px;padding:26px 28px;border:1px solid var(--rule);border-radius:14px;background:var(--bone)}
+    .fixpack h2{font-size:24px;font-weight:600;letter-spacing:-.02em;margin:0 0 8px;color:var(--ink)}
+    .fixpack > p{font-size:14px;line-height:1.6;color:var(--ink-mid);margin:0 0 18px;max-width:62ch}
+    .fixpack-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+    @media (max-width:760px){.fixpack{padding:24px 22px}.fixpack-grid{grid-template-columns:1fr}}
+    .fixpack-item{padding:18px;border:1px solid var(--rule);border-radius:10px;background:var(--paper,#FAF6EE)}
+    .fixpack-item .n{font-size:15px;font-weight:600;color:var(--ink)}
+    .fixpack-item .p{font-size:26px;font-weight:600;letter-spacing:-.02em;margin:6px 0 8px;color:var(--ink)}
+    .fixpack-item .p small{font-size:13px;font-weight:500;color:var(--ink-mid)}
+    .fixpack-item div:last-child{font-size:13px;line-height:1.55;color:var(--ink-mid)}
+    .fixpack-foot{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;margin-top:16px;font-size:13px;color:var(--ink-mid)}
+    .fixpack-foot a{display:inline-block;padding:11px 16px;border-radius:6px;background:var(--ink);color:var(--bone);font-size:13px;font-weight:500}
     @media (max-width:760px){.free-scan{grid-template-columns:1fr;gap:20px;padding:24px 22px}.free-scan-note{text-align:left}}
     .price-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:0;border:1px solid var(--rule);border-radius:14px;overflow:hidden;background:var(--rule)}
     .price-card{background:var(--bone);padding:26px 22px;display:flex;flex-direction:column;gap:12px;transition:background .25s var(--ease);position:relative}
@@ -251,7 +263,7 @@
     <div class="container">
       <span class="eyebrow">04 · Priser</span>
       <h1>Fast pris. <em>Ingen forbrugsoverraskelser.</em></h1>
-      <p class="sub">Evidensbaserede organiske vækstaudits fra <strong>EUR 500</strong> og forvaltet mulighedsovervågning fra <strong>EUR 200/måned</strong>. Fast omfang, menneskelig gennemgang og godkendt implementering. Ingen trafik, placerings- eller citeringsgarantier. Opsig når som helst. Priserne er sidst opdateret <time datetime="2026-11-04">4. november 2026</time>.</p>
+      <p class="sub">Fix pack til danske virksomheder fra <strong>2.500 kr.</strong> ekskl. moms. Evidensbaserede organiske vækstaudits fra <strong>EUR 500</strong> og forvaltet mulighedsovervågning fra <strong>EUR 200/måned</strong>. Fast omfang, menneskelig gennemgang og godkendt implementering. Ingen trafik, placerings- eller citeringsgarantier. Opsig når som helst. Priserne er sidst opdateret <time datetime="2026-11-04">4. november 2026</time>.</p>
     </div>
   </header>
 
@@ -266,6 +278,17 @@
 
   <section>
     <div class="container">
+      <div class="fixpack" id="fixpack">
+        <span class="free-scan-tag">Til danske virksomheder &middot; DKK</span>
+        <h2>Fix pack</h2>
+        <p>En lille, fast pakke, hvor vi retter de oplysninger, Google og AI-assistenter læser om jeres virksomhed. Vi måler før og efter. Priser ekskl. moms.</p>
+        <div class="fixpack-grid">
+          <div class="fixpack-item"><div class="n">Basis</div><div class="p">2.500 kr.<small></small></div><div>Virksomhedsdata som JSON-LD (adresse, telefon, åbningstider, bookinglink), metabeskrivelse, én H1 og Open Graph, tjek af robots.txt og sitemap. Filer klar til at indsætte, med vejledning til jeres CMS.</div></div>
+          <div class="fixpack-item"><div class="n">Plus</div><div class="p">4.500 kr.<small></small></div><div>Alt i Basis, plus priser, menu, behandlinger eller events som strukturerede data på op til 3 side- eller lokationssider. Vi installerer det for jer.</div></div>
+          <div class="fixpack-item"><div class="n">Opfølgning</div><div class="p">400 kr.<small>/md.</small></div><div>Månedlig genmåling, opdatering af åbningstider og priser i data, når de ændrer sig, og en kort rapport på mail.</div></div>
+        </div>
+        <div class="fixpack-foot"><span>De første 3 kunder betaler halv pris mod at vi må vise deres før- og efter-resultat.</span><a href="/da/audit/#form">Spørg om en fix pack</a></div>
+      </div>
       <div class="free-scan">
         <div>
           <span class="free-scan-tag">Start her &middot; Gratis</span>
@@ -353,7 +376,7 @@
         <div class="note">
           <div class="ix">01 · Fakturering</div>
           <h3>Faktureres i EUR.</h3>
-          <p>SEPA-bankoverførsel eller kort via Stripe. UK-kunder faktureres i EUR med momskorrekt tekst. MA-kunder faktureres i EUR; omregning til MAD er mulig på forespørgsel.</p>
+          <p>SEPA-bankoverførsel. UK-kunder faktureres i EUR med momskorrekt tekst. MA-kunder faktureres i EUR; omregning til MAD er mulig på forespørgsel.</p>
         </div>
         <div class="note">
           <div class="ix">02 · Opsigelse</div>

@@ -21,7 +21,7 @@
   <link rel="alternate" hreflang="en" href="https://citetome.com/pricing/">
   <link rel="alternate" hreflang="da" href="https://citetome.com/da/pricing/">
   <link rel="alternate" hreflang="fr" href="https://citetome.com/fr/pricing/">
-  <link rel="alternate" hreflang="x-default" href="https://citetome.com/pricing/">
+  <link rel="alternate" hreflang="x-default" href="https://citetome.com/da/pricing/">
   <link rel="sitemap" type="application/xml" href="/sitemap.xml">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 
@@ -127,6 +127,18 @@
     .free-scan-cta a{display:inline-block;width:100%;padding:12px 16px;border-radius:6px;border:1px solid var(--ink);background:var(--ink);color:var(--bone);font-size:13px;font-weight:500;text-align:center;transition:all .2s var(--ease)}
     .free-scan-cta a:hover{background:transparent;color:var(--ink)}
     .free-scan-note{display:block;margin-top:10px;font-size:12px;line-height:1.5;color:var(--ink-soft);text-align:center}
+    .fixpack{margin-bottom:22px;padding:26px 28px;border:1px solid var(--rule);border-radius:14px;background:var(--bone)}
+    .fixpack h2{font-size:24px;font-weight:600;letter-spacing:-.02em;margin:0 0 8px;color:var(--ink)}
+    .fixpack > p{font-size:14px;line-height:1.6;color:var(--ink-mid);margin:0 0 18px;max-width:62ch}
+    .fixpack-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+    @media (max-width:760px){.fixpack{padding:24px 22px}.fixpack-grid{grid-template-columns:1fr}}
+    .fixpack-item{padding:18px;border:1px solid var(--rule);border-radius:10px;background:var(--paper,#FAF6EE)}
+    .fixpack-item .n{font-size:15px;font-weight:600;color:var(--ink)}
+    .fixpack-item .p{font-size:26px;font-weight:600;letter-spacing:-.02em;margin:6px 0 8px;color:var(--ink)}
+    .fixpack-item .p small{font-size:13px;font-weight:500;color:var(--ink-mid)}
+    .fixpack-item div:last-child{font-size:13px;line-height:1.55;color:var(--ink-mid)}
+    .fixpack-foot{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;margin-top:16px;font-size:13px;color:var(--ink-mid)}
+    .fixpack-foot a{display:inline-block;padding:11px 16px;border-radius:6px;background:var(--ink);color:var(--bone);font-size:13px;font-weight:500}
     @media (max-width:760px){.free-scan{grid-template-columns:1fr;gap:20px;padding:24px 22px}.free-scan-note{text-align:left}}
     .price-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:0;border:1px solid var(--rule);border-radius:14px;overflow:hidden;background:var(--rule)}
     .price-card{background:var(--bone);padding:26px 22px;display:flex;flex-direction:column;gap:12px;transition:background .25s var(--ease);position:relative}
@@ -277,6 +289,17 @@
           <span class="free-scan-note">Les audits payants ci-dessous commencent là où le scan gratuit s'arrête.</span>
         </div>
       </div>
+      <div class="fixpack" id="fixpack">
+        <span class="free-scan-tag">Pour les entreprises danoises &middot; DKK</span>
+        <h2>Fix pack</h2>
+        <p>Un petit forfait fixe qui corrige les informations que Google et les assistants IA lisent sur votre entreprise. Mesure avant et après. Prix hors TVA (moms).</p>
+        <div class="fixpack-grid">
+          <div class="fixpack-item"><div class="n">Basis</div><div class="p">2 500 kr.<small></small></div><div>Données d'entreprise en JSON-LD (adresse, téléphone, horaires, lien de réservation), meta description, un H1 et Open Graph, vérification robots.txt et sitemap. Fichiers prêts à coller, avec un guide pour votre CMS.</div></div>
+          <div class="fixpack-item"><div class="n">Plus</div><div class="p">4 500 kr.<small></small></div><div>Tout Basis, plus prix, menu, soins ou événements en données structurées sur 3 pages de service ou d'adresse au maximum. Nous l'installons pour vous.</div></div>
+          <div class="fixpack-item"><div class="n">Suivi</div><div class="p">400 kr.<small>/mois</small></div><div>Nouvelle mesure chaque mois, mise à jour des horaires et prix dans les données, et un court rapport par e-mail.</div></div>
+        </div>
+        <div class="fixpack-foot"><span>Les 3 premiers clients paient moitié prix en échange de l'autorisation de montrer leurs résultats avant/après.</span><a href="/fr/audit/#form">Demander un fix pack</a></div>
+      </div>
       <div class="price-grid">
         <div class="price-card">
           <div class="name">Audit</div>
@@ -353,7 +376,7 @@
         <div class="note">
           <div class="ix">01 · Facturation</div>
           <h3>Facturé en EUR.</h3>
-          <p>Virement SEPA ou carte via Stripe. Clients UK facturés en EUR avec mentions TVA conformes. Clients MA facturés en EUR ; conversion MAD possible sur demande.</p>
+          <p>Virement SEPA. Clients UK facturés en EUR avec mentions TVA conformes. Clients MA facturés en EUR ; conversion MAD possible sur demande.</p>
         </div>
         <div class="note">
           <div class="ix">02 · Résiliation</div>

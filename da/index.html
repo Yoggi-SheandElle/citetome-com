@@ -65,11 +65,11 @@
         "operatingSystem": "Web",
         "provider": { "@id": "https://citetome.com/#org" },
         "offers": [
-          {"@type": "Offer", "name": "Audit", "price": "500", "priceCurrency": "EUR", "availability": "https://schema.org/InStock"},
-          {"@type": "Offer", "name": "Audit Pro", "price": "1500", "priceCurrency": "EUR", "availability": "https://schema.org/InStock"},
-          {"@type": "Offer", "name": "Managed Starter", "price": "200", "priceCurrency": "EUR", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "200", "priceCurrency": "EUR", "unitCode": "MON", "referenceQuantity": {"@type": "QuantitativeValue", "value": 1, "unitCode": "MON"}}, "availability": "https://schema.org/InStock"},
-          {"@type": "Offer", "name": "Managed Standard", "price": "500", "priceCurrency": "EUR", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "500", "priceCurrency": "EUR", "unitCode": "MON", "referenceQuantity": {"@type": "QuantitativeValue", "value": 1, "unitCode": "MON"}}, "availability": "https://schema.org/InStock"},
-          {"@type": "Offer", "name": "Managed Premium", "price": "800", "priceCurrency": "EUR", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "800", "priceCurrency": "EUR", "unitCode": "MON", "referenceQuantity": {"@type": "QuantitativeValue", "value": 1, "unitCode": "MON"}}, "availability": "https://schema.org/InStock"}
+          {"@type": "Offer", "name": "Audit", "price": "3750", "priceCurrency": "DKK", "availability": "https://schema.org/InStock"},
+          {"@type": "Offer", "name": "Audit Pro", "price": "11250", "priceCurrency": "DKK", "availability": "https://schema.org/InStock"},
+          {"@type": "Offer", "name": "Managed Starter", "price": "1500", "priceCurrency": "DKK", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "1500", "priceCurrency": "DKK", "unitCode": "MON", "referenceQuantity": {"@type": "QuantitativeValue", "value": 1, "unitCode": "MON"}}, "availability": "https://schema.org/InStock"},
+          {"@type": "Offer", "name": "Managed Standard", "price": "3750", "priceCurrency": "DKK", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "3750", "priceCurrency": "DKK", "unitCode": "MON", "referenceQuantity": {"@type": "QuantitativeValue", "value": 1, "unitCode": "MON"}}, "availability": "https://schema.org/InStock"},
+          {"@type": "Offer", "name": "Managed Premium", "price": "6000", "priceCurrency": "DKK", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "6000", "priceCurrency": "DKK", "unitCode": "MON", "referenceQuantity": {"@type": "QuantitativeValue", "value": 1, "unitCode": "MON"}}, "availability": "https://schema.org/InStock"}
         ]
       }
     ]
@@ -910,7 +910,7 @@
       <div class="section-head reveal">
         <span class="eyebrow">01 · Funktioner</span>
         <h2>Evidens først. Synlighed bagefter.</h2>
-        <p>Citetome starter med de fakta, virksomheden selv kontrollerer, registrerer evidensen og omsætter huller til ejergodkendte handlinger. Crawl-forståelse er den aktuelle beregnede komponent. Synlighed, citering og handling er eksplicit ikke målt, før kontrolleret evidens findes.</p>
+        <p>Citetome starter med de fakta, virksomheden selv kontrollerer, registrerer evidensen og omsætter huller til ejergodkendte handlinger. Crawl-forståelse er den aktuelle beregnede komponent. Agentparathed får en score fra 0 til 100. Synlighed, citering og om en agent faktisk booker eller køber, er ikke målt.</p>
       </div>
       <div class="features">
         <div class="feature reveal">
@@ -918,7 +918,7 @@
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
           </div>
           <h3>Ærligt afgrænset måling</h3>
-          <p>Den aktuelle beregnede komponent bruger understøttet førstepartsevidens for virksomhedsidentitet, kanonisk URL og beskrivelse. Synlighed, citering og agenthandling bliver ikke præsenteret som målte scorer uden de nødvendige data.</p>
+          <p>Crawl-forståelse bygger på understøttet førstepartsevidens for virksomhedsidentitet, kanonisk URL og beskrivelse. Agentparathed får en score fra 0 til 100 ud fra crawleradgang og strukturerede signaler. Synlighed, citering og om en agent faktisk handler, præsenteres ikke som målte scorer.</p>
         </div>
         <div class="feature reveal d1">
           <div class="icon">
@@ -953,7 +953,7 @@
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg>
           </div>
           <h3>Regressionsalarmer</h3>
-          <p>Budgetter pr. kilde med 10 points tolerance. Dagligt delta. budget_breach- / regression- / streak_recovery-hændelser. Idempotent dedup pr. periode. Webhook-levering er på vej.</p>
+          <p>Et minimum pr. tjek, som vi aftaler med dig. Der oprettes en alarm, når en score falder mere end 10 point under minimum eller mindst 10 point i forhold til forrige måned. Højst én alarm pr. periode.</p>
         </div>
       </div>
       <!-- review coverage: checks the product runs today -->
@@ -1110,7 +1110,7 @@
           <div class="num">03</div>
           <div>
             <h3>Audit, derefter gennemgang</h3>
-            <p>Automatiserede tjek ved hvert sweep, uden måling af citeringer, gennemgået af et menneske, før noget sendes. Scorerne føder en trend, budgetter og alarmer. Fail-closed ved manglende credentials. Ingen tavse nuller.</p>
+            <p>Automatiserede tjek ved hvert sweep, uden måling af citeringer, gennemgået af et menneske, før noget sendes. Scorerne føder en trend, budgetter og alarmer. Mangler en adgangsnøgle, stopper tjekket med en fejl i stedet for at vise nul.</p>
             <code>POST /audits/run · /audits/html · /audits/schema</code>
           </div>
         </div>
@@ -1149,8 +1149,8 @@
     <div class="container">
       <div class="section-head reveal">
         <span class="eyebrow">03 · Målt omfang</span>
-        <h2>Én beregnet komponent. Tre eksplicitte ubekendte.</h2>
-        <p>Citetome beregner i dag crawl-forståelse på organisationsniveau ud fra understøttet førstepartsevidens for identitet, kanonisk URL og beskrivelse.</p>
+        <h2>Det, vi beregner. Det, vi ikke måler.</h2>
+        <p>Citetome beregner i dag crawl-forståelse ud fra understøttet førstepartsevidens for identitet, kanonisk URL og beskrivelse, og en agentparathedsscore fra 0 til 100 ud fra crawleradgang og strukturerede signaler. Om en agent faktisk booker eller køber, måles ikke.</p>
       </div>
       <div class="numbers">
         <div class="stat reveal">
@@ -1167,7 +1167,7 @@
         </div>
         <div class="stat reveal d3">
           <div class="big">Ikke målt</div>
-          <div class="label">Handling</div>
+          <div class="label">Agenthandling</div>
         </div>
       </div>
 
@@ -1265,12 +1265,12 @@
       <div class="section-head reveal">
         <span class="eyebrow">04 · Priser</span>
         <h2>Fast pris. Ingen forbrugsoverraskelser.</h2>
-        <p>Start med et evidensaudit med fast omfang. Tilføj først overvågning eller implementering, når det skaber værdi. Priserne er sidst opdateret <time datetime="2026-11-04">4. november 2026</time>.</p>
+        <p>Start med et evidensaudit med fast omfang. Tilføj først overvågning eller implementering, når det skaber værdi. Priser ekskl. moms. Priserne er sidst opdateret <time datetime="2026-12-12">12. december 2026</time>.</p>
       </div>
       <div class="price-grid reveal">
         <div class="price-card">
           <div class="name">Audit</div>
-          <div class="price">€500</div>
+          <div class="price">3.750 kr.</div>
           <div class="desc">Jeres organiske vækstgrundlag til Google- og AI-søgning.</div>
           <ul class="feat">
             <li>Teknisk gennemgang af indhold og evidens</li>
@@ -1281,19 +1281,19 @@
         </div>
         <div class="price-card">
           <div class="name">Audit Pro</div>
-          <div class="price">€1,500</div>
+          <div class="price">11.250 kr.</div>
           <div class="desc">Flersprogede vækstmuligheder og entitetsdybde.</div>
           <ul class="feat">
             <li>Alt i Audit</li>
             <li>Flersproget gennemgang</li>
-            <li>Gennemgang af evidens og entitetskonsistens</li>
+            <li>Gennemgang af evidens og modstridende fakta</li>
             <li>Virksomhedsprofil + 10 prioriterede vækstmuligheder</li>
           </ul>
           <div class="cta"><a href="/da/audit/?plan=audit-pro">Bestil Audit Pro</a></div>
         </div>
         <div class="price-card">
           <div class="name">Starter</div>
-          <div class="price">€200<small>/md.</small></div>
+          <div class="price">1.500 kr.<small>/md.</small></div>
           <div class="desc">Månedlig overvågning af muligheder og evidens.</div>
           <ul class="feat">
             <li>Månedligt audit-sweep</li>
@@ -1304,9 +1304,8 @@
           <div class="cta"><a href="/da/audit/?plan=starter">Vælg Starter</a></div>
         </div>
         <div class="price-card featured">
-          <span class="badge">Mest populær</span>
           <div class="name">Standard</div>
-          <div class="price">€500<small>/md.</small></div>
+          <div class="price">3.750 kr.<small>/md.</small></div>
           <div class="desc">Forvaltet evidensbaseret organisk vækst.</div>
           <ul class="feat">
             <li>Alt i Starter</li>
@@ -1319,7 +1318,7 @@
         </div>
         <div class="price-card">
           <div class="name">Premium</div>
-          <div class="price">€800<small>/md.</small></div>
+          <div class="price">6.000 kr.<small>/md.</small></div>
           <div class="desc">Flersproget organisk vækstkoordinering + redigeringer.</div>
           <ul class="feat">
             <li>Alt i Standard</li>
@@ -1339,7 +1338,7 @@
       <div class="audit-form reveal">
         <span class="eyebrow">Gratis indledende audit</span>
         <h2>Vis mig, hvor den organiske vækst går i stå.</h2>
-        <p>Send jeres URL på audit-siden. Vi gennemgår crawl-evidens, virksomhedsfakta og søgemuligheder og sender hovedpunkterne. Det fulde Audit til €500 indeholder ti prioriterede muligheder og et valgfrit gennemgangsmøde. Ingen binding og ingen placeringsløfter.</p>
+        <p>Send jeres URL på audit-siden. Vi gennemgår crawl-evidens, virksomhedsfakta og søgemuligheder og sender hovedpunkterne. Det fulde Audit til 3.750 kr. ekskl. moms indeholder ti prioriterede muligheder og et valgfrit gennemgangsmøde. Ingen binding og ingen placeringsløfter.</p>
         <a href="/da/audit/" class="btn">Få mit vækstaudit →</a>
       </div>
     </div>
@@ -1355,7 +1354,7 @@
       <div class="faq reveal">
         <details open>
           <summary>Hvad laver Citetome egentlig?</summary>
-          <p>Vi auditerer, om AI-systemer kan finde, forstå og handle på korrekte oplysninger om din virksomhed. Vi identificerer evidens- og tekniske huller, foreslår godkendte rettelser og måler resultatet igen.</p>
+          <p>Vi auditerer, om AI-systemer kan finde, forstå og handle på korrekte oplysninger om din virksomhed. Vi identificerer evidens- og tekniske huller, foreslår godkendte rettelser og kører tjekkene igen bagefter.</p>
         </details>
         <details>
           <summary>Hvordan adskiller det sig fra almindelig SEO?</summary>
@@ -1386,7 +1385,7 @@
     <div class="container">
       <div class="reveal">
         <span class="eyebrow" style="justify-content: center; display: inline-flex;">Kom i gang</span>
-        <h2 style="margin-top: 14px;">Fem dage. Ét audit. Nul binding.</h2>
+        <h2 style="margin-top: 14px;">Ét audit. Ingen binding.</h2>
         <p>Hvis kataloget er noget for dig, underskriver vi pagten og fortsætter. Hvis ikke, beholder du rapporten.</p>
         <div class="closing-actions">
           <a href="/da/audit/" class="btn btn-lg">Book et audit</a>

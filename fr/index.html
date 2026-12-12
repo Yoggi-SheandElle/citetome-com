@@ -910,7 +910,7 @@
       <div class="section-head reveal">
         <span class="eyebrow">01 · Fonctionnalités</span>
         <h2>Les preuves d'abord. La visibilité ensuite.</h2>
-        <p>Citetome part des faits contrôlés par l'entreprise, enregistre leurs preuves et transforme les lacunes en actions approuvées par le propriétaire. La compréhension d'exploration est le composant calculé actuel. La visibilité, la citation et l'action restent explicitement non mesurées sans preuves contrôlées.</p>
+        <p>Citetome part des faits contrôlés par l'entreprise, enregistre leurs preuves et transforme les lacunes en actions approuvées par le propriétaire. La compréhension d'exploration est le composant calculé actuel. La préparation aux agents reçoit un score de 0 à 100. La visibilité, la citation et le fait qu'un agent réserve ou achète réellement ne sont pas mesurés.</p>
       </div>
       <div class="features">
         <div class="feature reveal">
@@ -918,7 +918,7 @@
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
           </div>
           <h3>Une mesure honnêtement délimitée</h3>
-          <p>Le composant calculé actuel utilise des preuves de première partie étayées pour l'identité de l'entreprise, l'URL canonique et sa description. La visibilité, la citation et l'action des agents ne sont pas présentées comme des scores mesurés sans les données requises.</p>
+          <p>La compréhension d'exploration repose sur des preuves de première partie étayées pour l'identité de l'entreprise, l'URL canonique et sa description. La préparation aux agents reçoit un score de 0 à 100 à partir de l'accès des robots et des signaux structurés. La visibilité, la citation et l'action réelle d'un agent ne sont pas présentées comme des scores mesurés.</p>
         </div>
         <div class="feature reveal d1">
           <div class="icon">
@@ -953,7 +953,7 @@
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg>
           </div>
           <h3>Alertes de régression</h3>
-          <p>Budgets par source avec une tolérance de 10 points. Delta quotidien. Événements budget_breach / regression / streak_recovery. Déduplication idempotente par période. Livraison par webhook en préparation.</p>
+          <p>Un minimum par contrôle, convenu avec vous. Une alerte est créée lorsqu'un score passe plus de 10 points sous ce minimum ou baisse d'au moins 10 points par rapport au mois précédent. Une alerte au plus par période.</p>
         </div>
       </div>
       <!-- review coverage: checks the product runs today -->
@@ -1110,7 +1110,7 @@
           <div class="num">03</div>
           <div>
             <h3>Audit, puis revue</h3>
-            <p>Des contrôles automatisés à chaque passage, sans mesure des citations, revus par un humain avant tout envoi. Les scores alimentent une tendance, des budgets et des alertes. Fail-closed en cas d'identifiants manquants. Pas de zéros silencieux.</p>
+            <p>Des contrôles automatisés à chaque passage, sans mesure des citations, revus par un humain avant tout envoi. Les scores alimentent une tendance, des budgets et des alertes. Si une clé d'accès manque, le contrôle s'arrête sur une erreur au lieu d'afficher zéro.</p>
             <code>POST /audits/run · /audits/html · /audits/schema</code>
           </div>
         </div>
@@ -1149,8 +1149,8 @@
     <div class="container">
       <div class="section-head reveal">
         <span class="eyebrow">03 · Périmètre mesuré</span>
-        <h2>Un composant calculé. Trois inconnues explicites.</h2>
-        <p>Citetome calcule aujourd'hui la compréhension d'exploration au niveau de l'organisation à partir de preuves de première partie étayées pour l'identité, l'URL canonique et la description.</p>
+        <h2>Ce que nous calculons. Ce que nous ne mesurons pas.</h2>
+        <p>Citetome calcule aujourd'hui la compréhension d'exploration à partir de preuves de première partie étayées pour l'identité, l'URL canonique et la description, ainsi qu'un score de préparation aux agents de 0 à 100 à partir de l'accès des robots et des signaux structurés. Le fait qu'un agent réserve ou achète réellement n'est pas mesuré.</p>
       </div>
       <div class="numbers">
         <div class="stat reveal">
@@ -1167,7 +1167,7 @@
         </div>
         <div class="stat reveal d3">
           <div class="big">Non mesuré</div>
-          <div class="label">Action</div>
+          <div class="label">Action des agents</div>
         </div>
       </div>
 
@@ -1265,7 +1265,7 @@
       <div class="section-head reveal">
         <span class="eyebrow">04 · Tarifs</span>
         <h2>Forfait fixe. Pas de surprises au compteur.</h2>
-        <p>Commencez par un audit de preuves au périmètre fixe. Ajoutez le suivi ou la mise en oeuvre uniquement lorsqu'ils créent de la valeur. Tarifs mis à jour le <time datetime="2026-11-04">4 novembre 2026</time>.</p>
+        <p>Commencez par un audit de preuves au périmètre fixe. Ajoutez le suivi ou la mise en oeuvre uniquement lorsqu'ils créent de la valeur. Tarifs mis à jour le <time datetime="2026-12-12">12 décembre 2026</time>.</p>
       </div>
       <div class="price-grid reveal">
         <div class="price-card">
@@ -1286,7 +1286,7 @@
           <ul class="feat">
             <li>Tout Audit</li>
             <li>Revue multilingue</li>
-            <li>Revue de cohérence des preuves et entités</li>
+            <li>Revue des preuves et des faits contradictoires</li>
             <li>Profil d'entreprise + 10 opportunités de croissance prioritaires</li>
           </ul>
           <div class="cta"><a href="/fr/audit/?plan=audit-pro">Commander Audit Pro</a></div>
@@ -1304,7 +1304,6 @@
           <div class="cta"><a href="/fr/audit/?plan=starter">Choisir Starter</a></div>
         </div>
         <div class="price-card featured">
-          <span class="badge">Le plus choisi</span>
           <div class="name">Standard</div>
           <div class="price">€500<small>/mois</small></div>
           <div class="desc">Croissance organique gérée et fondée sur des preuves.</div>
@@ -1355,7 +1354,7 @@
       <div class="faq reveal">
         <details open>
           <summary>Que fait Citetome, concrètement ?</summary>
-          <p>Nous auditons si les systèmes d'IA peuvent trouver, comprendre et utiliser des informations correctes sur votre entreprise. Nous identifions les lacunes de preuve et techniques, proposons des correctifs approuvés et mesurons à nouveau le résultat.</p>
+          <p>Nous auditons si les systèmes d'IA peuvent trouver, comprendre et utiliser des informations correctes sur votre entreprise. Nous identifions les lacunes de preuve et techniques, proposons des correctifs approuvés et relançons les contrôles ensuite.</p>
         </details>
         <details>
           <summary>En quoi est-ce différent du SEO classique ?</summary>

@@ -21,7 +21,7 @@
   <link rel="alternate" hreflang="en" href="https://citetome.com/pricing/">
   <link rel="alternate" hreflang="da" href="https://citetome.com/da/pricing/">
   <link rel="alternate" hreflang="fr" href="https://citetome.com/fr/pricing/">
-  <link rel="alternate" hreflang="x-default" href="https://citetome.com/pricing/">
+  <link rel="alternate" hreflang="x-default" href="https://citetome.com/da/pricing/">
   <link rel="sitemap" type="application/xml" href="/sitemap.xml">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 
@@ -127,6 +127,18 @@
     .free-scan-cta a{display:inline-block;width:100%;padding:12px 16px;border-radius:6px;border:1px solid var(--ink);background:var(--ink);color:var(--bone);font-size:13px;font-weight:500;text-align:center;transition:all .2s var(--ease)}
     .free-scan-cta a:hover{background:transparent;color:var(--ink)}
     .free-scan-note{display:block;margin-top:10px;font-size:12px;line-height:1.5;color:var(--ink-soft);text-align:center}
+    .fixpack{margin-bottom:22px;padding:26px 28px;border:1px solid var(--rule);border-radius:14px;background:var(--bone)}
+    .fixpack h2{font-size:24px;font-weight:600;letter-spacing:-.02em;margin:0 0 8px;color:var(--ink)}
+    .fixpack > p{font-size:14px;line-height:1.6;color:var(--ink-mid);margin:0 0 18px;max-width:62ch}
+    .fixpack-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+    @media (max-width:760px){.fixpack{padding:24px 22px}.fixpack-grid{grid-template-columns:1fr}}
+    .fixpack-item{padding:18px;border:1px solid var(--rule);border-radius:10px;background:var(--paper,#FAF6EE)}
+    .fixpack-item .n{font-size:15px;font-weight:600;color:var(--ink)}
+    .fixpack-item .p{font-size:26px;font-weight:600;letter-spacing:-.02em;margin:6px 0 8px;color:var(--ink)}
+    .fixpack-item .p small{font-size:13px;font-weight:500;color:var(--ink-mid)}
+    .fixpack-item div:last-child{font-size:13px;line-height:1.55;color:var(--ink-mid)}
+    .fixpack-foot{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;margin-top:16px;font-size:13px;color:var(--ink-mid)}
+    .fixpack-foot a{display:inline-block;padding:11px 16px;border-radius:6px;background:var(--ink);color:var(--bone);font-size:13px;font-weight:500}
     @media (max-width:760px){.free-scan{grid-template-columns:1fr;gap:20px;padding:24px 22px}.free-scan-note{text-align:left}}
     .price-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:0;border:1px solid var(--rule);border-radius:14px;overflow:hidden;background:var(--rule)}
     .price-card{background:var(--bone);padding:26px 22px;display:flex;flex-direction:column;gap:12px;transition:background .25s var(--ease);position:relative}
@@ -251,7 +263,7 @@
     <div class="container">
       <span class="eyebrow">04 · Tarifs</span>
       <h1>Forfait fixe. <em>Pas de surprises au compteur.</em></h1>
-      <p class="sub">Audits de croissance organique fondés sur des preuves à partir de <strong>EUR 500</strong>, suivi géré des opportunités à partir de <strong>EUR 200/mois</strong>. Périmètre fixe, revue humaine et mise en oeuvre approuvée. Aucune garantie de trafic, classement ou citation. Résiliable à tout moment. Tarifs mis à jour le <time datetime="2026-11-04">4 novembre 2026</time>.</p>
+      <p class="sub">Audits de croissance organique fondés sur des preuves à partir de <strong>EUR 500</strong>, suivi géré des opportunités à partir de <strong>EUR 200/mois</strong>. Périmètre fixe, revue humaine et mise en oeuvre approuvée. Aucune garantie de trafic, classement ou citation. Résiliable à tout moment. Tarifs mis à jour le <time datetime="2026-12-12">12 décembre 2026</time>.</p>
     </div>
   </header>
 
@@ -260,7 +272,7 @@
       <span><span class="dot"></span>Périmètre revu par un humain</span>
       <span><span class="dot"></span>Périmètre fixe</span>
       <span><a href="https://api.citetome.com/governance/pact" target="_blank" rel="noopener" style="color:inherit;border-bottom:1px dotted currentColor;"><span class="dot"></span>Lire le pacte de gouvernance</a></span>
-      <span><span class="dot"></span>Journal d'audit en append-only</span>
+      <span><span class="dot"></span>Journal d'audit</span>
     </div>
   </div>
 
@@ -277,6 +289,17 @@
           <span class="free-scan-note">Les audits payants ci-dessous commencent là où le scan gratuit s'arrête.</span>
         </div>
       </div>
+      <div class="fixpack" id="fixpack">
+        <span class="free-scan-tag">Pour les entreprises danoises &middot; DKK</span>
+        <h2>Fix pack</h2>
+        <p>Un petit forfait fixe qui corrige les informations que Google et les assistants IA lisent sur votre entreprise. Mesure avant et après. Prix hors TVA (moms).</p>
+        <div class="fixpack-grid">
+          <div class="fixpack-item"><div class="n">Basis</div><div class="p">2 500 kr.<small></small></div><div>Données d'entreprise en JSON-LD (adresse, téléphone, horaires, lien de réservation), meta description, un H1 et Open Graph, vérification robots.txt et sitemap. Fichiers prêts à coller, avec un guide pour votre CMS.</div></div>
+          <div class="fixpack-item"><div class="n">Plus</div><div class="p">4 500 kr.<small></small></div><div>Tout Basis, plus prix, menu, soins ou événements en données structurées sur 3 pages de service ou d'adresse au maximum. Nous l'installons pour vous.</div></div>
+          <div class="fixpack-item"><div class="n">Suivi</div><div class="p">400 kr.<small>/mois</small></div><div>Nouvelle mesure chaque mois, mise à jour des horaires et prix dans les données, et un court rapport par e-mail.</div></div>
+        </div>
+        <div class="fixpack-foot"><span>Les 3 premiers clients paient moitié prix en échange de l'autorisation de montrer leurs résultats avant/après.</span><a href="/fr/audit/#form">Demander un fix pack</a></div>
+      </div>
       <div class="price-grid">
         <div class="price-card">
           <div class="name">Audit</div>
@@ -284,8 +307,7 @@
           <div class="desc">Votre socle de croissance organique pour Google et la recherche IA.</div>
           <ul class="feat">
             <li>Revue technique du contenu et des preuves</li>
-            <li>Rapport revu par un stratège</li>
-            <li>Livré sous 5 jours ouvrés</li>
+            <li>Rapport revu par nous</li>
             <li>Restitution de 15 minutes</li>
           </ul>
           <div class="cta"><a href="/fr/audit/?plan=audit">Commander l'audit</a></div>
@@ -296,8 +318,8 @@
           <div class="desc">Opportunités multilingues et profondeur d'entités.</div>
           <ul class="feat">
             <li>Tout Audit</li>
-            <li>Revue humaine multilingue (EN/FR/AR/DA)</li>
-            <li>Revue de cohérence des preuves et entités</li>
+            <li>Revue multilingue</li>
+            <li>Revue des preuves et des faits contradictoires</li>
             <li>Profil d'entreprise + 10 opportunités de croissance prioritaires</li>
           </ul>
           <div class="cta"><a href="/fr/audit/?plan=audit-pro">Commander Audit Pro</a></div>
@@ -315,7 +337,6 @@
           <div class="cta"><a href="/fr/audit/?plan=starter">Choisir Starter</a></div>
         </div>
         <div class="price-card featured">
-          <span class="badge">Le plus choisi</span>
           <div class="name">Standard</div>
           <div class="price">€500<small>/mois</small></div>
           <div class="desc">Croissance organique gérée et fondée sur des preuves.</div>
@@ -353,7 +374,7 @@
         <div class="note">
           <div class="ix">01 · Facturation</div>
           <h3>Facturé en EUR.</h3>
-          <p>Virement SEPA ou carte via Stripe. Clients UK facturés en EUR avec mentions TVA conformes. Clients MA facturés en EUR ; conversion MAD possible sur demande.</p>
+          <p>Les conditions de paiement sont convenues par écrit avant tout travail.</p>
         </div>
         <div class="note">
           <div class="ix">02 · Résiliation</div>
@@ -374,7 +395,7 @@
       <div class="section-head">
         <span class="eyebrow">Comparer</span>
         <h2>Les plans, côte à côte.</h2>
-        <p>Chaque plan inclut le pacte de gouvernance signé et le journal d'audit en append-only. Les différences : périmètre, cadence et profondeur.</p>
+        <p>Chaque plan inclut le pacte de gouvernance signé et le journal d'audit. Les différences : périmètre, cadence et profondeur.</p>
       </div>
       <div class="compare">
         <table>
@@ -392,11 +413,11 @@
             <tr><th>Cadence d'audit</th><td>Ponctuel</td><td>Ponctuel</td><td>Mensuel</td><td>Mensuel</td><td>Mensuel</td></tr>
             <tr><th>Rapport mensuel d'opportunités (rédigé par le système, revu par un humain)</th><td class="n">-</td><td class="n">-</td><td class="y">Oui</td><td class="y">Oui</td><td class="y">Oui</td></tr>
             <tr><th>Signaux techniques et signaux de preuve</th><td class="y">Oui</td><td class="y">Oui</td><td class="y">Oui</td><td class="y">Oui</td><td class="y">Oui</td></tr>
-            <tr><th>Observation humaine des citations, si autorisée</th><td class="n">-</td><td class="y">Oui</td><td class="y">Oui</td><td class="y">Oui</td><td class="y">Oui</td></tr>
-            <tr><th>Revue humaine multilingue (EN/FR/AR/DA)</th><td class="n">-</td><td class="y">Oui</td><td class="n">-</td><td class="y">Oui</td><td class="y">Oui</td></tr>
-            <tr><th>Revue de cohérence des preuves et entités</th><td class="n">-</td><td class="y">Oui</td><td class="n">-</td><td class="y">Mensuel</td><td class="y">Mensuel</td></tr>
+            <tr><th>Revue de l'accès des robots IA</th><td class="n">-</td><td class="y">Oui</td><td class="y">Oui</td><td class="y">Oui</td><td class="y">Oui</td></tr>
+            <tr><th>Revue multilingue</th><td class="n">-</td><td class="y">Oui</td><td class="n">-</td><td class="y">Oui</td><td class="y">Oui</td></tr>
+            <tr><th>Revue des preuves et des faits contradictoires</th><td class="n">-</td><td class="y">Oui</td><td class="n">-</td><td class="y">Mensuel</td><td class="y">Mensuel</td></tr>
             <tr><th>Pacte de gouvernance signé</th><td class="y">Oui</td><td class="y">Oui</td><td class="y">Oui</td><td class="y">Oui</td><td class="y">Oui</td></tr>
-            <tr><th>Journal d'audit en append-only</th><td class="y">Oui</td><td class="y">Oui</td><td class="y">Oui</td><td class="y">Oui</td><td class="y">Oui</td></tr>
+            <tr><th>Journal d'audit</th><td class="y">Oui</td><td class="y">Oui</td><td class="y">Oui</td><td class="y">Oui</td><td class="y">Oui</td></tr>
             <tr><th>Implémentation CMS des correctifs approuvés</th><td class="n">-</td><td class="n">-</td><td class="n">-</td><td class="y">Oui</td><td class="y">Oui</td></tr>
             <tr><th>Éditions CMS validées par un humain</th><td class="n">-</td><td class="n">-</td><td class="n">-</td><td class="n">-</td><td class="y">Oui</td></tr>
             <tr><th>Coordination de hub multilingue</th><td class="n">-</td><td class="n">-</td><td class="n">-</td><td class="n">-</td><td class="y">Oui</td></tr>
@@ -421,11 +442,11 @@
         </details>
         <details>
           <summary>Couvrez-vous l'AEO et le GEO ?</summary>
-          <p>Oui. L'AEO (Answer Engine Optimization) couvre la lisibilité HTML et données structurées pour ChatGPT, Perplexity, Google AI Overviews et Claude. Le GEO (Generative Engine Optimization) suit le comportement réel de citation et l'attribution d'entités. Audit Pro et tous les plans gérés incluent les deux.</p>
+          <p>Oui. L'AEO (Answer Engine Optimization) couvre la lisibilité HTML et données structurées pour ChatGPT, Perplexity, Google AI Overviews et Claude. Le GEO (Generative Engine Optimization) vérifie la cohérence de vos faits d'entreprise dans les sources lues par les systèmes IA. Les citations ne sont pas mesurées. Audit Pro et tous les plans gérés incluent les deux.</p>
         </details>
         <details>
           <summary>Et si mon site est en français, en arabe ou en danois ?</summary>
-          <p>Citetome a été conçu autour de clients en Europe, au Royaume-Uni et au Maroc. La cohérence d'entités multilingue (réciprocité hreflang, identifiants d'entités par variante de langue) fait partie d'Audit Pro et des plans Standard et au-delà. La revue est effectuée par un stratège humain qui lit EN, FR, AR et DA - pas par traduction automatique. Autres langues sur demande.</p>
+          <p>Oui. Le contrôle multilingue (liens hreflang, x-default, existence de chaque version linguistique et présence de données structurées) fait partie d'Audit Pro et des plans Standard et au-delà, et les contrôles fonctionnent pour chaque version linguistique de votre site.</p>
         </details>
         <details>
           <summary>Publiez-vous des changements automatiquement ?</summary>
@@ -433,7 +454,7 @@
         </details>
         <details>
           <summary>Qu'advient-il de mes données si je pars ?</summary>
-          <p>Votre journal de gouvernance, votre catalogue d'entités et votre historique d'audit sont exportables en JSON au départ. L'effacement RGPD article 17 est pris en charge sur demande. Nous ne conservons que des identifiants d'acteurs hachés, pour la piste d'audit de conformité.</p>
+          <p>Si vous partez, nous vous envoyons sur demande votre journal de gouvernance, votre catalogue d'entités et votre historique d'audit en JSON. L'effacement RGPD article 17 est pris en charge sur demande.</p>
         </details>
         <details>
           <summary>Faites-vous du sur-mesure ?</summary>
@@ -446,7 +467,7 @@
   <section class="closing">
     <div class="container">
       <h2>Commencez par votre socle de croissance.</h2>
-      <p>Cinq jours ouvrés. Dix opportunités prioritaires. Aucun engagement envers un plan.</p>
+      <p>Dix opportunités prioritaires. Aucun engagement envers un plan.</p>
       <a href="/fr/audit/?plan=audit" class="btn">Réserver un audit de croissance →</a>
     </div>
   </section>
@@ -479,8 +500,6 @@
           <ul>
             <li><a href="/dashboard/">Espace client</a></li>
             <li><a href="https://api.citetome.com/governance" target="_blank" rel="noopener">Posture de gouvernance</a></li>
-            <li><a href="https://api.citetome.com/kg/sitemap.xml" target="_blank" rel="noopener">Graphe de connaissances</a></li>
-            <li><a href="https://api.citetome.com/llms.txt" target="_blank" rel="noopener">Registre LLMs</a></li>
             <li><a href="https://api.citetome.com/customer" target="_blank" rel="noopener" title="Pour les clients existants">Console client</a></li>
           </ul>
         </div>
@@ -489,7 +508,7 @@
           <ul>
             <li><a href="mailto:hello@citetome.com">hello@citetome.com</a></li>
             <li>Copenhague, DK</li>
-            <li>DK · UK · MA</li>
+            <li>DK</li>
           </ul>
         </div>
         <div class="foot-col">

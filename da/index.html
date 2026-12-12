@@ -925,7 +925,7 @@
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
           </div>
           <h3>Underskrevet governance-pagt</h3>
-          <p>Én pagt pr. site, versioneret og sha256-sikret. Hver beslutning registreres med, hvem der tog den, og hvorfor. Tilbagekaldelse sker via ét endpoint.</p>
+          <p>Én pagt pr. site, versioneret. Hver beslutning registreres med, hvem der tog den, og hvorfor.</p>
         </div>
         <div class="feature reveal d2">
           <div class="icon">
@@ -938,15 +938,15 @@
           <div class="icon">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12c0-5 4-9 9-9s9 4 9 9-4 9-9 9-9-4-9-9z"/><path d="M3 12h18"/><path d="M12 3v18"/></svg>
           </div>
-          <h3>Flersproget entitetskonsistens</h3>
-          <p>Hreflang-reciprocitet og entitetskohærens tjekkes på alle sprogversioner af dit website.</p>
+          <h3>Flersproget opsætning</h3>
+          <p>Hreflang-links, x-default og alle sprogversioner tjekkes, også om hver version har strukturerede data.</p>
         </div>
         <div class="feature reveal d1">
           <div class="icon">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
           </div>
           <h3>GDPR artikel 17-sletning</h3>
-          <p>Ét endpoint sletter et sites persondata på forespørgsel. Versioneret governance og sha256-sikrede politikker.</p>
+          <p>Et sites persondata slettes på forespørgsel.</p>
         </div>
         <div class="feature reveal d2">
           <div class="icon">
@@ -960,7 +960,7 @@
       <div class="section-head reveal" id="coverage" style="margin-top:72px;">
         <span class="eyebrow">Hvad gennemgangen dækker</span>
         <h2>Tjekkene bag hver anbefaling</h2>
-        <p>Det er de tjek, Citetome kører i dag. En strateg gennemgår resultaterne, før noget bliver til en anbefaling, og intet ændres på dit website uden din godkendelse.</p>
+        <p>Det er de tjek, Citetome kører i dag. Vi gennemgår resultaterne, før noget bliver til en anbefaling, og intet ændres på dit website uden din godkendelse.</p>
       </div>
       <div class="reveal" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:16px;margin-top:24px;">
           <div style="padding:22px;background:var(--bone);border:1px solid var(--rule);border-radius:12px;">
@@ -1063,7 +1063,7 @@
             <rect x="680" y="60" width="180" height="100" rx="10" fill="#F3EEE2" stroke="#DED4BD" stroke-width="1"/>
             <text x="770" y="92" text-anchor="middle" font-size="11" fill="#56524A" letter-spacing="1">04 . GODKEND</text>
             <text x="770" y="118" text-anchor="middle" font-size="15" font-weight="600" fill="#0F0E0C" font-family="Inter,sans-serif">Du godkender</text>
-            <text x="770" y="138" text-anchor="middle" font-size="11" fill="#56524A">revisionslog . SHA</text>
+            <text x="770" y="138" text-anchor="middle" font-size="11" fill="#56524A">revisionslog</text>
           </g>
 
           <g filter="url(#cardShadow)">
@@ -1102,7 +1102,7 @@
           <div class="num">02</div>
           <div>
             <h3>Underskriv pagten</h3>
-            <p>Versioneret governance-pagt, sha256-sikret. Hver godkendt ændring logges med, hvem der godkendte den, og hvorfor.</p>
+            <p>Versioneret governance-pagt. Hver godkendt ændring logges med, hvem der godkendte den, og hvorfor.</p>
             <code>POST /governance/pact/sign { "site_id": N }</code>
           </div>
         </div>
@@ -1118,7 +1118,7 @@
           <div class="num">04</div>
           <div>
             <h3>Vi foreslår, du godkender</h3>
-            <p>Rettelser af strukturerede data, indholdsklarhed, kildekonsistens og teknisk adgang. Forslag lander i en kø. Du godkender dem før implementering, og Citetome måler derefter igen.</p>
+            <p>Rettelser af strukturerede data, indholdsklarhed, kildekonsistens og teknisk adgang. Forslag lander i en kø. Du godkender dem før implementering, og derefter kører vi tjekkene igen.</p>
             <code>GET /sites/{id}/approved</code>
           </div>
         </div>
@@ -1243,7 +1243,7 @@
         <a href="https://api.citetome.com/governance" target="_blank" rel="noopener" style="display:block;padding:22px;background:var(--bone);border:1px solid var(--rule);border-radius:12px;text-decoration:none;">
           <div style="font-family:var(--mono);font-size:10px;letter-spacing:1.5px;color:var(--ink-mid);margin-bottom:8px;">GOVERNANCE</div>
           <h3 style="font-size:18px;margin-bottom:6px;">Status &amp; revisionslog</h3>
-          <p style="font-size:13px;color:var(--ink-mid);margin:0;">Live-politikker, hændelseslog, GDPR artikel 17-slette-endpoint. Offentligt.</p>
+          <p style="font-size:13px;color:var(--ink-mid);margin:0;">Vores aktuelle governance-politikker. Offentligt.</p>
         </a>
         <a href="https://api.citetome.com/customer" target="_blank" rel="noopener" style="display:block;padding:22px;background:var(--bone);border:1px solid var(--rule);border-radius:12px;text-decoration:none;">
           <div style="font-family:var(--mono);font-size:10px;letter-spacing:1.5px;color:var(--ink-mid);margin-bottom:8px;">OPERATØR</div>
@@ -1274,7 +1274,7 @@
           <div class="desc">Jeres organiske vækstgrundlag til Google- og AI-søgning.</div>
           <ul class="feat">
             <li>Teknisk gennemgang af indhold og evidens</li>
-            <li>Auditrapport gennemgået af en strateg</li>
+            <li>Auditrapport gennemgået af os</li>
             <li>15 minutters gennemgangsmøde</li>
           </ul>
           <div class="cta"><a href="/da/audit/?plan=audit">Bestil audit</a></div>
@@ -1339,7 +1339,7 @@
       <div class="audit-form reveal">
         <span class="eyebrow">Gratis indledende audit</span>
         <h2>Vis mig, hvor den organiske vækst går i stå.</h2>
-        <p>Send jeres URL på audit-siden. Vi gennemgår crawl-evidens, virksomhedsfakta og søgemuligheder og sender hovedpunkterne. Det fulde Audit til €500 indeholder ti prioriterede muligheder og en gennemgang med en strateg. Ingen binding og ingen placeringsløfter.</p>
+        <p>Send jeres URL på audit-siden. Vi gennemgår crawl-evidens, virksomhedsfakta og søgemuligheder og sender hovedpunkterne. Det fulde Audit til €500 indeholder ti prioriterede muligheder og et valgfrit gennemgangsmøde. Ingen binding og ingen placeringsløfter.</p>
         <a href="/da/audit/" class="btn">Få mit vækstaudit →</a>
       </div>
     </div>

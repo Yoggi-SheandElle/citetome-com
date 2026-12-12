@@ -2,7 +2,7 @@
 
 > Citetome provides evidence-led organic growth audits and human-reviewed improvements for multilingual businesses across Google and AI search. Its current computed score measures crawl comprehension. Visibility, citation and agent action are not presented as measured scores. It does not guarantee traffic, citations or rankings.
 
-Operated by Yossra Benzad, Copenhagen, Denmark. Live product: https://api.citetome.com
+Operated by Yossra Benzad, Copenhagen, Denmark. Built in 2026. Live product: https://api.citetome.com
 
 ## Docs
 
@@ -19,15 +19,16 @@ Operated by Yossra Benzad, Copenhagen, Denmark. Live product: https://api.citeto
 
 ## What the review covers
 
-- Fact and evidence ledger: each business fact stored with its sources; the owner approves, rejects or corrects it; conflicts flagged; duplicate records merged with undo
-- Business passport: an approved Schema.org JSON-LD summary the owner can publish
-- Products and prices: completeness and machine-readability of product, price, availability and hours data
-- Google Search Console data, used with the owner's access
-- Off-site presence: consistency of the business on outside listings and sources
-- Multilingual setup: hreflang, language variants and translated facts in EN, FR, AR and DA
-- Agent readiness: reported as findings, not a score
-- Site history from archived snapshots
-- Change alerts with owner-set limits, monthly human-reviewed reports and opportunity briefs
+- Fact and evidence ledger: each business fact stored with its sources; approve, reject or correct decisions recorded; conflicts flagged; duplicate records merged with undo
+- Business passport: Schema.org JSON-LD built from facts that meet the evidence threshold
+- Products and prices: whether product names, prices, currency and availability are machine-readable
+- Google Search Console data, via a service account the owner adds to their property
+- Off-site presence: which kinds of outside sources mention the business
+- Multilingual setup: hreflang links between language versions and their targets
+- Agent readiness: a 0-100 readiness score, including crawl access for GPTBot, ClaudeBot, PerplexityBot, OAI-SearchBot and Google-Extended
+- Site history: age of the latest Wayback Machine snapshot
+- Change alerts recorded in the workspace, monthly reports and opportunity briefs reviewed by a person before sending
+- Citations in AI answers are not measured
 
 ## Notes
 

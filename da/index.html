@@ -680,6 +680,12 @@
     .lang-switch a.on { color:var(--ink); box-shadow:0 1.5px 0 var(--gold); }
     .nav-links .lang-switch a::after { display:none; }
     @media (max-width:880px) { .lang-switch { padding-left:10px; } }
+    /* polish: fit word stats, keep code and flow inside their frames on small screens */
+    #numbers .stat .big { font-size: clamp(24px, 2.6vw, 34px); letter-spacing: -0.02em; }
+    .code-block { min-width: 0; max-width: 100%; }
+    .flow-diagram { overflow-x: auto !important; -webkit-overflow-scrolling: touch; }
+    @media (max-width: 720px) { .flow-diagram svg { min-width: 860px; } }
+    @media (max-width: 920px) { .hero-decor { display: none; } }
   </style>
 </head>
 <body>
@@ -1042,7 +1048,7 @@
           <g filter="url(#cardShadow)">
             <rect x="240" y="60" width="180" height="100" rx="10" fill="#F3EEE2" stroke="#DED4BD" stroke-width="1"/>
             <text x="330" y="92" text-anchor="middle" font-size="11" fill="#56524A" letter-spacing="1">02 . AUDIT</text>
-            <text x="330" y="118" text-anchor="middle" font-size="15" font-weight="600" fill="#0F0E0C" font-family="Inter,sans-serif">6 automatiserede check</text>
+            <text x="330" y="118" text-anchor="middle" font-size="15" font-weight="600" fill="#0F0E0C" font-family="Inter,sans-serif">Automatiske tjek</text>
             <text x="330" y="138" text-anchor="middle" font-size="11" fill="#56524A">HTML . schema . entitet</text>
           </g>
 
@@ -1063,7 +1069,7 @@
           <g filter="url(#cardShadow)">
             <rect x="900" y="60" width="180" height="100" rx="10" fill="#0F0E0C" stroke="#0F0E0C" stroke-width="1"/>
             <text x="990" y="92" text-anchor="middle" font-size="11" fill="#B8915E" letter-spacing="1">RESULTAT</text>
-            <text x="990" y="118" text-anchor="middle" font-size="15" font-weight="600" fill="#FAF6EE" font-family="Inter,sans-serif">Mere præcis AI-forståelse</text>
+            <text x="990" y="118" text-anchor="middle" font-size="14" font-weight="600" fill="#FAF6EE" font-family="Inter,sans-serif">Verificerede rettelser</text>
             <text x="990" y="138" text-anchor="middle" font-size="11" fill="#E6DDC8">målt, ikke garanteret</text>
           </g>
 
@@ -1104,7 +1110,7 @@
           <div class="num">03</div>
           <div>
             <h3>Audit, derefter gennemgang</h3>
-            <p>Seks automatiserede check pr. sweep, gennemgået af et menneske, før noget sendes. Scorerne føder en trend, budgetter og alarmer. Fail-closed ved manglende credentials. Ingen tavse nuller.</p>
+            <p>Automatiserede tjek ved hvert sweep, uden måling af citeringer, gennemgået af et menneske, før noget sendes. Scorerne føder en trend, budgetter og alarmer. Fail-closed ved manglende credentials. Ingen tavse nuller.</p>
             <code>POST /audits/run · /audits/html · /audits/schema</code>
           </div>
         </div>
@@ -1130,7 +1136,9 @@
   <span class="c-key">"measured"</span>:   <span class="c-str">"crawl_comprehension"</span>,
   <span class="c-key">"visibility"</span>: <span class="c-str">"not_measured"</span>,
   <span class="c-key">"citation"</span>:   <span class="c-str">"not_measured"</span>,
-  <span class="c-key">"actions"</span>:    <span class="c-str">[ { "priority": 1, "approval_required": true } ]</span>
+  <span class="c-key">"actions"</span>:    <span class="c-str">[
+    { "priority": 1, "approval_required": true }
+  ]</span>
 <span class="c-key">}</span></pre>
       </div>
     </div>
@@ -1334,7 +1342,6 @@
         <h2>Vis mig, hvor den organiske vækst går i stå.</h2>
         <p>Send jeres URL på audit-siden. Vi gennemgår crawl-evidens, virksomhedsfakta og søgemuligheder og sender hovedpunkterne inden for fem arbejdsdage. Det fulde Audit til €500 indeholder ti prioriterede muligheder og en gennemgang med en strateg. Ingen binding og ingen placeringsløfter.</p>
         <a href="/da/audit/" class="btn">Få mit vækstaudit →</a>
-        <div class="audit-meta">TASTATUR: <kbd>/</kbd> spring hertil · <kbd>?</kbd> genveje · <kbd>g</kbd> top · <kbd>G</kbd> bund</div>
       </div>
     </div>
   </section>

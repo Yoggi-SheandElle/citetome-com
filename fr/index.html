@@ -680,6 +680,12 @@
     .lang-switch a.on { color:var(--ink); box-shadow:0 1.5px 0 var(--gold); }
     .nav-links .lang-switch a::after { display:none; }
     @media (max-width:880px) { .lang-switch { padding-left:10px; } }
+    /* polish: fit word stats, keep code and flow inside their frames on small screens */
+    #numbers .stat .big { font-size: clamp(24px, 2.6vw, 34px); letter-spacing: -0.02em; }
+    .code-block { min-width: 0; max-width: 100%; }
+    .flow-diagram { overflow-x: auto !important; -webkit-overflow-scrolling: touch; }
+    @media (max-width: 720px) { .flow-diagram svg { min-width: 860px; } }
+    @media (max-width: 920px) { .hero-decor { display: none; } }
   </style>
 </head>
 <body>
@@ -1042,7 +1048,7 @@
           <g filter="url(#cardShadow)">
             <rect x="240" y="60" width="180" height="100" rx="10" fill="#F3EEE2" stroke="#DED4BD" stroke-width="1"/>
             <text x="330" y="92" text-anchor="middle" font-size="11" fill="#56524A" letter-spacing="1">02 . AUDITER</text>
-            <text x="330" y="118" text-anchor="middle" font-size="15" font-weight="600" fill="#0F0E0C" font-family="Inter,sans-serif">6 contrôles automatisés</text>
+            <text x="330" y="118" text-anchor="middle" font-size="15" font-weight="600" fill="#0F0E0C" font-family="Inter,sans-serif">Contrôles automatisés</text>
             <text x="330" y="138" text-anchor="middle" font-size="11" fill="#56524A">HTML . schéma . entité</text>
           </g>
 
@@ -1063,8 +1069,8 @@
           <g filter="url(#cardShadow)">
             <rect x="900" y="60" width="180" height="100" rx="10" fill="#0F0E0C" stroke="#0F0E0C" stroke-width="1"/>
             <text x="990" y="92" text-anchor="middle" font-size="11" fill="#B8915E" letter-spacing="1">RÉSULTAT</text>
-            <text x="990" y="118" text-anchor="middle" font-size="15" font-weight="600" fill="#FAF6EE" font-family="Inter,sans-serif">Les moteurs IA vous citent</text>
-            <text x="990" y="138" text-anchor="middle" font-size="11" fill="#E6DDC8">ChatGPT . Perplexity . AIO</text>
+            <text x="990" y="118" text-anchor="middle" font-size="14" font-weight="600" fill="#FAF6EE" font-family="Inter,sans-serif">Corrections vérifiées</text>
+            <text x="990" y="138" text-anchor="middle" font-size="11" fill="#E6DDC8">mesuré, non garanti</text>
           </g>
 
           <!-- arrows between nodes -->
@@ -1104,7 +1110,7 @@
           <div class="num">03</div>
           <div>
             <h3>Audit, puis revue</h3>
-            <p>Six contrôles automatisés par passage, revus par un humain avant tout envoi. Les scores alimentent une tendance, des budgets et des alertes. Fail-closed en cas d'identifiants manquants. Pas de zéros silencieux.</p>
+            <p>Des contrôles automatisés à chaque passage, sans mesure des citations, revus par un humain avant tout envoi. Les scores alimentent une tendance, des budgets et des alertes. Fail-closed en cas d'identifiants manquants. Pas de zéros silencieux.</p>
             <code>POST /audits/run · /audits/html · /audits/schema</code>
           </div>
         </div>
@@ -1130,7 +1136,9 @@
   <span class="c-key">"measured"</span>:   <span class="c-str">"crawl_comprehension"</span>,
   <span class="c-key">"visibility"</span>: <span class="c-str">"not_measured"</span>,
   <span class="c-key">"citation"</span>:   <span class="c-str">"not_measured"</span>,
-  <span class="c-key">"actions"</span>:    <span class="c-str">[ { "priority": 1, "approval_required": true } ]</span>
+  <span class="c-key">"actions"</span>:    <span class="c-str">[
+    { "priority": 1, "approval_required": true }
+  ]</span>
 <span class="c-key">}</span></pre>
       </div>
     </div>
@@ -1334,7 +1342,6 @@
         <h2>Montrez-moi où la croissance organique se bloque.</h2>
         <p>Envoyez votre URL sur la page d'audit. Nous examinons les preuves d'exploration, les faits d'entreprise et les opportunités de recherche, puis envoyons les points clés sous cinq jours ouvrés. L'Audit complet à 500 € comprend dix opportunités prioritaires et une restitution avec un stratège. Sans engagement et sans promesse de classement.</p>
         <a href="/fr/audit/" class="btn">Obtenir mon audit de croissance →</a>
-        <div class="audit-meta">CLAVIER : <kbd>/</kbd> venir ici · <kbd>?</kbd> raccourcis · <kbd>g</kbd> haut · <kbd>G</kbd> bas</div>
       </div>
     </div>
   </section>

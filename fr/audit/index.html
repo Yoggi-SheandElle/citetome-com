@@ -533,7 +533,21 @@
       if(!f) return;
 
       var ENDPOINT = 'https://api.citetome.com/public/audit-request';
-      var FETCH_TIMEOUT_MS = 45000;
+      var FETCH_TIMEOUT_MS = 90000;
+      var WAKE_NOTICE_MS = 8000;
+      var HEALTH_URL = 'https://api.citetome.com/health';
+
+      // The API host sleeps when idle and needs up to about a minute to start.
+      // Wake it as soon as the page loads and again when the visitor starts typing.
+      function warmUp(){
+        try { fetch(HEALTH_URL, { mode:'no-cors', cache:'no-store' }).catch(function(){}); } catch(_){}
+      }
+      warmUp();
+      (function(){
+        var u = document.getElementById('url');
+        if(!u) return;
+        u.addEventListener('focus', function once(){ u.removeEventListener('focus', once); warmUp(); });
+      })();
 
       // Plan context from ?plan= (set by the pricing page CTAs).
       var PLAN_LABELS = { 'audit':'Audit', 'audit-pro':'Audit Pro', 'starter':'Starter', 'standard':'Standard', 'premium':'Premium' };
@@ -715,10 +729,10 @@
       function showMailtoFallback(href, reason){
         clearChildren(fb);
         var p1 = document.createElement('div');
-        p1.appendChild(document.createTextNode(reason + ' Votre client e-mail va se lancer avec vos informations préremplies. En cas de blocage, '));
+        p1.appendChild(document.createTextNode(reason + ' Si aucun e-mail de confirmation n\'arrive dans les 15 minutes, vous pouvez '));
         var a = document.createElement('a');
         a.href = href;
-        a.textContent = 'cliquez ici';
+        a.textContent = 'envoyer votre demande par e-mail';
         p1.appendChild(a);
         p1.appendChild(document.createTextNode(' ou écrivez à '));
         var m = document.createElement('a');
@@ -727,7 +741,6 @@
         p1.appendChild(m);
         p1.appendChild(document.createTextNode(' directement.'));
         fb.appendChild(p1);
-        try { window.location.href = href; } catch(_){}
       }
 
       var submitBtn = f.querySelector('button[type="submit"]');
@@ -771,27 +784,44 @@
           region:    field('region')    || null,
           languages: field('languages') || null,
           notes:     field('notes')     || null,
-          plan:      planSlug
+          plan:      planSlug,
+          source:    (f.elements['source'] && f.elements['source'].value) || null
         };
 
         setSubmitting(true);
         fb.textContent = 'Audit en cours...';
 
-        var controller = null, timeoutId = null;
-        var fetchOpts = {
-          method: 'POST',
-          headers: { 'Content-Type':'application/json', 'Accept':'application/json' },
-          body: JSON.stringify(payload)
-        };
-        if(typeof AbortController === 'function'){
-          controller = new AbortController();
-          fetchOpts.signal = controller.signal;
-          timeoutId = setTimeout(function(){ try { controller.abort(); } catch(_){} }, FETCH_TIMEOUT_MS);
+        var body = JSON.stringify(payload);
+
+        // One POST, retried once on a timeout or network error. A 409 on any
+        // attempt means an earlier attempt already reached the server.
+        function attempt(n){
+          var controller = null, timeoutId = null;
+          var fetchOpts = {
+            method: 'POST',
+            headers: { 'Content-Type':'application/json', 'Accept':'application/json' },
+            body: body
+          };
+          if(typeof AbortController === 'function'){
+            controller = new AbortController();
+            fetchOpts.signal = controller.signal;
+            timeoutId = setTimeout(function(){ try { controller.abort(); } catch(_){} }, FETCH_TIMEOUT_MS);
+          }
+          var wakeId = setTimeout(function(){ fb.textContent = 'Notre serveur se réveille. Cela peut prendre jusqu\'à une minute, gardez cette page ouverte.'; }, WAKE_NOTICE_MS);
+          function done(){ if(timeoutId) clearTimeout(timeoutId); clearTimeout(wakeId); }
+          return fetch(ENDPOINT, fetchOpts).then(function(r){ done(); return r; }, function(err){
+            done();
+            if(n < 2){
+              if(window.console) console.warn('Citetome audit submit: attempt ' + n + ' failed, retrying', err);
+              fb.textContent = 'Toujours en attente de notre serveur. Nouvel essai...';
+              return attempt(n + 1);
+            }
+            throw err;
+          });
         }
 
-        fetch(ENDPOINT, fetchOpts)
+        attempt(1)
           .then(function(r){
-            if(timeoutId) clearTimeout(timeoutId);
             if(r.status === 201){
               return r.json().then(function(data){
                 var ref = (data && data.request_id) ? ' Reference #' + data.request_id + '.' : '';
@@ -804,8 +834,9 @@
                 f.reset();
               });
             } else if(r.status === 409){
-              fb.textContent = 'Nous avons déjà une demande pour ce domaine et cet e-mail dans les dernières minutes. Vérifiez votre boîte de réception, ou patientez un peu avant de réessayer.';
-              trackConversion('audit_request_duplicate', { plan: planSlug || 'none' });
+              fb.textContent = 'Bien reçu. Votre audit tourne en ce moment - nous relisons le rapport et vous le transmettons par e-mail.';
+              trackConversion('audit_request_submitted', { plan: planSlug || 'none', status: 409 });
+              f.reset();
             } else if(r.status === 429){
               fb.textContent = 'Plusieurs demandes en peu de temps. Merci de patienter quelques minutes avant de réessayer.';
               trackConversion('audit_request_rate_limited', { plan: planSlug || 'none' });
@@ -819,9 +850,8 @@
             }
           })
           .catch(function(err){
-            if(timeoutId) clearTimeout(timeoutId);
             var aborted = err && err.name === 'AbortError';
-            if(window.console) console.error('Citetome audit submit:', aborted ? 'timeout after ' + FETCH_TIMEOUT_MS + 'ms' : err);
+            if(window.console) console.error('Citetome audit submit:', aborted ? 'timeout after ' + FETCH_TIMEOUT_MS + 'ms (2 attempts)' : err);
             showMailtoFallback(buildMailto(), aborted ? 'Notre serveur a mis trop de temps à répondre.' : 'Erreur réseau en contactant notre serveur.');
             trackConversion(aborted ? 'audit_request_timeout' : 'audit_request_network_error', { plan: planSlug || 'none' });
           })

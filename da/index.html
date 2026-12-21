@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Evidensbaseret vækst i Google- og AI-søgning - Citetome</title>
-  <meta name="description" content="Find 10 vækstmuligheder i Google- og AI-søgning. Verificerede fakta bliver til ejergodkendt indhold og siteforbedringer.">
-  <meta property="og:title" content="Citetome - Evidensbaseret organisk vækst">
-  <meta property="og:description" content="Find 10 prioriterede vækstmuligheder i Google- og AI-søgning med verificeret virksomhedsevidens og menneskelig gennemgang.">
+  <title>Find, ret og bekræft det, Google og AI læser forkert - Citetome</title>
+  <meta name="description" content="Citetome finder manglende eller modstridende virksomhedsfakta og tekniske huller på dit website, foreslår rettelser med belæg, som du godkender, og tjekker, at de er live på alle sprog.">
+  <meta property="og:title" content="Citetome - Find, ret og bekræft">
+  <meta property="og:description" content="Rettelser med belæg, som du godkender, installeret og tjekket live på alle sprog. Ingen garanti for placeringer eller citeringer.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://citetome.com/da/">
   <meta property="og:site_name" content="Citetome">
@@ -15,8 +15,8 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="675">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Citetome - Evidensbaseret organisk vækst">
-  <meta name="twitter:description" content="Find 10 prioriterede vækstmuligheder i Google- og AI-søgning med verificeret virksomhedsevidens og menneskelig gennemgang.">
+  <meta name="twitter:title" content="Citetome - Find, ret og bekræft">
+  <meta name="twitter:description" content="Rettelser med belæg, som du godkender, installeret og tjekket live på alle sprog. Ingen garanti for placeringer eller citeringer.">
   <meta name="theme-color" content="#FAF6EE">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta name="author" content="Yossra Benzad">
@@ -75,7 +75,7 @@
   <link rel="preconnect" href="https://api.citetome.com">
   <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;1,500&family=Inter:wght@400;450;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
 
   <style>
     :root {
@@ -496,6 +496,7 @@
     }
     .stat .big small { font-size: 0.45em; color: var(--gold); margin-left: 3px; font-weight: 500; }
     .stat .label { margin-top: 14px; font-family: var(--mono); font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-mid); }
+
     /* benchmark visuals */
     .bench-viz {
       margin-top: 1px;
@@ -680,6 +681,40 @@
     .flow-diagram { overflow-x: auto !important; -webkit-overflow-scrolling: touch; }
     @media (max-width: 720px) { .flow-diagram svg { min-width: 860px; } }
     @media (max-width: 920px) { .hero-decor { display: none; } }
+    /* v2 components */
+    .v2-grid { display:grid; gap:16px; margin-top:24px; }
+    .v2-grid-3 { grid-template-columns: repeat(3, 1fr); }
+    .v2-grid-2 { grid-template-columns: repeat(2, 1fr); }
+    @media (max-width: 920px) { .v2-grid-3 { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 640px) { .v2-grid-3, .v2-grid-2 { grid-template-columns: 1fr; } }
+    .v2-card { padding:24px; background:var(--bone); border:1px solid var(--rule); border-radius:12px; }
+    .v2-card h3 { font-size:18px; margin-bottom:8px; }
+    .v2-card p { font-size:14.5px; line-height:1.6; color:var(--ink-mid); margin:0; max-width:none; }
+    .v2-label { display:inline-block; font-family:var(--mono); font-size:11px; letter-spacing:1.2px; text-transform:uppercase; color:var(--gold); margin-bottom:10px; }
+    .v2-loop { list-style:none; padding:0; margin:32px 0 0; display:grid; grid-template-columns:repeat(5,1fr); gap:12px; counter-reset:none; }
+    @media (max-width: 1000px) { .v2-loop { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 640px) { .v2-loop { grid-template-columns: 1fr; } }
+    .v2-loop li { padding:20px; background:var(--bone); border:1px solid var(--rule); border-radius:12px; }
+    .v2-loop li.last { background:var(--ink); border-color:var(--ink); }
+    .v2-loop li.last h3, .v2-loop li.last p { color:var(--paper); }
+    .v2-loop .n { font-family:var(--mono); font-size:12px; color:var(--gold); letter-spacing:1px; }
+    .v2-loop h3 { font-size:18px; margin:6px 0 8px; }
+    .v2-loop p { font-size:14px; line-height:1.55; color:var(--ink-mid); margin:0; max-width:none; }
+    .v2-trail { list-style:none; margin:0; padding:6px 0; }
+    .v2-trail li { display:grid; grid-template-columns:78px 1fr auto; gap:12px; align-items:start; padding:10px 0; border-top:1px solid var(--rule); font-size:12.5px; line-height:1.45; color:var(--ink-mid); }
+    .v2-trail li:first-child { border-top:0; }
+    .v2-k { font-family:var(--mono); font-size:10.5px; letter-spacing:1px; text-transform:uppercase; color:var(--ink); padding-top:1px; }
+    .v2-s { font-family:var(--mono); font-size:10.5px; padding:2px 8px; border-radius:999px; white-space:nowrap; }
+    .v2-s.ok { background:#E3EEE6; color:#2F5D43; }
+    .v2-s.warn { background:#F4E7CF; color:#7A5C36; }
+    .v2-proof { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:24px; }
+    @media (max-width: 760px) { .v2-proof { grid-template-columns:1fr; } }
+    .v2-stat { padding:28px 24px; background:var(--bone); border:1px solid var(--rule); border-radius:12px; }
+    .v2-stat .big { font-size:clamp(36px,4vw,52px); font-weight:600; letter-spacing:-0.02em; line-height:1; margin-bottom:12px; }
+    .v2-stat .label { font-size:14.5px; color:var(--ink-mid); line-height:1.5; }
+    .v2-stat .big small { font-size:.45em; color:var(--ink-mid); margin-left:4px; font-weight:500; }
+    .v2-soon { display:inline-block; vertical-align:middle; font-family:var(--mono); font-size:10px; letter-spacing:1px; text-transform:uppercase; color:#7A5C36; background:#F4E7CF; padding:2px 7px; border-radius:999px; margin-left:6px; font-weight:500; }
+    .v2-note { margin-top:20px; font-size:14px; color:var(--ink-mid); }
     .v3-price { display:grid; grid-template-columns:1fr 1.25fr 1fr; gap:14px; margin-top:24px; }
     @media (max-width:860px){ .v3-price { grid-template-columns:1fr; } }
     .v3-pstep { display:flex; flex-direction:column; gap:6px; padding:24px; background:var(--bone); border:1px solid var(--rule); border-radius:14px; color:var(--ink); text-decoration:none; transition:transform .2s var(--ease), border-color .2s var(--ease); }
@@ -690,6 +725,77 @@
     .v3-pname { font-size:17px; font-weight:600; }
     .v3-pprice { font-size:30px; font-weight:600; letter-spacing:-.02em; }
     .v3-pdesc { font-size:14px; line-height:1.5; color:var(--ink-mid); }
+    /* v3 interactive */
+    .v3-hero h1 { font-size: clamp(42px, 5vw, 72px); }
+    .v3-sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); }
+    .v3-scan { display:flex; gap:8px; max-width:520px; background:var(--bone); border:1px solid var(--rule); border-radius:14px; padding:6px; box-shadow:0 8px 24px -16px rgba(15,14,12,.25); }
+    .v3-scan input { flex:1; min-width:0; border:0; background:transparent; font:inherit; font-size:17px; padding:10px 12px; color:var(--ink); outline:none; }
+    .v3-scan:focus-within { border-color:var(--ink); }
+    .v3-scan-hint { font-size:13px; color:var(--ink-mid); margin:10px 0 22px; }
+    @media (max-width:520px){ .v3-scan { flex-direction:column; } .v3-scan .btn { width:100%; justify-content:center; } }
+    .v3-demo { background:var(--bone); border:1px solid var(--rule); border-radius:16px; padding:18px; box-shadow:0 30px 60px -30px rgba(15,14,12,.35); position:relative; }
+    .v3-demo-head { display:flex; justify-content:space-between; font-family:var(--mono); font-size:10.5px; letter-spacing:1.2px; color:var(--ink-mid); margin-bottom:12px; }
+    .v3-illus { color:var(--gold); text-transform:uppercase; }
+    .v3-tabs { display:flex; gap:6px; overflow-x:auto; scrollbar-width:none; }
+    .v3-tab { flex:1; white-space:nowrap; font:inherit; font-size:13px; font-weight:500; padding:8px 10px; border-radius:8px; border:1px solid var(--rule); background:transparent; color:var(--ink-mid); cursor:pointer; transition:all .2s var(--ease); }
+    .v3-tab.on { background:var(--ink); color:var(--paper); border-color:var(--ink); }
+    .v3-tab:focus-visible, .v3-btn:focus-visible, .v3-switch button:focus-visible { outline:2px solid var(--gold); outline-offset:2px; }
+    .v3-bar { height:2px; background:var(--rule); border-radius:2px; margin:10px 0 14px; overflow:hidden; }
+    .v3-bar span { display:block; height:100%; width:0; background:var(--gold); }
+    .v3-pane { display:none; min-height:232px; animation:v3in .35s var(--ease); }
+    .v3-pane.on { display:block; }
+    @keyframes v3in { from { opacity:0; transform:translateY(6px);} to { opacity:1; transform:none; } }
+    .v3-row, .v3-vrow, .v3-fact { display:flex; justify-content:space-between; gap:10px; padding:9px 0; border-top:1px solid var(--rule); font-family:var(--mono); font-size:12.5px; color:var(--ink); }
+    .v3-row:first-child, .v3-vrow:first-child, .v3-fact:first-child { border-top:0; }
+    .v3-pane.on .v3-row, .v3-pane.on .v3-vrow { animation:v3in .4s var(--ease) both; }
+    .v3-pane.on .v3-row:nth-child(2), .v3-pane.on .v3-vrow:nth-child(2){animation-delay:.15s}
+    .v3-pane.on .v3-row:nth-child(3), .v3-pane.on .v3-vrow:nth-child(3){animation-delay:.3s}
+    .v3-pane.on .v3-row:nth-child(4), .v3-pane.on .v3-vrow:nth-child(4){animation-delay:.45s}
+    .v3-pane.on .v3-row:nth-child(5), .v3-pane.on .v3-vrow:nth-child(5){animation-delay:.6s}
+    .v3-ok, .v3-warn, .v3-miss { font-size:11px; padding:2px 8px; border-radius:999px; white-space:nowrap; }
+    .v3-ok { background:#E3EEE6; color:#2F5D43; }
+    .v3-warn { background:#F4E7CF; color:#7A5C36; }
+    .v3-miss { background:#F3DDD5; color:#8A3B22; }
+    .v3-cap { font-size:13px; color:var(--ink-mid); margin:12px 0 0; }
+    .v3-code { background:var(--ink); color:#E8DDC8; font-family:var(--mono); font-size:12px; line-height:1.6; border-radius:10px; padding:14px; margin:0 0 10px; overflow-x:auto; white-space:pre; }
+    .v3-code .c { color:#8C8577; }
+    .v3-code .add { display:inline-block; width:calc(100% + 28px); background:rgba(127,191,143,.16); color:#BFE3C7; margin:0 -14px; padding:0 14px; }
+    .v3-quote { font-size:13px; color:var(--ink); background:var(--paper); border-left:3px solid var(--gold); padding:8px 10px; border-radius:4px; }
+    .v3-quote span { display:block; font-family:var(--mono); font-size:10.5px; color:var(--ink-mid); margin-top:2px; }
+    .v3-held { font-size:12.5px; color:#7A5C36; margin-top:10px; }
+    .v3-approve { padding:8px 0; }
+    .v3-approve-title { font-weight:600; font-size:17px; }
+    .v3-approve-meta { font-family:var(--mono); font-size:11.5px; color:var(--ink-mid); margin:4px 0 18px; }
+    .v3-btns { display:flex; gap:8px; flex-wrap:wrap; }
+    .v3-btn { font:inherit; font-size:14px; padding:10px 16px; border-radius:10px; border:1px solid var(--rule); background:var(--paper); cursor:pointer; color:var(--ink); }
+    .v3-btn.v3-yes { background:var(--ink); color:var(--paper); border-color:var(--ink); }
+    .v3-btn.v3-yes.pressed { background:#2F5D43; border-color:#2F5D43; }
+    .v3-approved { margin-top:16px; font-size:13px; color:#2F5D43; opacity:0; transition:opacity .3s; }
+    .v3-approved.show { opacity:1; }
+    .v3-result { margin-top:4px; }
+    .v3-result .v3-rhead { display:flex; justify-content:space-between; font-weight:600; margin-bottom:6px; }
+    .v3-result .v3-rnote { font-size:12.5px; color:var(--ink-mid); margin:10px 0 12px; }
+    .v3-split { display:grid; grid-template-columns: 1.1fr 1fr; gap:28px 40px; align-items:start; }
+    .v3-switch { grid-column:1 / -1; display:inline-flex; justify-self:start; background:var(--bone); border:1px solid var(--rule); border-radius:999px; padding:4px; }
+    .v3-switch button { font:inherit; font-size:14px; padding:9px 16px; border-radius:999px; border:0; background:transparent; color:var(--ink-mid); cursor:pointer; }
+    .v3-switch button.on { background:var(--ink); color:var(--paper); }
+    .v3-views { position:relative; }
+    .v3-view { display:none; animation:v3in .35s var(--ease); }
+    .v3-view.on { display:block; }
+    .v3-page, .v3-facts { background:var(--bone); border:1px solid var(--rule); border-radius:12px; padding:22px; min-height:220px; }
+    .v3-page-h { font-family:'EB Garamond',serif; font-size:26px; margin-bottom:10px; }
+    .v3-page p { font-size:15px; color:var(--ink-mid); margin:0 0 8px; max-width:none; }
+    .v3-points { list-style:none; padding:0; margin:0; display:grid; gap:16px; }
+    .v3-points li { font-size:15px; line-height:1.6; color:var(--ink-mid); padding-left:16px; border-left:2px solid var(--gold); }
+    .v3-points strong { color:var(--ink); }
+    @media (max-width: 860px){ .v3-split { grid-template-columns:1fr; } .v3-switch { justify-self:stretch; } .v3-switch button { flex:1; } }
+    .v3-loop li { transition: background .4s var(--ease), border-color .4s var(--ease), transform .4s var(--ease); }
+    .v3-loop li.lit { background:var(--ink); border-color:var(--ink); transform:translateY(-2px); }
+    .v3-loop li.lit h3, .v3-loop li.lit p { color:var(--paper); }
+    .v3-loop li.last:not(.lit) { background:var(--bone); border-color:var(--rule); }
+    .v3-loop li.last:not(.lit) h3, .v3-loop li.last:not(.lit) p { color:inherit; }
+    .v3-loop li.last:not(.lit) p { color:var(--ink-mid); }
+    @media (prefers-reduced-motion: reduce) { .v3-pane, .v3-view, .v3-pane.on .v3-row, .v3-pane.on .v3-vrow { animation:none; } .v3-loop li { transition:none; } }
   </style>
 </head>
 <body>
@@ -711,10 +817,9 @@
       <a href="/da/audit/#form" class="nav-cta-mobile" aria-label="Kør det gratis tjek">Gratis tjek</a>
       <div class="nav-links">
         <a href="#how" data-section="how">Sådan virker det</a>
-        <a href="#network" data-section="network">Evidens</a>
+        <a href="#proof" data-section="proof">Bevis</a>
         <a href="#pricing" data-section="pricing">Priser</a>
         <a href="#faq" data-section="faq">FAQ</a>
-        <a href="https://api.citetome.com/customer" target="_blank" rel="noopener" title="Live kundedashboard">Konsol</a>
         <span class="lang-switch"><a href="/" lang="en" hreflang="en">EN</a><a href="/da/" class="on" aria-current="true">DA</a><a href="/fr/" lang="fr" hreflang="fr">FR</a></span>
         <a href="/da/audit/#form" class="btn">Gratis tjek</a>
       </div>
@@ -724,547 +829,217 @@
   <main id="main">
 
   <!-- hero -->
-  <header class="hero">
-
-    <!-- 3D extruded brackets ornament -->
-    <svg class="hero-decor" id="hero-decor" viewBox="0 0 600 600" fill="none" aria-hidden="true">
-      <defs>
-        <linearGradient id="bracketFace" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#1A1813"/>
-          <stop offset="100%" stop-color="#0F0E0C"/>
-        </linearGradient>
-        <linearGradient id="bracketSide" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#3B342A"/>
-          <stop offset="100%" stop-color="#1A1813"/>
-        </linearGradient>
-        <linearGradient id="bracketTop" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0%" stop-color="#56524A"/>
-          <stop offset="100%" stop-color="#2A2722"/>
-        </linearGradient>
-        <radialGradient id="orb" cx="0.4" cy="0.35" r="0.7">
-          <stop offset="0%" stop-color="#E8C28F"/>
-          <stop offset="55%" stop-color="#B8915E"/>
-          <stop offset="100%" stop-color="#7A5C36"/>
-        </radialGradient>
-        <radialGradient id="orbHighlight" cx="0.3" cy="0.25" r="0.5">
-          <stop offset="0%" stop-color="rgba(255,245,220,0.9)"/>
-          <stop offset="60%" stop-color="rgba(255,245,220,0)"/>
-        </radialGradient>
-      </defs>
-
-      <!-- opening bracket ｢ - extruded right + down -->
-      <g transform="translate(80 80)">
-        <!-- shadow plate (deepest layer) -->
-        <path d="M0 200 L0 0 L200 0 L200 30 L30 30 L30 200 Z" fill="url(#bracketSide)" transform="translate(20 20)"/>
-        <!-- middle slab -->
-        <path d="M0 200 L0 0 L200 0 L200 30 L30 30 L30 200 Z" fill="url(#bracketTop)" transform="translate(10 10)"/>
-        <!-- front face -->
-        <path d="M0 200 L0 0 L200 0 L200 30 L30 30 L30 200 Z" fill="url(#bracketFace)"/>
-        <!-- highlight edge -->
-        <path d="M0 0 L200 0 L200 4 L4 4 L4 200 L0 200 Z" fill="rgba(232,221,200,0.15)"/>
-      </g>
-
-      <!-- closing bracket ｣ - extruded left + down -->
-      <g transform="translate(320 320)">
-        <path d="M200 0 L200 200 L0 200 L0 170 L170 170 L170 0 Z" fill="url(#bracketSide)" transform="translate(20 20)"/>
-        <path d="M200 0 L200 200 L0 200 L0 170 L170 170 L170 0 Z" fill="url(#bracketTop)" transform="translate(10 10)"/>
-        <path d="M200 0 L200 200 L0 200 L0 170 L170 170 L170 0 Z" fill="url(#bracketFace)"/>
-        <path d="M200 200 L0 200 L0 196 L196 196 L196 0 L200 0 Z" fill="rgba(15,14,12,0.35)"/>
-      </g>
-
-      <!-- golden orb between the brackets (the cited entity) -->
-      <g transform="translate(220 220)">
-        <ellipse cx="80" cy="92" rx="60" ry="12" fill="rgba(15,14,12,0.18)"/>
-        <circle cx="80" cy="80" r="56" fill="url(#orb)"/>
-        <circle cx="80" cy="80" r="56" fill="url(#orbHighlight)"/>
-        <circle cx="80" cy="80" r="56" fill="none" stroke="rgba(15,14,12,0.10)" stroke-width="1"/>
-      </g>
-    </svg>
-
+  <header class="hero v3-hero">
     <div class="container">
       <div class="hero-grid">
         <div class="reveal">
-          <span class="tag"><span class="dot"></span> Evidensbaseret organisk vækst for flersprogede virksomheder</span>
+          <span class="tag"><span class="dot"></span> Find · Ret · Bekræft, til Google- og AI-søgning</span>
           <h1>
-            Find de 10 største vækstmuligheder i Google- og AI-søgning<br/>
-            <em>med evidens bag hver</em>.
+            Ret det, Google og AI læser forkert.<br/>
+            <em>Og tjek, at det er live.</em>
           </h1>
-          <p class="hero-sub" style="font-size:19px;font-weight:500;color:var(--ink);max-width:60ch;margin-bottom:16px;">
-            Citetome kombinerer søgedata, crawl-evidens og ejergodkendte virksomhedsfakta for at vise, hvad I skal forbedre, hvilket indhold I skal skabe, og hvad I skal måle bagefter. Alle anbefalinger kan gennemgås.
+          <p class="hero-sub" style="font-size:19px;font-weight:500;color:var(--ink);max-width:56ch;margin-bottom:22px;">
+            Citetome læser alle sider på dit website, foreslår rettelser citeret ordret fra dine egne sider og tjekker dem live på alle sprog, når du har godkendt dem.
           </p>
-          <p class="hero-sub">
-            Bygget i København til danske og europæiske virksomheder, også med sites på flere sprog. Et menneske gennemgår fundene, før du ser dem. Ingen trafik, placering eller citering garanteres.
-          </p>
-          <div class="hero-actions">
-            <a href="/da/audit/#form" class="btn btn-lg">Kør det gratis tjek <span class="arrow">→</span></a>
-            <a href="/da/audit/#form" class="btn btn-ghost btn-lg">Kør den gratis scanning</a>
-          </div>
+          <form class="v3-scan" id="v3-scan" novalidate>
+            <label for="v3-url" class="v3-sr">Dit website</label>
+            <input id="v3-url" name="url" type="text" inputmode="url" autocomplete="url" placeholder="dinvirksomhed.dk" required>
+            <button type="submit" class="btn btn-lg">Tjek mit website <span class="arrow">→</span></button>
+          </form>
+          <p class="v3-scan-hint">Gratis. Seks signaler på få sekunder. Ingen e-mail.</p>
           <div class="hero-trust">
             <span><span class="dot"></span>Menneskeligt gennemgået</span>
             <span>·</span>
             <span>Ejergodkendt</span>
             <span>·</span>
-            <span>Ingen placeringsgarantier</span>
-            <span>·</span>
-            <span>Ingen citeringsgarantier</span>
+            <span>Ingen garanti for placeringer eller citeringer</span>
           </div>
         </div>
 
-        <aside class="reveal d1">
-         <div class="pc-stage">
-          <div class="product-card" id="product-card">
-            <header class="pc-head">
-              <span class="lbl">CITETOME · EVIDENSGENNEMGANG</span>
-              <span class="live">EKSEMPEL <span id="live-stamp">· EJERKONTROLLERET</span></span>
-            </header>
-            <div class="pc-summary">
-              <div class="cell">
-                <span class="k">Gennemgang</span>
-                <span class="v" style="font-size: 17px;">Illustrativ</span>
+        <aside class="reveal d1" aria-label="Sådan går en rettelse fra fund til live">
+          <div class="v3-demo" id="v3-demo">
+            <div class="v3-demo-head">
+              <span class="lbl">CITETOME · ÉN RETTELSE</span>
+              <span class="v3-illus">Eksempel</span>
+            </div>
+            <div class="v3-tabs" role="tablist">
+              <button role="tab" class="v3-tab on" data-step="0" aria-selected="true">1 Find</button>
+              <button role="tab" class="v3-tab" data-step="1" aria-selected="false">2 Ret</button>
+              <button role="tab" class="v3-tab" data-step="2" aria-selected="false">3 Godkend</button>
+              <button role="tab" class="v3-tab" data-step="3" aria-selected="false">4 Bekræft</button>
+            </div>
+            <div class="v3-bar"><span id="v3-bar"></span></div>
+
+            <div class="v3-pane on" data-pane="0" role="tabpanel">
+              <div class="v3-scanlist">
+                <div class="v3-row"><span>/</span><span class="v3-ok">ok</span></div>
+                <div class="v3-row"><span>/om-os/</span><span class="v3-warn">adresse kun i tekst</span></div>
+                <div class="v3-row"><span>/en/about/</span><span class="v3-warn">åbningstider afviger</span></div>
+                <div class="v3-row"><span>/kontakt/</span><span class="v3-warn">ingen virksomhedsdata</span></div>
+                <div class="v3-row"><span>/menu/</span><span class="v3-warn">12 priser ikke maskinlæsbare</span></div>
               </div>
-              <div class="cell">
-                <span class="k">Målt</span>
-                <span class="v" id="pc-sites">Crawl</span>
-              </div>
-              <div class="cell">
-                <span class="k">Godkendelse</span>
-                <span class="v" id="pc-entities">Krævet</span>
+              <p class="v3-cap"><strong>56 sider læst</strong> på dansk og engelsk. 4 huller prioriteret efter betydning.</p>
+            </div>
+
+            <div class="v3-pane" data-pane="1" role="tabpanel">
+<pre class="v3-code"><span class="c">// tilføjet på alle sider, DA + EN</span>
+{
+  "@type": "Bakery",
+  "name": "Nordhavn Bageri",
+<span class="add">+ "address": "Århusgade 12, 2100 København Ø",</span>
+<span class="add">+ "openingHours": "Mo-Sa 07:00-17:00",</span>
+<span class="add">+ "telephone": "+45 00 00 00 00"</span>
+}</pre>
+              <div class="v3-quote">“Århusgade 12, 2100 København Ø” <span>citeret fra /om-os/</span></div>
+              <div class="v3-held">Holdt tilbage: et momsnummer, som ingen side nævner. Aldrig gættet.</div>
+            </div>
+
+            <div class="v3-pane" data-pane="2" role="tabpanel">
+              <div class="v3-approve">
+                <div class="v3-approve-title">Virksomhedsoplysninger, DA + EN</div>
+                <div class="v3-approve-meta">3 værdier · 3 citater · 1 holdt tilbage</div>
+                <div class="v3-btns">
+                  <button type="button" class="v3-btn v3-yes" id="v3-yes">Godkend</button>
+                  <button type="button" class="v3-btn">Ret</button>
+                  <button type="button" class="v3-btn">Afvis</button>
+                </div>
+                <div class="v3-approved" id="v3-approved">Godkendt af ejeren · logget · kan fortrydes</div>
               </div>
             </div>
-            <div class="pc-rows">
-              <div class="pc-row">
-                <span class="site">Virksomhedsidentitet <span class="country">1P</span></span>
-                <span class="score">3/3</span>
-                <svg class="spark" viewBox="0 0 100 22" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,14 14,12 28,10 42,8 56,6 70,4 84,3 100,2" fill="none" stroke="#2F5D43" stroke-width="1.4"/></svg>
-                <span class="status ok">OK</span>
-              </div>
-              <div class="pc-row">
-                <span class="site">Kanonisk URL <span class="country">1P</span></span>
-                <span class="score">1/1</span>
-                <svg class="spark" viewBox="0 0 100 22" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,16 14,15 28,14 42,13 56,10 70,6 84,3 100,2" fill="none" stroke="#2F5D43" stroke-width="1.4"/></svg>
-                <span class="status ok">OK</span>
-              </div>
-              <div class="pc-row">
-                <span class="site">Virksomhedsbeskrivelse <span class="country">1P</span></span>
-                <span class="score">1/1</span>
-                <svg class="spark" viewBox="0 0 100 22" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,15 14,13 28,11 42,9 56,7 70,5 84,3 100,2" fill="none" stroke="#2F5D43" stroke-width="1.4"/></svg>
-                <span class="status ok">OK</span>
-              </div>
-              <div class="pc-row">
-                <span class="site">Produktfakta <span class="country">DOK</span></span>
-                <span class="score">4/6</span>
-                <svg class="spark" viewBox="0 0 100 22" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,15 14,14 28,12 42,10 56,7 70,5 84,3 100,2" fill="none" stroke="#2F5D43" stroke-width="1.4"/></svg>
-                <span class="status ok">OK</span>
-              </div>
-              <div class="pc-row">
-                <span class="site">Politikker og retur <span class="country">DOK</span></span>
-                <span class="score">2/4</span>
-                <svg class="spark" viewBox="0 0 100 22" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,16 14,14 28,12 42,9 56,7 70,4 84,3 100,2" fill="none" stroke="#2F5D43" stroke-width="1.4"/></svg>
-                <span class="status ok">OK</span>
-              </div>
-              <div class="pc-row">
-                <span class="site">Sprogversioner <span class="country">WEB</span></span>
-                <span class="score">3/4</span>
-                <svg class="spark" viewBox="0 0 100 22" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,15 14,13 28,12 42,10 56,8 70,5 84,3 100,2" fill="none" stroke="#2F5D43" stroke-width="1.4"/></svg>
-                <span class="status ok">OK</span>
-              </div>
-              <div class="pc-row">
-                <span class="site">Kildeevidens <span class="country">DOK</span></span>
-                <span class="score">5/7</span>
-                <svg class="spark" viewBox="0 0 100 22" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,14 14,12 28,10 42,8 56,6 70,5 84,4 100,4" fill="none" stroke="#2F5D43" stroke-width="1.4"/></svg>
-                <span class="status ok">OK</span>
-              </div>
-              <div class="pc-row">
-                <span class="site">Åbne beslutninger <span class="country">EJER</span></span>
-                <span class="score">2</span>
-                <svg class="spark" viewBox="0 0 100 22" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,13 14,12 28,11 42,10 56,9 70,8 84,7 100,6" fill="none" stroke="#2F5D43" stroke-width="1.4"/></svg>
-                <span class="status ok">OK</span>
+
+            <div class="v3-pane" data-pane="3" role="tabpanel">
+              <div class="v3-verify">
+                <div class="v3-vrow"><span>Læst fra /</span><span class="v3-ok">live</span></div>
+                <div class="v3-vrow"><span>Læst fra /en/</span><span class="v3-ok">live</span></div>
+                <div class="v3-vrow"><span>Markup gyldig</span><span class="v3-ok">ja</span></div>
+                <div class="v3-vrow"><span>Nyt udgangspunkt</span><span class="v3-ok">gemt</span></div>
+                <div class="v3-vrow"><span>Før og efter-rapport</span><span class="v3-ok">sendt</span></div>
               </div>
             </div>
-            <div class="pc-caption">Illustrativ arbejdsgang. Ingen kundedata vises.</div>
-            <div class="pc-foot">
-              <span>Evidens gennemgået</span>
-              <span>Ingen auto-publicering</span>
-            </div>
+
+            <div class="v3-result" id="v3-result" hidden aria-live="polite"></div>
           </div>
-         </div>
         </aside>
       </div>
     </div>
   </header>
 
-  <!-- logo strip / engines we optimize for -->
-  <div class="logos">
-    <div class="container">
-      <div class="logos-label">Bygget til et opdagelseslandskab med</div>
-      <div class="logos-row">
-        <span class="l">ChatGPT</span>
-        <span class="l">Perplexity</span>
-        <span class="l">Google AI Overviews</span>
-        <span class="l">Claude</span>
-        <span class="l">Gemini</span>
-        <span class="l">Copilot</span>
-      </div>
-    </div>
-  </div>
-
-  <!-- features -->
-  <section id="features">
+  <!-- 01 problem -->
+  <section id="problem">
     <div class="container">
       <div class="section-head reveal">
-        <span class="eyebrow">01 · Funktioner</span>
-        <h2>Evidens først. Synlighed bagefter.</h2>
-        <p>Citetome starter med de fakta, virksomheden selv kontrollerer, registrerer evidensen og omsætter huller til ejergodkendte handlinger. Crawl-forståelse er den aktuelle beregnede komponent. Agentparathed får en score fra 0 til 100. Synlighed, citering og om en agent faktisk booker eller køber, er ikke målt.</p>
+        <span class="eyebrow">01 · Problemet</span>
+        <h2>Mennesker læser din side. Maskiner læser dens struktur.</h2>
+        <p>Skift visning og se den samme side, som en søgemaskine eller AI-assistent læser den.</p>
       </div>
-      <div class="features">
-        <div class="feature reveal">
-          <div class="icon">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-          </div>
-          <h3>Ærligt afgrænset måling</h3>
-          <p>Crawl-forståelse bygger på understøttet førstepartsevidens for virksomhedsidentitet, kanonisk URL og beskrivelse. Agentparathed får en score fra 0 til 100 ud fra crawleradgang og strukturerede signaler. Synlighed, citering og om en agent faktisk handler, præsenteres ikke som målte scorer.</p>
+      <div class="v3-split reveal">
+        <div class="v3-switch" role="group" aria-label="Vælg visning">
+          <button type="button" class="on" data-view="human" aria-pressed="true">Menneske</button>
+          <button type="button" data-view="machine" aria-pressed="false">Maskine</button>
         </div>
-        <div class="feature reveal d1">
-          <div class="icon">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+        <div class="v3-views">
+          <div class="v3-view on" data-view="human">
+            <div class="v3-page">
+              <div class="v3-page-h">Nordhavn Bageri</div>
+              <p>Surdej og kardemommeboller siden 2011. Du finder os på Århusgade 12, 2100 København Ø.</p>
+              <p>Åbent mandag til lørdag, 7 til 17. Ring på +45 00 00 00 00.</p>
+              <p>Kardemommebolle 38 kr. · Rugbrød 52 kr.</p>
+            </div>
           </div>
-          <h3>Underskrevet governance-pagt</h3>
-          <p>Én pagt pr. site, versioneret. Hver beslutning registreres med, hvem der tog den, og hvorfor.</p>
+          <div class="v3-view" data-view="machine">
+            <div class="v3-facts">
+              <div class="v3-fact"><span>Navn</span><span class="v3-ok">fundet</span></div>
+              <div class="v3-fact"><span>Adresse</span><span class="v3-miss">mangler</span></div>
+              <div class="v3-fact"><span>Åbningstider</span><span class="v3-miss">mangler</span></div>
+              <div class="v3-fact"><span>Telefon</span><span class="v3-miss">mangler</span></div>
+              <div class="v3-fact"><span>Priser</span><span class="v3-miss">mangler</span></div>
+              <div class="v3-fact"><span>Engelsk side stemmer</span><span class="v3-warn">tider afviger</span></div>
+            </div>
+          </div>
         </div>
-        <div class="feature reveal d2">
-          <div class="icon">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a13 13 0 0 1 0 18M12 3a13 13 0 0 0 0 18"/></svg>
-          </div>
-          <h3>Vidensgraf</h3>
-          <p>En evidensbaseret virksomhedsprofil samler førstepartsfakta, understøttende kilder og sprogvarianter. Den skaber ikke gensidige links eller fremstillede citeringer.</p>
-        </div>
-        <div class="feature reveal">
-          <div class="icon">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12c0-5 4-9 9-9s9 4 9 9-4 9-9 9-9-4-9-9z"/><path d="M3 12h18"/><path d="M12 3v18"/></svg>
-          </div>
-          <h3>Flersproget opsætning</h3>
-          <p>Hreflang-links, x-default og alle sprogversioner tjekkes, også om hver version har strukturerede data.</p>
-        </div>
-        <div class="feature reveal d1">
-          <div class="icon">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-          </div>
-          <h3>GDPR artikel 17-sletning</h3>
-          <p>Et sites persondata slettes på forespørgsel.</p>
-        </div>
-        <div class="feature reveal d2">
-          <div class="icon">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg>
-          </div>
-          <h3>Regressionsalarmer</h3>
-          <p>Et minimum pr. tjek, som vi aftaler med dig. Der oprettes en alarm, når en score falder mere end 10 point under minimum eller mindst 10 point i forhold til forrige måned. Højst én alarm pr. periode.</p>
-        </div>
-      </div>
-      <!-- review coverage: checks the product runs today -->
-      <div class="section-head reveal" id="coverage" style="margin-top:72px;">
-        <span class="eyebrow">Hvad gennemgangen dækker</span>
-        <h2>Tjekkene bag hver anbefaling</h2>
-        <p>Det er de tjek, Citetome kører i dag. Vi gennemgår resultaterne, før noget bliver til en anbefaling, og intet ændres på dit website uden din godkendelse.</p>
-      </div>
-      <div class="reveal" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:16px;margin-top:24px;">
-          <div style="padding:22px;background:var(--bone);border:1px solid var(--rule);border-radius:12px;">
-            <div style="font-family:var(--mono);font-size:10px;letter-spacing:1.5px;color:var(--ink-mid);margin-bottom:8px;">01</div>
-            <h3 style="font-size:18px;margin-bottom:6px;">Register over fakta og dokumentation</h3>
-            <p style="font-size:13px;color:var(--ink-mid);margin:0;">Hvert faktum om din virksomhed gemmes med sine kilder. Din beslutning om at godkende, afvise eller rette det bliver registreret. Modstridende fakta markeres, og dubletter kan slås sammen og sammenlægningen fortrydes.</p>
-          </div>
-          <div style="padding:22px;background:var(--bone);border:1px solid var(--rule);border-radius:12px;">
-            <div style="font-family:var(--mono);font-size:10px;letter-spacing:1.5px;color:var(--ink-mid);margin-bottom:8px;">02</div>
-            <h3 style="font-size:18px;margin-bottom:6px;">Virksomhedspas</h3>
-            <p style="font-size:13px;color:var(--ink-mid);margin:0;">Et struktureret resumé af din virksomhed (Schema.org JSON-LD), bygget kun af fakta, der når evidenstærsklen, som du kan offentliggøre på dit eget website.</p>
-          </div>
-          <div style="padding:22px;background:var(--bone);border:1px solid var(--rule);border-radius:12px;">
-            <div style="font-family:var(--mono);font-size:10px;letter-spacing:1.5px;color:var(--ink-mid);margin-bottom:8px;">03</div>
-            <h3 style="font-size:18px;margin-bottom:6px;">Produkter og priser</h3>
-            <p style="font-size:13px;color:var(--ink-mid);margin:0;">Tjekker, om produktnavne, priser, valuta og lagerstatus er offentliggjort som maskinlæsbare data.</p>
-          </div>
-          <div style="padding:22px;background:var(--bone);border:1px solid var(--rule);border-radius:12px;">
-            <div style="font-family:var(--mono);font-size:10px;letter-spacing:1.5px;color:var(--ink-mid);margin-bottom:8px;">04</div>
-            <h3 style="font-size:18px;margin-bottom:6px;">Search Console-data</h3>
-            <p style="font-size:13px;color:var(--ink-mid);margin:0;">Når du tilføjer Citetomes servicekonto til din Google Search Console-ejendom, bruger vi de data til at finde sider og søgninger med plads til vækst.</p>
-          </div>
-          <div style="padding:22px;background:var(--bone);border:1px solid var(--rule);border-radius:12px;">
-            <div style="font-family:var(--mono);font-size:10px;letter-spacing:1.5px;color:var(--ink-mid);margin-bottom:8px;">05</div>
-            <h3 style="font-size:18px;margin-bottom:6px;">Tilstedeværelse uden for sitet</h3>
-            <p style="font-size:13px;color:var(--ink-mid);margin:0;">Leder efter kilder uden for dit website, fx opslagsværker og fortegnelser, der nævner din virksomhed. Tjekket bliver stadig forbedret, så vi gennemgår resultaterne manuelt.</p>
-          </div>
-          <div style="padding:22px;background:var(--bone);border:1px solid var(--rule);border-radius:12px;">
-            <div style="font-family:var(--mono);font-size:10px;letter-spacing:1.5px;color:var(--ink-mid);margin-bottom:8px;">06</div>
-            <h3 style="font-size:18px;margin-bottom:6px;">Flersproget opsætning</h3>
-            <p style="font-size:13px;color:var(--ink-mid);margin:0;">Tjekker hreflang-links mellem dine sprogversioner, og at hver linket side findes.</p>
-          </div>
-          <div style="padding:22px;background:var(--bone);border:1px solid var(--rule);border-radius:12px;">
-            <div style="font-family:var(--mono);font-size:10px;letter-spacing:1.5px;color:var(--ink-mid);margin-bottom:8px;">07</div>
-            <h3 style="font-size:18px;margin-bottom:6px;">Klar til AI-agenter</h3>
-            <p style="font-size:13px;color:var(--ink-mid);margin:0;">En score fra 0 til 100 for, om en AI-agent kan finde det, den skal bruge for at handle for en kunde, fx booke eller købe, og om GPTBot, ClaudeBot, PerplexityBot, OAI-SearchBot og Google-Extended må crawle dit website.</p>
-          </div>
-          <div style="padding:22px;background:var(--bone);border:1px solid var(--rule);border-radius:12px;">
-            <div style="font-family:var(--mono);font-size:10px;letter-spacing:1.5px;color:var(--ink-mid);margin-bottom:8px;">08</div>
-            <h3 style="font-size:18px;margin-bottom:6px;">Sitehistorik</h3>
-            <p style="font-size:13px;color:var(--ink-mid);margin:0;">Viser, hvor nyt det seneste øjebliksbillede af dit website på Wayback Machine er.</p>
-          </div>
-          <div style="padding:22px;background:var(--bone);border:1px solid var(--rule);border-radius:12px;">
-            <div style="font-family:var(--mono);font-size:10px;letter-spacing:1.5px;color:var(--ink-mid);margin-bottom:8px;">09</div>
-            <h3 style="font-size:18px;margin-bottom:6px;">Alarmer og månedsrapporter</h3>
-            <p style="font-size:13px;color:var(--ink-mid);margin:0;">Ændringsalarmer registreret i dit arbejdsområde efter grænser, vi aftaler med dig, plus en månedlig rapport og prioriterede vækstoplæg, som et menneske gennemgår før afsendelse.</p>
-          </div>
+        <ul class="v3-points">
+          <li><strong>Fakta gemt i tekst.</strong> Adresse, priser, åbningstider og personer skrevet til mennesker, men ikke udgivet som strukturerede data.</li>
+          <li><strong>Sprog, der er uenige.</strong> Danske og engelske sider med forskellige oplysninger, eller som ikke linker til hinanden.</li>
+          <li><strong>Manglende basis.</strong> Svage titler, forkerte canonicals, blokerede AI-crawlere, døde links.</li>
+        </ul>
       </div>
     </div>
   </section>
 
-  <!-- how it works -->
+  <!-- 02 how it works -->
   <section id="how" class="tinted">
     <div class="container">
       <div class="section-head reveal">
         <span class="eyebrow">02 · Sådan virker det</span>
-        <h2>Fire trin. Hvert trin skriver til protokollen.</h2>
-        <p>Intet når dit CMS uden din godkendelse. Arkitekturen nægter at auto-publicere.</p>
+        <h2>Tjek. Foreslå. Godkend. Installér. Bekræft.</h2>
+        <p>Intet ændres på dit website uden din godkendelse. Hvert trin bliver registreret: hvad der blev ændret, hvorfor, hvem der godkendte det, og om det er live.</p>
       </div>
-
-      <!-- visual flow diagram -->
-      <div class="flow-diagram reveal" aria-hidden="true" style="margin:32px 0 56px;padding:36px 24px;background:var(--bone);border:1px solid var(--rule);border-radius:14px;overflow:hidden;">
-        <svg viewBox="0 0 1100 220" style="width:100%;height:auto;display:block;font-family:var(--mono);">
-          <defs>
-            <linearGradient id="flowArrow" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stop-color="#B8915E" stop-opacity="0.15"/>
-              <stop offset="100%" stop-color="#B8915E" stop-opacity="0.85"/>
-            </linearGradient>
-            <marker id="arrowhead" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
-              <path d="M0,0 L0,6 L9,3 z" fill="#B8915E"/>
-            </marker>
-            <filter id="cardShadow" x="-20%" y="-20%" width="140%" height="140%">
-              <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F0E0C" flood-opacity="0.08"/>
-            </filter>
-          </defs>
-
-          <!-- step nodes -->
-          <g filter="url(#cardShadow)">
-            <rect x="20" y="60" width="180" height="100" rx="10" fill="#F3EEE2" stroke="#DED4BD" stroke-width="1"/>
-            <text x="110" y="92" text-anchor="middle" font-size="11" fill="#56524A" letter-spacing="1">01 . REGISTRÉR</text>
-            <text x="110" y="118" text-anchor="middle" font-size="15" font-weight="600" fill="#0F0E0C" font-family="Inter,sans-serif">Dit domæne</text>
-            <text x="110" y="138" text-anchor="middle" font-size="11" fill="#56524A">sitemap . robots . CMS</text>
-          </g>
-
-          <g filter="url(#cardShadow)">
-            <rect x="240" y="60" width="180" height="100" rx="10" fill="#F3EEE2" stroke="#DED4BD" stroke-width="1"/>
-            <text x="330" y="92" text-anchor="middle" font-size="11" fill="#56524A" letter-spacing="1">02 . AUDIT</text>
-            <text x="330" y="118" text-anchor="middle" font-size="15" font-weight="600" fill="#0F0E0C" font-family="Inter,sans-serif">Automatiske tjek</text>
-            <text x="330" y="138" text-anchor="middle" font-size="11" fill="#56524A">HTML . schema . entitet</text>
-          </g>
-
-          <g filter="url(#cardShadow)">
-            <rect x="460" y="60" width="180" height="100" rx="10" fill="#F3EEE2" stroke="#DED4BD" stroke-width="1"/>
-            <text x="550" y="92" text-anchor="middle" font-size="11" fill="#56524A" letter-spacing="1">03 . FORESLÅ</text>
-            <text x="550" y="118" text-anchor="middle" font-size="15" font-weight="600" fill="#0F0E0C" font-family="Inter,sans-serif">Rettelseskø</text>
-            <text x="550" y="138" text-anchor="middle" font-size="11" fill="#56524A">schema . links . entiteter</text>
-          </g>
-
-          <g filter="url(#cardShadow)">
-            <rect x="680" y="60" width="180" height="100" rx="10" fill="#F3EEE2" stroke="#DED4BD" stroke-width="1"/>
-            <text x="770" y="92" text-anchor="middle" font-size="11" fill="#56524A" letter-spacing="1">04 . GODKEND</text>
-            <text x="770" y="118" text-anchor="middle" font-size="15" font-weight="600" fill="#0F0E0C" font-family="Inter,sans-serif">Du godkender</text>
-            <text x="770" y="138" text-anchor="middle" font-size="11" fill="#56524A">revisionslog</text>
-          </g>
-
-          <g filter="url(#cardShadow)">
-            <rect x="900" y="60" width="180" height="100" rx="10" fill="#0F0E0C" stroke="#0F0E0C" stroke-width="1"/>
-            <text x="990" y="92" text-anchor="middle" font-size="11" fill="#B8915E" letter-spacing="1">RESULTAT</text>
-            <text x="990" y="118" text-anchor="middle" font-size="14" font-weight="600" fill="#FAF6EE" font-family="Inter,sans-serif">Verificerede rettelser</text>
-            <text x="990" y="138" text-anchor="middle" font-size="11" fill="#E6DDC8">målt, ikke garanteret</text>
-          </g>
-
-          <!-- arrows between nodes -->
-          <line x1="200" y1="110" x2="240" y2="110" stroke="url(#flowArrow)" stroke-width="2" marker-end="url(#arrowhead)"/>
-          <line x1="420" y1="110" x2="460" y2="110" stroke="url(#flowArrow)" stroke-width="2" marker-end="url(#arrowhead)"/>
-          <line x1="640" y1="110" x2="680" y2="110" stroke="url(#flowArrow)" stroke-width="2" marker-end="url(#arrowhead)"/>
-          <line x1="860" y1="110" x2="900" y2="110" stroke="url(#flowArrow)" stroke-width="2" marker-end="url(#arrowhead)"/>
-
-          <!-- bottom rail showing audit log -->
-          <line x1="40" y1="195" x2="1060" y2="195" stroke="#DED4BD" stroke-width="1" stroke-dasharray="3 4"/>
-          <text x="550" y="212" text-anchor="middle" font-size="10" fill="#8A8377" letter-spacing="1.5">HVER GODKENDELSE SKRIVES TIL REVISIONSLOGGEN</text>
-
-          <!-- top rail showing governance pact -->
-          <line x1="40" y1="25" x2="1060" y2="25" stroke="#DED4BD" stroke-width="1" stroke-dasharray="3 4"/>
-          <text x="550" y="18" text-anchor="middle" font-size="10" fill="#8A8377" letter-spacing="1.5">STYRET AF EN UNDERSKREVET PAGT . VERSIONERET</text>
-        </svg>
-      </div>
-
-      <div class="steps">
-        <div class="step reveal">
-          <div class="num">01</div>
-          <div>
-            <h3>Registrér dit domæne</h3>
-            <p>Vi henter dit sitemap, parser robots.txt og detekterer CMS-typen. Sprog, valuta og land noteres. Du er i registret.</p>
-            <code>POST /sites { "tenant_id": "you", "domain": "yoursite.com" }</code>
-          </div>
+      <ol class="v2-loop v3-loop" id="v3-loop">
+        <li><span class="n">01</span><h3>Tjek</h3><p>Alle sider i dit sitemap, på alle sprog.</p></li>
+        <li><span class="n">02</span><h3>Foreslå</h3><p>Prioriterede rettelser med de ord fra dine sider, der underbygger dem. Intet belæg, ingen rettelse.</p></li>
+        <li><span class="n">03</span><h3>Godkend</h3><p>Godkend, ret eller afvis. Personer, titler og juridiske numre kræver altid dig.</p></li>
+        <li><span class="n">04</span><h3>Installér</h3><p>En færdig pakke, installeret af dig eller af os med den adgang, du giver. Kan fortrydes.</p></li>
+        <li><span class="n">05</span><h3>Bekræft</h3><p>Læst fra dine live sider, med en før og efter-rapport. Månedlige gentjek er i pilot.</p></li>
+      </ol>
+      <div class="v2-grid v2-grid-2 reveal" style="margin-top:40px;">
+        <div class="v2-card">
+          <span class="v2-label">WordPress</span>
+          <h3>Pakke i dag, plugin i pilot</h3>
+          <p>I dag får du en færdig pakke, installeret af dig eller af os med den adgang, du giver. I pilot: et CiteTome-plugin, der selv skriver godkendte rettelser ind i Yoast SEO eller Rank Math, pr. sprog med TranslatePress, med 90 dages fortrydelse.</p>
         </div>
-        <div class="step reveal d1">
-          <div class="num">02</div>
-          <div>
-            <h3>Underskriv pagten</h3>
-            <p>Versioneret governance-pagt. Hver godkendt ændring logges med, hvem der godkendte den, og hvorfor.</p>
-            <code>POST /governance/pact/sign { "site_id": N }</code>
-          </div>
+        <div class="v2-card">
+          <span class="v2-label">Alle andre websites</span>
+          <h3>Færdige filer</h3>
+          <p>Statiske websites, Shopify, Webflow og andre får den samme pakke med en kort vejledning og bliver tjekket live bagefter. citetome.com bliver selv rettet på den måde.</p>
         </div>
-        <div class="step reveal d2">
-          <div class="num">03</div>
-          <div>
-            <h3>Audit, derefter gennemgang</h3>
-            <p>Automatiserede tjek ved hvert sweep, uden måling af citeringer, gennemgået af et menneske, før noget sendes. Scorerne føder en trend, budgetter og alarmer. Mangler en adgangsnøgle, stopper tjekket med en fejl i stedet for at vise nul.</p>
-            <code>POST /audits/run · /audits/html · /audits/schema</code>
-          </div>
-        </div>
-        <div class="step reveal d3">
-          <div class="num">04</div>
-          <div>
-            <h3>Vi foreslår, du godkender</h3>
-            <p>Rettelser af strukturerede data, indholdsklarhed, kildekonsistens og teknisk adgang. Forslag lander i en kø. Du godkender dem før implementering, og derefter kører vi tjekkene igen.</p>
-            <code>GET /sites/{id}/approved</code>
-          </div>
-        </div>
-      </div>
-
-      <!-- API showcase -->
-      <div class="api-show reveal">
-        <div>
-          <span class="eyebrow">KUNDESIKKERT OUTPUT</span>
-          <h3 style="margin-top: 14px;">Handlingsklart uden at lække evidens.</h3>
-          <p>Kundebriefet viser sikre optællinger, målegrænser og prioriterede handlinger. Råt kildeindhold og private URL'er bliver i den beskyttede gennemgang.</p>
-        </div>
-        <pre class="code-block"><span class="c-cmt"># Eksempel på udbedringsbrief</span>
-<span class="c-key">{</span>
-  <span class="c-key">"measured"</span>:   <span class="c-str">"crawl_comprehension"</span>,
-  <span class="c-key">"visibility"</span>: <span class="c-str">"not_measured"</span>,
-  <span class="c-key">"citation"</span>:   <span class="c-str">"not_measured"</span>,
-  <span class="c-key">"actions"</span>:    <span class="c-str">[
-    { "priority": 1, "approval_required": true }
-  ]</span>
-<span class="c-key">}</span></pre>
       </div>
     </div>
   </section>
 
-  <!-- numbers -->
-  <section id="numbers">
+  <!-- 03 proof -->
+  <section id="proof">
     <div class="container">
       <div class="section-head reveal">
-        <span class="eyebrow">03 · Målt omfang</span>
-        <h2>Det, vi beregner. Det, vi ikke måler.</h2>
-        <p>Citetome beregner i dag crawl-forståelse ud fra understøttet førstepartsevidens for identitet, kanonisk URL og beskrivelse, og en agentparathedsscore fra 0 til 100 ud fra crawleradgang og strukturerede signaler. Om en agent faktisk booker eller køber, måles ikke.</p>
+        <span class="eyebrow">03 · Bevis</span>
+        <h2>Rigtige rettelser, tjekket live.</h2>
+        <p>Fra vores pilot med et dansk handelskammer: et WordPress-website på engelsk og dansk.</p>
       </div>
-      <div class="numbers">
-        <div class="stat reveal">
-          <div class="big">Målt</div>
-          <div class="label">Crawl-forståelse</div>
-        </div>
-        <div class="stat reveal d1">
-          <div class="big">Ikke målt</div>
-          <div class="label">Synlighed</div>
-        </div>
-        <div class="stat reveal d2">
-          <div class="big">Ikke målt</div>
-          <div class="label">Citering</div>
-        </div>
-        <div class="stat reveal d3">
-          <div class="big">Ikke målt</div>
-          <div class="label">Agenthandling</div>
-        </div>
+      <div class="v2-proof reveal">
+        <div class="v2-stat"><div class="big" data-target="7">7<small> af 7</small></div><div class="label">organisationsoplysninger nu i strukturerede data, bekræftet live på EN og DA</div></div>
+        <div class="v2-stat"><div class="big" data-target="16">16</div><div class="label">medlemspriser udgivet som strukturerede data på begge sprog</div></div>
+        <div class="v2-stat"><div class="big" data-target="1">1</div><div class="label">foreslået værdi trukket tilbage ved gennemgang: et momsnummer, som ingen side nævnte</div></div>
       </div>
-
+      <p class="v2-note reveal">Hvad det ikke viser: trafik, placeringer eller AI-citeringer. De bliver ikke målt, så vi påstår dem ikke.</p>
     </div>
   </section>
 
-  <!-- evidenslag: privat infrastruktur bag Citetome -->
-  <section id="network" class="tinted">
+  <!-- 04 measured -->
+  <section id="numbers" class="tinted">
     <div class="container">
       <div class="section-head reveal">
-        <span class="eyebrow">04 . Dokumentation</span>
-        <h2>Én virksomhedsprofil. <em>Evidens bag hver vigtig oplysning.</em></h2>
-        <p>Citetome vedligeholder et evidenslag for virksomhedsoplysninger, kildedokumenter, sprogvarianter og AI-observationer. Det fremstiller ikke autoritet, gensidige links eller citeringer.</p>
+        <span class="eyebrow">04 · Hvad vi måler</span>
+        <h2>Hvad vi tjekker. Hvad vi ikke påstår.</h2>
+        <p>Vi rapporterer det, vi kan tjekke på dine sider. Hvor vi ikke kan måle noget, siger vi det i stedet for at vise en score.</p>
       </div>
-
-      <!-- evidence provenance diagram -->
-      <div class="reveal" style="margin:24px auto 56px;max-width:780px;">
-        <svg viewBox="0 0 780 360" style="width:100%;height:auto;display:block;" aria-hidden="true">
-          <defs>
-            <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-              <path d="M0 0 L10 5 L0 10 z" fill="#B8915E"/>
-            </marker>
-          </defs>
-
-          <!-- AI systems reading the public surface -->
-          <g font-family="JetBrains Mono,monospace" font-size="10" fill="#56524A" letter-spacing="1">
-            <text x="390" y="20" text-anchor="middle">AI-SYSTEMER MØDER OFFENTLIGE FAKTA</text>
-            <text x="120" y="38" text-anchor="middle">ChatGPT</text>
-            <text x="250" y="38" text-anchor="middle">Perplexity</text>
-            <text x="390" y="38" text-anchor="middle">AI Overviews</text>
-            <text x="530" y="38" text-anchor="middle">Claude</text>
-            <text x="660" y="38" text-anchor="middle">Gemini</text>
-          </g>
-
-          <!-- sources: where each fact came from -->
-          <g font-family="JetBrains Mono,monospace" font-size="9" fill="#8A8377" letter-spacing="1.2">
-            <text x="118" y="92" text-anchor="middle">HVOR HVERT FAKTUM KOMMER FRA</text>
-          </g>
-          <g font-family="Inter,sans-serif" font-size="11" fill="#0F0E0C">
-            <rect x="28" y="100" width="180" height="36" rx="8" fill="#FAF6EE" stroke="#DED4BD" stroke-width="1.2"/>
-            <text x="118" y="122" text-anchor="middle" font-weight="500">Dit website</text>
-            <rect x="28" y="162" width="180" height="36" rx="8" fill="#FAF6EE" stroke="#DED4BD" stroke-width="1.2"/>
-            <text x="118" y="184" text-anchor="middle" font-weight="500">Offentligt register</text>
-            <rect x="28" y="224" width="180" height="36" rx="8" fill="#FAF6EE" stroke="#DED4BD" stroke-width="1.2"/>
-            <text x="118" y="246" text-anchor="middle" font-weight="500">Dine profiler</text>
-          </g>
-
-          <!-- sources feed the evidence ledger -->
-          <line x1="212" y1="118" x2="300" y2="180" stroke="#B8915E" stroke-width="1.3" opacity="0.85" marker-end="url(#arrow)"/>
-          <line x1="212" y1="180" x2="300" y2="180" stroke="#B8915E" stroke-width="1.3" opacity="0.85" marker-end="url(#arrow)"/>
-          <line x1="212" y1="242" x2="300" y2="180" stroke="#B8915E" stroke-width="1.3" opacity="0.85" marker-end="url(#arrow)"/>
-
-          <!-- the evidence ledger -->
-          <rect x="304" y="146" width="172" height="68" rx="10" fill="#0F0E0C" stroke="#B8915E" stroke-width="1.5"/>
-          <text x="390" y="176" text-anchor="middle" font-size="11" fill="#B8915E" font-family="JetBrains Mono,monospace" letter-spacing="1.5">DOKUMENTATION</text>
-          <text x="390" y="194" text-anchor="middle" font-size="9" fill="#E6DDC8" font-family="JetBrains Mono,monospace">kilde . uddrag . dato</text>
-
-          <!-- evidence supports the business profile -->
-          <line x1="480" y1="180" x2="560" y2="180" stroke="#B8915E" stroke-width="1.3" marker-end="url(#arrow)"/>
-          <rect x="564" y="146" width="188" height="68" rx="10" fill="#FAF6EE" stroke="#B8915E" stroke-width="1.4"/>
-          <text x="658" y="176" text-anchor="middle" font-size="11" fill="#0F0E0C" font-family="JetBrains Mono,monospace" letter-spacing="1.5">DIN VIRKSOMHED</text>
-          <text x="658" y="194" text-anchor="middle" font-size="9" fill="#56524A" font-family="JetBrains Mono,monospace">fakta . sprog</text>
-
-          <!-- the profile is what AI systems read -->
-          <path d="M658 146 L658 54" stroke="#B8915E" stroke-width="1.3" fill="none" marker-end="url(#arrow)"/>
-
-          <text x="390" y="352" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#8A8377" letter-spacing="1.5">FØRSTEPARTSFAKTA . DOKUMENTATION . ÆNDRINGSHISTORIK</text>
-        </svg>
+      <div class="v2-grid v2-grid-3 reveal">
+        <div class="v2-card"><h3>Virksomhedsfakta og belæg</h3><p>Hvert faktum gemt med sin kilde. Modstrid markeret. Du godkender, retter eller afviser.</p></div>
+        <div class="v2-card"><h3>Strukturerede data</h3><p>Schema.org-gyldighed og om det stemmer med det, folk ser på siden.</p></div>
+        <div class="v2-card"><h3>Titler, beskrivelser, canonicals</h3><p>På alle sider i dit sitemap, med dubletter og huller prioriteret.</p></div>
+        <div class="v2-card"><h3>Sprog</h3><p>Hreflang-links, x-default og om hver version findes og har de samme fakta.</p></div>
+        <div class="v2-card"><h3>Adgang for AI-crawlere</h3><p>Om GPTBot, ClaudeBot, PerplexityBot, OAI-SearchBot og Google-Extended må læse dine sider.</p></div>
+        <div class="v2-card"><h3>Search Console <span class="v2-soon">På vej</span></h3><p>Sider og søgninger med plads til vækst, når Google har godkendt vores forbindelse.</p></div>
       </div>
-
-      <!-- accessible public endpoints grid -->
-      <div class="net-grid reveal" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:24px;">
-        <a href="https://api.citetome.com/governance" target="_blank" rel="noopener" style="display:block;padding:22px;background:var(--bone);border:1px solid var(--rule);border-radius:12px;text-decoration:none;">
-          <div style="font-family:var(--mono);font-size:10px;letter-spacing:1.5px;color:var(--ink-mid);margin-bottom:8px;">GOVERNANCE</div>
-          <h3 style="font-size:18px;margin-bottom:6px;">Status &amp; revisionslog</h3>
-          <p style="font-size:13px;color:var(--ink-mid);margin:0;">Vores aktuelle governance-politikker. Offentligt.</p>
-        </a>
-        <a href="https://api.citetome.com/customer" target="_blank" rel="noopener" style="display:block;padding:22px;background:var(--bone);border:1px solid var(--rule);border-radius:12px;text-decoration:none;">
-          <div style="font-family:var(--mono);font-size:10px;letter-spacing:1.5px;color:var(--ink-mid);margin-bottom:8px;">OPERATØR</div>
-          <h3 style="font-size:18px;margin-bottom:6px;">Kundekonsol</h3>
-          <p style="font-size:13px;color:var(--ink-mid);margin:0;">Operatørdashboard pr. tenant. Audithistorik, godkendelseskø, scoretrend.</p>
-        </a>
-        <a href="/dashboard/" style="display:block;padding:22px;background:var(--bone);border:1px solid var(--rule);border-radius:12px;text-decoration:none;">
-          <div style="font-family:var(--mono);font-size:10px;letter-spacing:1.5px;color:var(--ink-mid);margin-bottom:8px;">ARBEJDSRUM</div>
-          <h3 style="font-size:18px;margin-bottom:6px;">Kundeportal</h3>
-          <p style="font-size:13px;color:var(--ink-mid);margin:0;">Dine audits, advarsler og evidens for crawl-forståelse ét sted. Log ind med det tenant-id og den læsenøgle, vi har sendt dig.</p>
-        </a>
+      <div class="numbers reveal" style="margin-top:40px;">
+        <div class="stat"><div class="big">Tjekket</div><div class="label">Dine sider, fakta og markup</div></div>
+        <div class="stat"><div class="big">Ikke målt</div><div class="label">Placeringer og trafik</div></div>
+        <div class="stat"><div class="big">Ikke målt</div><div class="label">AI-citeringer</div></div>
+        <div class="stat"><div class="big">Ikke målt</div><div class="label">Bookinger via AI-agenter</div></div>
       </div>
     </div>
   </section>
 
   <!-- pricing -->
-  <section id="pricing" class="tinted">
+  <section id="pricing">
     <div class="container">
       <div class="section-head reveal">
         <span class="eyebrow">05 · Priser</span>
@@ -1286,24 +1061,12 @@
         </a>
         <a class="v3-pstep" href="/da/pricing/#keep">
           <span class="v3-pix">Trin 3</span>
-          <span class="v3-pname">Overvågning · i pilot</span>
+          <span class="v3-pname">Overvågning <span class="v2-soon">I pilot</span></span>
           <span class="v3-pprice">495 kr./md.</span>
           <span class="v3-pdesc">Månedligt gentjek, besked ved ændringer og små rettelser. Lanceringspris 395 kr. for vores første 5 kunder.</span>
         </a>
       </div>
-      <p class="reveal" style="margin-top:20px;font-size:14px;"><a href="/da/pricing/" style="color:var(--ink);border-bottom:1px solid currentColor;">Se alt, hvad hver pakke indeholder →</a></p>
-    </div>
-  </section>
-
-  <!-- audit CTA -->
-  <section id="audit">
-    <div class="container">
-      <div class="audit-form reveal">
-        <span class="eyebrow">Gratis tjek</span>
-        <h2>Se hvad Google og AI overser på dit website.</h2>
-        <p>Tjekket viser seks signaler på din forside på få sekunder. Giv os din e-mail, så sender et menneske dig de 3 vigtigste problemer. Vil du have dem rettet, starter en fix-pakke ved 3.500 kr. ekskl. moms. Ingen binding og ingen placeringsløfter.</p>
-        <a href="/da/audit/#form" class="btn">Kør det gratis tjek →</a>
-      </div>
+      <p class="v2-note reveal"><a href="/da/pricing/" style="color:var(--ink);border-bottom:1px solid currentColor;">Se alt, hvad hver pakke indeholder →</a></p>
     </div>
   </section>
 
@@ -1317,42 +1080,42 @@
       <div class="faq reveal">
         <details open>
           <summary>Hvad laver Citetome egentlig?</summary>
-          <p>Vi auditerer, om AI-systemer kan finde, forstå og handle på korrekte oplysninger om din virksomhed. Vi identificerer evidens- og tekniske huller, foreslår godkendte rettelser og kører tjekkene igen bagefter.</p>
+          <p>Vi finder det, søgemaskiner og AI-assistenter overser eller misforstår om din virksomhed, foreslår rettelser med belæg fra dine egne sider og sørger, når du har godkendt dem, for at de bliver installeret og tjekket live. Månedlige gentjek er i pilot.</p>
         </details>
         <details>
           <summary>Hvordan adskiller det sig fra almindelig SEO?</summary>
-          <p>Citetome omfatter SEO-grundprincipper og forbinder dem derefter med verificerede virksomhedsfakta, ejergodkendte indholdsmuligheder og evidens fra AI-søgning. Målet er én målbar backlog for organisk vækst i Google- og AI-søgning, ikke en separat score eller en strøm af ugennemgåede artikler.</p>
+          <p>Vi dækker SEO-grundlaget på alle sider og tilføjer derefter verificerede virksomhedsfakta på alle sprog. Hver ændring har sit belæg og din godkendelse og bliver tjekket live bagefter. Ingen strøm af ugennemgåede artikler.</p>
         </details>
         <details>
           <summary>Skriver I automatisk til mit CMS?</summary>
-          <p>Ikke uden din godkendelse. Hver foreslået ændring venter i en godkendelseskø, indtil du, eller en du skriftligt har givet lov, godkender den. Godkendte ændringer installeres derefter af dig ud fra færdige filer, eller af os med den adgang, du giver. Hver ændring logges og kan fortrydes. Vi auto-publicerer aldrig.</p>
+          <p>Ikke uden din godkendelse. Hver foreslået ændring venter i en godkendelseskø, indtil du, eller en du skriftligt har givet lov, godkender den. Godkendte ændringer installeres derefter af dig ud fra færdige filer, eller af os med den adgang, du giver. Hver ændring logges og kan fortrydes. Vi offentliggør aldrig automatisk.</p>
         </details>
         <details>
-          <summary>Hvorfor betyder governance-sporet noget?</summary>
-          <p>Et beslutningsspor holder anbefalinger gennemgåelige og forbinder evidens, ejerens valg og resultatet. Citetome har kontrollerede arbejdsgange til dataoversigt, eksportgennemgang og sletning, men påstår ikke, at et teknisk spor alene etablerer juridisk compliance.</p>
+          <summary>Garanterer I AI-citeringer eller placeringer?</summary>
+          <p>Nej. AI-svar varierer efter tjeneste, spørgsmål, marked og tidspunkt. Citetome måler ikke citeringer; vi retter de informationshuller, der kan undgås. Vi lover aldrig en citering eller en placering.</p>
         </details>
         <details>
-          <summary>AEO eller GEO? Hvad er det her?</summary>
-          <p>AEO og GEO er nyttige markedsord, men fundamentet er det samme: crawlbare, sammenhængende og dokumenterede virksomhedsfakta. Citetome fokuserer på evidens og udbedring. Citeringer bliver ikke målt og er aldrig garanteret.</p>
+          <summary>Laver Citetome links eller kunstig autoritet?</summary>
+          <p>Nej. Vi laver ikke linknetværk, anmeldelser, cirkulære citater eller kunstig autoritet. Hver rettelse bruger fakta, som dine egne sider allerede nævner.</p>
         </details>
         <details>
-          <summary>Hvem står bag?</summary>
-          <p>Citetome er uafhængigt og baseret i København. Det er bygget til danske og europæiske virksomheder, også flersprogede, og andre virksomheder med samme problem: korrekte fakta findes, men de er spredte, inkonsistente eller svære for maskiner at bruge.</p>
+          <summary>Hvad hvis et forslag er forkert?</summary>
+          <p>Det er det, gennemgangen er til. En værdi uden belæg på dine sider bliver holdt tilbage, aldrig gættet, og du kan afvise eller rette alt. Installerede ændringer kan fortrydes.</p>
         </details>
       </div>
     </div>
   </section>
 
   <!-- closing -->
-  <section class="closing">
+  <section class="closing" id="audit">
     <div class="container">
       <div class="reveal">
         <span class="eyebrow" style="justify-content: center; display: inline-flex;">Kom i gang</span>
-        <h2 style="margin-top: 14px;">Ét audit. Ingen binding.</h2>
-        <p>Hvis kataloget er noget for dig, underskriver vi pagten og fortsætter. Hvis ikke, beholder du rapporten.</p>
+        <h2 style="margin-top: 14px;">Se, hvad Citetome ville rette på dit website.</h2>
+        <p>Det gratis tjek ser på seks signaler på din forside på få sekunder. Ingen e-mail, intet opkald.</p>
         <div class="closing-actions">
-          <a href="/da/audit/" class="btn btn-lg">Book et audit</a>
-          <a href="#how" class="btn btn-ghost btn-lg">Se auditrammen</a>
+          <a href="/da/audit/#form" class="btn btn-lg">Kør det gratis tjek</a>
+          <a href="/da/pricing/" class="btn btn-ghost btn-lg">Se priser</a>
         </div>
       </div>
     </div>
@@ -1373,13 +1136,13 @@
             </svg>
             <span class="brand-word">citetome</span>
           </a>
-          <p class="foot-blurb">Evidensbaseret organisk vækst for flersprogede virksomheder. Menneskeligt gennemgået, ejergodkendt og målbart.</p>
+          <p class="foot-blurb">Find, ret og bekræft det, Google og AI læser forkert om din virksomhed. Menneskeligt gennemgået og ejergodkendt.</p>
         </div>
         <div class="foot-col">
           <h5>Produkt</h5>
           <ul>
             <li><a href="/da/#how">Sådan virker det</a></li>
-            <li><a href="/da/#network">Evidens</a></li>
+            <li><a href="/da/#proof">Bevis</a></li>
             <li><a href="/da/pricing/">Priser</a></li>
             <li><a href="/da/audit/#form">Gratis tjek</a></li>
             <li><a href="/da/#faq">FAQ</a></li>
@@ -1431,7 +1194,7 @@
     <path d="M48 318 L48 332 M48 332 L34 332" stroke="#B8915E" stroke-width="1.5" stroke-linecap="square"/>
   </svg>
 
-  <a href="/da/audit/" class="float-cta" id="float-cta">Book et audit</a>
+  <a href="/da/audit/#form" class="float-cta" id="float-cta">Kør det gratis tjek</a>
   <div class="tip" id="tip"></div>
 
   <script>
@@ -1440,7 +1203,7 @@
     const nav = document.getElementById('nav');
     const floatCta = document.getElementById('float-cta');
     const navLinks = document.querySelectorAll('.nav-links a[data-section]');
-    const sectionIds = ['how', 'network', 'pricing', 'faq'];
+    const sectionIds = ['how', 'proof', 'pricing', 'faq'];
     const sections = sectionIds.map(id => document.getElementById(id));
 
     function onScroll() {
@@ -1517,143 +1280,6 @@
       row.addEventListener('mouseleave', () => tip.classList.remove('show'));
     });
 
-    // Offentlige sider henter med vilje ikke private driftsstatistikker.
-    (function liveStats() {
-      return;
-      var STATS_URL = '';
-      var tipEl = document.getElementById('tip');
-
-      function setText(id, value) {
-        var node = document.getElementById(id);
-        if (node && value != null) node.textContent = String(value);
-      }
-      // patch a count-up target; if the animation already finished, write the final value directly
-      function patchStat(id, value) {
-        if (value == null) return;
-        var node = document.getElementById(id);
-        if (!node) return;
-        node.dataset.target = String(value);
-        if (node.dataset.countDone === '1') {
-          var small = node.querySelector('small');
-          var suffix = small ? small.textContent : '';
-          node.textContent = String(value);
-          if (suffix) {
-            var sm = document.createElement('small');
-            sm.textContent = suffix;
-            node.appendChild(sm);
-          }
-        }
-      }
-      function sparkSvg(score, statusCls) {
-        var stroke = statusCls === 'ok' ? '#2F5D43' : (statusCls === 'warn' ? '#B8915E' : '#6F2D1D');
-        var endY = Math.max(3, Math.min(19, Math.round(20 - score * 17)));
-        var startY = Math.min(19, endY + 6);
-        var pts = [];
-        for (var i = 0; i <= 7; i++) {
-          var x = Math.round(i * 100 / 7);
-          var y = Math.round(startY + (endY - startY) * (i / 7));
-          pts.push(x + ',' + y);
-        }
-        var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-        svg.setAttribute('class', 'spark');
-        svg.setAttribute('viewBox', '0 0 100 22');
-        svg.setAttribute('preserveAspectRatio', 'none');
-        svg.setAttribute('aria-hidden', 'true');
-        var poly = document.createElementNS('http://www.w3.org/2000/svg', 'polyline');
-        poly.setAttribute('points', pts.join(' '));
-        poly.setAttribute('fill', 'none');
-        poly.setAttribute('stroke', stroke);
-        poly.setAttribute('stroke-width', '1.4');
-        svg.appendChild(poly);
-        return svg;
-      }
-      // same hover tooltip the static rows get bound with above
-      function bindRowTip(row) {
-        if (!tipEl) return;
-        var site = row.querySelector('.site') && row.querySelector('.site').firstChild && row.querySelector('.site').firstChild.textContent.trim();
-        var score = row.querySelector('.score') && row.querySelector('.score').textContent;
-        var status = row.querySelector('.status') && row.querySelector('.status').textContent;
-        row.addEventListener('mouseenter', function () {
-          tipEl.textContent = (site || '') + ' · ' + (score || '') + ' · ' + (status || '');
-          tipEl.classList.add('show');
-        });
-        row.addEventListener('mousemove', function (e) {
-          tipEl.style.left = (e.clientX + 14) + 'px';
-          tipEl.style.top  = (e.clientY - 32) + 'px';
-        });
-        row.addEventListener('mouseleave', function () { tipEl.classList.remove('show'); });
-      }
-      function renderRows(sites) {
-        var wrap = document.querySelector('.pc-rows');
-        if (!wrap || !sites.length) return;
-        var frag = document.createDocumentFragment();
-        sites.slice(0, 6).forEach(function (s) {
-          if (!s || !s.domain) return;
-          var cls = s.status === 'ok' ? 'ok' : (s.status === 'warn' ? 'warn' : 'err');
-          var txt = s.status === 'ok' ? 'OK' : (s.status === 'warn' ? 'WARN' : 'FIX');
-          var score = typeof s.score === 'number' ? s.score : 0;
-          var row = document.createElement('div');
-          row.className = 'pc-row';
-          var siteEl = document.createElement('span');
-          siteEl.className = 'site';
-          siteEl.appendChild(document.createTextNode(s.domain + ' '));
-          var country = document.createElement('span');
-          country.className = 'country';
-          country.textContent = s.country || '';
-          siteEl.appendChild(country);
-          var scoreEl = document.createElement('span');
-          scoreEl.className = 'score';
-          scoreEl.textContent = score.toFixed(2);
-          var statusEl = document.createElement('span');
-          statusEl.className = 'status ' + cls;
-          statusEl.textContent = txt;
-          row.appendChild(siteEl);
-          row.appendChild(scoreEl);
-          row.appendChild(sparkSvg(score, cls));
-          row.appendChild(statusEl);
-          bindRowTip(row);
-          frag.appendChild(row);
-        });
-        if (!frag.childNodes.length) return;
-        wrap.textContent = '';
-        wrap.appendChild(frag);
-      }
-      function apply(d) {
-        if (!d || typeof d !== 'object') return;
-        if (d.last_sweep_at) {
-          var when = new Date(d.last_sweep_at);
-          if (!isNaN(when.getTime())) {
-            var month = when.toLocaleString('en-GB', { month: 'short' }).toUpperCase();
-            setText('live-stamp', '· LAST SWEEP ' + String(when.getDate()).padStart(2, '0') + ' ' + month);
-          }
-        }
-        if (typeof d.sites_total === 'number') setText('pc-sites', d.sites_total);
-        if (typeof d.entities === 'number') {
-          setText('pc-entities', d.entities);
-          setText('stat-entities', d.entities);
-        }
-        if (typeof d.alerts_open === 'number') {
-          var foot = document.querySelector('.pc-foot');
-          var right = foot && foot.children[1];
-          if (right) right.textContent = d.alerts_open + ' alerts open';
-        }
-        if (typeof d.sites_under_pact === 'number') patchStat('stat-sites', d.sites_under_pact);
-        if (typeof d.checks_per_audit === 'number') patchStat('stat-checks', d.checks_per_audit);
-        if (typeof d.tests_passing === 'number') patchStat('stat-tests', d.tests_passing);
-      }
-      try {
-        var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
-        var timer = ctrl ? setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, 5000) : null;
-        fetch(STATS_URL, { mode: 'cors', signal: ctrl ? ctrl.signal : undefined })
-          .then(function (r) { return r.ok ? r.json() : null; })
-          .then(function (d) {
-            if (timer) clearTimeout(timer);
-            try { apply(d); } catch (e) {}
-          })
-          .catch(function () { if (timer) clearTimeout(timer); });
-      } catch (e) {}
-    })();
-
     // 3D tilt on product card (Apple-style, restrained)
     const card = document.getElementById('product-card');
     const stage = card && card.parentElement;
@@ -1702,7 +1328,7 @@
         e.preventDefault();
         document.getElementById('audit').scrollIntoView({ behavior: 'smooth' });
       } else if (e.key === '?') {
-        alert('Tastatur:\n/ - hop til audit-CTA\n? - denne hjælp\ng - top\nG - bund');
+        alert('Tastatur:\n/ - gå til gratis tjek\n? - denne hjælp\ng - top\nG - bund');
       } else if (e.key === 'g') {
         window.scrollTo({ top: 0, behavior: 'smooth' });
       } else if (e.key === 'G') {
@@ -1711,5 +1337,103 @@
     });
   </script>
 
+  <script>
+  (function () {
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // hero demo
+    var demo = document.getElementById('v3-demo');
+    if (demo) {
+      var tabs = demo.querySelectorAll('.v3-tab');
+      var panes = demo.querySelectorAll('.v3-pane');
+      var bar = document.getElementById('v3-bar');
+      var yes = document.getElementById('v3-yes');
+      var approved = document.getElementById('v3-approved');
+      var step = 0, timer = null, paused = false, stopped = false, t0 = 0, DUR = 4200, raf = null;
+      function show(i) {
+        step = i;
+        tabs.forEach(function (t, k) { t.classList.toggle('on', k === i); t.setAttribute('aria-selected', k === i ? 'true' : 'false'); });
+        panes.forEach(function (p, k) { p.classList.toggle('on', k === i); });
+        if (i === 2) { yes.classList.remove('pressed'); approved.classList.remove('show'); if (!stopped) setTimeout(function () { if (step === 2) press(); }, 1400); }
+        t0 = performance.now();
+      }
+      function press() { yes.classList.add('pressed'); yes.textContent = 'Godkendt'; approved.classList.add('show'); }
+      yes.addEventListener('click', press);
+      function loop(t) {
+        if (!paused && !stopped) {
+          var p = Math.min(1, (t - t0) / DUR);
+          bar.style.width = (p * 100) + '%';
+          if (p >= 1) { show((step + 1) % panes.length); yes.textContent = 'Godkend'; }
+        }
+        raf = requestAnimationFrame(loop);
+      }
+      tabs.forEach(function (t, k) { t.addEventListener('click', function () { stopped = true; bar.style.width = '100%'; show(k); }); });
+      demo.addEventListener('mouseenter', function () { paused = true; });
+      demo.addEventListener('mouseleave', function () { paused = false; t0 = performance.now(); });
+      if (reduce) { stopped = true; bar.style.width = '100%'; } else { show(0); raf = requestAnimationFrame(loop); }
+    }
+    // hero scan
+    var form = document.getElementById('v3-scan');
+    var input = document.getElementById('v3-url');
+    var result = document.getElementById('v3-result');
+    function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+    function render(nodes) {
+      if (!demo) return;
+      stopped = true;
+      demo.querySelectorAll('.v3-tabs,.v3-bar,.v3-pane').forEach(function (n) { n.hidden = true; n.style.display = 'none'; });
+      demo.querySelector('.v3-illus').textContent = 'Dit gratis tjek';
+      result.hidden = false; result.textContent = '';
+      nodes.forEach(function (n) { result.appendChild(n); });
+    }
+    if (form) form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var raw = (input.value || '').trim();
+      if (!raw) { input.focus(); return; }
+      if (!/^https?:\/\//i.test(raw)) raw = 'https://' + raw;
+      if (!/^https?:\/\/[^\s/]+\.[^\s]+/.test(raw)) { render([el('p', 'v3-rnote', 'Adressen ser ikke rigtig ud. Prøv dinvirksomhed.dk.')]); return; }
+      render([el('p', 'v3-rnote', 'Læser ' + raw.replace(/^https?:\/\//, '') + ' ...')]);
+      if (demo.scrollIntoView && window.innerWidth < 920) demo.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+      var ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+      var to = setTimeout(function () { if (ctrl) ctrl.abort(); }, 20000);
+      fetch('https://api.citetome.com/public/preview', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify({ url: raw }), signal: ctrl ? ctrl.signal : undefined })
+        .then(function (r) { clearTimeout(to); if (r.status === 429) throw new Error('rate'); if (!r.ok) throw new Error('bad'); return r.json(); })
+        .then(function (d) {
+          if (!d || !d.reachable) { render([el('p', 'v3-rnote', 'Vi kunne ikke nå det website lige nu. Det fulde tjek på tjeksiden prøver igen.')]); return; }
+          var head = el('div', 'v3-rhead'); head.appendChild(el('span', null, d.domain)); head.appendChild(el('span', null, d.passed + ' af ' + d.total + ' signaler'));
+          var list = el('div');
+          (d.checks || []).forEach(function (c) { var row = el('div', 'v3-vrow'); row.appendChild(el('span', null, c.name)); row.appendChild(el('span', c.pass ? 'v3-ok' : 'v3-miss', c.pass ? 'ok' : 'mangler')); list.appendChild(row); });
+          var note = el('p', 'v3-rnote', 'Kun overfladesignaler fra forsiden. Det fulde tjek læser alle sider og foreslår rettelser med belæg.');
+          var go = el('a', 'btn', 'Få den fulde liste over rettelser →'); go.href = '/da/audit/?url=' + encodeURIComponent(raw) + '#form';
+          render([head, list, note, go]);
+        })
+        .catch(function (err) {
+          clearTimeout(to);
+          render([el('p', 'v3-rnote', err && err.message === 'rate' ? 'For mange tjek i træk. Prøv igen om et minut.' : 'Tjekket starter op. Prøv igen om få sekunder, eller brug tjeksiden.')]);
+        });
+    });
+    // problem switch
+    document.querySelectorAll('.v3-switch button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var v = b.dataset.view;
+        document.querySelectorAll('.v3-switch button').forEach(function (x) { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+        document.querySelectorAll('.v3-view').forEach(function (x) { x.classList.toggle('on', x.dataset.view === v); });
+      });
+    });
+    // loop lights up as it scrolls into view
+    var loopEl = document.getElementById('v3-loop');
+    if (loopEl) {
+      var items = loopEl.querySelectorAll('li');
+      if (reduce || !('IntersectionObserver' in window)) { items[items.length - 1].classList.add('lit'); }
+      else {
+        var lio = new IntersectionObserver(function (es) {
+          es.forEach(function (e) {
+            if (!e.isIntersecting) return; lio.disconnect();
+            items.forEach(function (li, k) { setTimeout(function () { items.forEach(function (x) { x.classList.remove('lit'); }); li.classList.add('lit'); }, k * 650); });
+          });
+        }, { threshold: 0.5 });
+        lio.observe(loopEl);
+      }
+    }
+  })();
+  </script>
 </body>
 </html>

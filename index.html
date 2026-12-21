@@ -719,7 +719,79 @@
     .v2-stat { padding:28px 24px; background:var(--bone); border:1px solid var(--rule); border-radius:12px; }
     .v2-stat .big { font-size:clamp(36px,4vw,52px); font-weight:600; letter-spacing:-0.02em; line-height:1; margin-bottom:12px; }
     .v2-stat .label { font-size:14.5px; color:var(--ink-mid); line-height:1.5; }
+    .v2-stat .big small { font-size:.45em; color:var(--ink-mid); margin-left:4px; font-weight:500; }
     .v2-note { margin-top:20px; font-size:14px; color:var(--ink-mid); }
+    /* v3 interactive */
+    .v3-hero h1 { font-size: clamp(42px, 5vw, 72px); }
+    .v3-sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); }
+    .v3-scan { display:flex; gap:8px; max-width:520px; background:var(--bone); border:1px solid var(--rule); border-radius:14px; padding:6px; box-shadow:0 8px 24px -16px rgba(15,14,12,.25); }
+    .v3-scan input { flex:1; min-width:0; border:0; background:transparent; font:inherit; font-size:17px; padding:10px 12px; color:var(--ink); outline:none; }
+    .v3-scan:focus-within { border-color:var(--ink); }
+    .v3-scan-hint { font-size:13px; color:var(--ink-mid); margin:10px 0 22px; }
+    @media (max-width:520px){ .v3-scan { flex-direction:column; } .v3-scan .btn { width:100%; justify-content:center; } }
+    .v3-demo { background:var(--bone); border:1px solid var(--rule); border-radius:16px; padding:18px; box-shadow:0 30px 60px -30px rgba(15,14,12,.35); position:relative; }
+    .v3-demo-head { display:flex; justify-content:space-between; font-family:var(--mono); font-size:10.5px; letter-spacing:1.2px; color:var(--ink-mid); margin-bottom:12px; }
+    .v3-illus { color:var(--gold); text-transform:uppercase; }
+    .v3-tabs { display:flex; gap:6px; overflow-x:auto; scrollbar-width:none; }
+    .v3-tab { flex:1; white-space:nowrap; font:inherit; font-size:13px; font-weight:500; padding:8px 10px; border-radius:8px; border:1px solid var(--rule); background:transparent; color:var(--ink-mid); cursor:pointer; transition:all .2s var(--ease); }
+    .v3-tab.on { background:var(--ink); color:var(--paper); border-color:var(--ink); }
+    .v3-tab:focus-visible, .v3-btn:focus-visible, .v3-switch button:focus-visible { outline:2px solid var(--gold); outline-offset:2px; }
+    .v3-bar { height:2px; background:var(--rule); border-radius:2px; margin:10px 0 14px; overflow:hidden; }
+    .v3-bar span { display:block; height:100%; width:0; background:var(--gold); }
+    .v3-pane { display:none; min-height:232px; animation:v3in .35s var(--ease); }
+    .v3-pane.on { display:block; }
+    @keyframes v3in { from { opacity:0; transform:translateY(6px);} to { opacity:1; transform:none; } }
+    .v3-row, .v3-vrow, .v3-fact { display:flex; justify-content:space-between; gap:10px; padding:9px 0; border-top:1px solid var(--rule); font-family:var(--mono); font-size:12.5px; color:var(--ink); }
+    .v3-row:first-child, .v3-vrow:first-child, .v3-fact:first-child { border-top:0; }
+    .v3-pane.on .v3-row, .v3-pane.on .v3-vrow { animation:v3in .4s var(--ease) both; }
+    .v3-pane.on .v3-row:nth-child(2), .v3-pane.on .v3-vrow:nth-child(2){animation-delay:.15s}
+    .v3-pane.on .v3-row:nth-child(3), .v3-pane.on .v3-vrow:nth-child(3){animation-delay:.3s}
+    .v3-pane.on .v3-row:nth-child(4), .v3-pane.on .v3-vrow:nth-child(4){animation-delay:.45s}
+    .v3-pane.on .v3-row:nth-child(5), .v3-pane.on .v3-vrow:nth-child(5){animation-delay:.6s}
+    .v3-ok, .v3-warn, .v3-miss { font-size:11px; padding:2px 8px; border-radius:999px; white-space:nowrap; }
+    .v3-ok { background:#E3EEE6; color:#2F5D43; }
+    .v3-warn { background:#F4E7CF; color:#7A5C36; }
+    .v3-miss { background:#F3DDD5; color:#8A3B22; }
+    .v3-cap { font-size:13px; color:var(--ink-mid); margin:12px 0 0; }
+    .v3-code { background:var(--ink); color:#E8DDC8; font-family:var(--mono); font-size:12px; line-height:1.6; border-radius:10px; padding:14px; margin:0 0 10px; overflow-x:auto; white-space:pre; }
+    .v3-code .c { color:#8C8577; }
+    .v3-code .add { display:inline-block; width:calc(100% + 28px); background:rgba(127,191,143,.16); color:#BFE3C7; margin:0 -14px; padding:0 14px; }
+    .v3-quote { font-size:13px; color:var(--ink); background:var(--paper); border-left:3px solid var(--gold); padding:8px 10px; border-radius:4px; }
+    .v3-quote span { display:block; font-family:var(--mono); font-size:10.5px; color:var(--ink-mid); margin-top:2px; }
+    .v3-held { font-size:12.5px; color:#7A5C36; margin-top:10px; }
+    .v3-approve { padding:8px 0; }
+    .v3-approve-title { font-weight:600; font-size:17px; }
+    .v3-approve-meta { font-family:var(--mono); font-size:11.5px; color:var(--ink-mid); margin:4px 0 18px; }
+    .v3-btns { display:flex; gap:8px; flex-wrap:wrap; }
+    .v3-btn { font:inherit; font-size:14px; padding:10px 16px; border-radius:10px; border:1px solid var(--rule); background:var(--paper); cursor:pointer; color:var(--ink); }
+    .v3-btn.v3-yes { background:var(--ink); color:var(--paper); border-color:var(--ink); }
+    .v3-btn.v3-yes.pressed { background:#2F5D43; border-color:#2F5D43; }
+    .v3-approved { margin-top:16px; font-size:13px; color:#2F5D43; opacity:0; transition:opacity .3s; }
+    .v3-approved.show { opacity:1; }
+    .v3-result { margin-top:4px; }
+    .v3-result .v3-rhead { display:flex; justify-content:space-between; font-weight:600; margin-bottom:6px; }
+    .v3-result .v3-rnote { font-size:12.5px; color:var(--ink-mid); margin:10px 0 12px; }
+    .v3-split { display:grid; grid-template-columns: 1.1fr 1fr; gap:28px 40px; align-items:start; }
+    .v3-switch { grid-column:1 / -1; display:inline-flex; justify-self:start; background:var(--bone); border:1px solid var(--rule); border-radius:999px; padding:4px; }
+    .v3-switch button { font:inherit; font-size:14px; padding:9px 16px; border-radius:999px; border:0; background:transparent; color:var(--ink-mid); cursor:pointer; }
+    .v3-switch button.on { background:var(--ink); color:var(--paper); }
+    .v3-views { position:relative; }
+    .v3-view { display:none; animation:v3in .35s var(--ease); }
+    .v3-view.on { display:block; }
+    .v3-page, .v3-facts { background:var(--bone); border:1px solid var(--rule); border-radius:12px; padding:22px; min-height:220px; }
+    .v3-page-h { font-family:'EB Garamond',serif; font-size:26px; margin-bottom:10px; }
+    .v3-page p { font-size:15px; color:var(--ink-mid); margin:0 0 8px; max-width:none; }
+    .v3-points { list-style:none; padding:0; margin:0; display:grid; gap:16px; }
+    .v3-points li { font-size:15px; line-height:1.6; color:var(--ink-mid); padding-left:16px; border-left:2px solid var(--gold); }
+    .v3-points strong { color:var(--ink); }
+    @media (max-width: 860px){ .v3-split { grid-template-columns:1fr; } .v3-switch { justify-self:stretch; } .v3-switch button { flex:1; } }
+    .v3-loop li { transition: background .4s var(--ease), border-color .4s var(--ease), transform .4s var(--ease); }
+    .v3-loop li.lit { background:var(--ink); border-color:var(--ink); transform:translateY(-2px); }
+    .v3-loop li.lit h3, .v3-loop li.lit p { color:var(--paper); }
+    .v3-loop li.last:not(.lit) { background:var(--bone); border-color:var(--rule); }
+    .v3-loop li.last:not(.lit) h3, .v3-loop li.last:not(.lit) p { color:inherit; }
+    .v3-loop li.last:not(.lit) p { color:var(--ink-mid); }
+    @media (prefers-reduced-motion: reduce) { .v3-pane, .v3-view, .v3-pane.on .v3-row, .v3-pane.on .v3-vrow { animation:none; } .v3-loop li { transition:none; } }
   </style>
 </head>
 <body>
@@ -753,61 +825,7 @@
   <main id="main">
 
   <!-- hero -->
-  <header class="hero">
-    <!-- 3D extruded brackets ornament -->
-    <svg class="hero-decor" id="hero-decor" viewBox="0 0 600 600" fill="none" aria-hidden="true">
-      <defs>
-        <linearGradient id="bracketFace" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#1A1813"/>
-          <stop offset="100%" stop-color="#0F0E0C"/>
-        </linearGradient>
-        <linearGradient id="bracketSide" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#3B342A"/>
-          <stop offset="100%" stop-color="#1A1813"/>
-        </linearGradient>
-        <linearGradient id="bracketTop" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0%" stop-color="#56524A"/>
-          <stop offset="100%" stop-color="#2A2722"/>
-        </linearGradient>
-        <radialGradient id="orb" cx="0.4" cy="0.35" r="0.7">
-          <stop offset="0%" stop-color="#E8C28F"/>
-          <stop offset="55%" stop-color="#B8915E"/>
-          <stop offset="100%" stop-color="#7A5C36"/>
-        </radialGradient>
-        <radialGradient id="orbHighlight" cx="0.3" cy="0.25" r="0.5">
-          <stop offset="0%" stop-color="rgba(255,245,220,0.9)"/>
-          <stop offset="60%" stop-color="rgba(255,245,220,0)"/>
-        </radialGradient>
-      </defs>
-
-      <!-- opening bracket ｢ - extruded right + down -->
-      <g transform="translate(80 80)">
-        <!-- shadow plate (deepest layer) -->
-        <path d="M0 200 L0 0 L200 0 L200 30 L30 30 L30 200 Z" fill="url(#bracketSide)" transform="translate(20 20)"/>
-        <!-- middle slab -->
-        <path d="M0 200 L0 0 L200 0 L200 30 L30 30 L30 200 Z" fill="url(#bracketTop)" transform="translate(10 10)"/>
-        <!-- front face -->
-        <path d="M0 200 L0 0 L200 0 L200 30 L30 30 L30 200 Z" fill="url(#bracketFace)"/>
-        <!-- highlight edge -->
-        <path d="M0 0 L200 0 L200 4 L4 4 L4 200 L0 200 Z" fill="rgba(232,221,200,0.15)"/>
-      </g>
-
-      <!-- closing bracket ｣ - extruded left + down -->
-      <g transform="translate(320 320)">
-        <path d="M200 0 L200 200 L0 200 L0 170 L170 170 L170 0 Z" fill="url(#bracketSide)" transform="translate(20 20)"/>
-        <path d="M200 0 L200 200 L0 200 L0 170 L170 170 L170 0 Z" fill="url(#bracketTop)" transform="translate(10 10)"/>
-        <path d="M200 0 L200 200 L0 200 L0 170 L170 170 L170 0 Z" fill="url(#bracketFace)"/>
-        <path d="M200 200 L0 200 L0 196 L196 196 L196 0 L200 0 Z" fill="rgba(15,14,12,0.35)"/>
-      </g>
-
-      <!-- golden orb between the brackets (the cited entity) -->
-      <g transform="translate(220 220)">
-        <ellipse cx="80" cy="92" rx="60" ry="12" fill="rgba(15,14,12,0.18)"/>
-        <circle cx="80" cy="80" r="56" fill="url(#orb)"/>
-        <circle cx="80" cy="80" r="56" fill="url(#orbHighlight)"/>
-        <circle cx="80" cy="80" r="56" fill="none" stroke="rgba(15,14,12,0.10)" stroke-width="1"/>
-      </g>
-    </svg>
+  <header class="hero v3-hero">
     <div class="container">
       <div class="hero-grid">
         <div class="reveal">
@@ -816,50 +834,87 @@
             Fix what Google and AI misread.<br/>
             <em>Then check it is live.</em>
           </h1>
-          <p class="hero-sub" style="font-size:19px;font-weight:500;color:var(--ink);max-width:60ch;margin-bottom:16px;">
-            Citetome reads every page of your site, finds missing or inconsistent business facts and technical gaps, and proposes fixes quoted word for word from your own pages. You approve each one. It is installed, then checked live in every language.
+          <p class="hero-sub" style="font-size:19px;font-weight:500;color:var(--ink);max-width:56ch;margin-bottom:22px;">
+            Citetome reads every page of your site, proposes fixes quoted word for word from your own pages, and checks them live in every language once you approve.
           </p>
-          <p class="hero-sub">
-            Built in Copenhagen for Danish and European businesses. A person reviews every proposal before you see it. No traffic, ranking or citation outcome is guaranteed.
-          </p>
-          <div class="hero-actions">
-            <a href="/audit/#form" class="btn btn-lg">Run the free scan <span class="arrow">→</span></a>
-            <a href="#proof" class="btn btn-ghost btn-lg">See a real case</a>
-          </div>
+          <form class="v3-scan" id="v3-scan" novalidate>
+            <label for="v3-url" class="v3-sr">Your website</label>
+            <input id="v3-url" name="url" type="text" inputmode="url" autocomplete="url" placeholder="yourbusiness.dk" required>
+            <button type="submit" class="btn btn-lg">Scan my site <span class="arrow">→</span></button>
+          </form>
+          <p class="v3-scan-hint">Free. Six signals in a few seconds. No email.</p>
           <div class="hero-trust">
             <span><span class="dot"></span>Human-reviewed</span>
             <span>·</span>
             <span>Owner-approved</span>
             <span>·</span>
-            <span>Logged and undoable</span>
+            <span>No ranking or citation guarantees</span>
           </div>
         </div>
 
-        <aside class="reveal d1">
-         <div class="pc-stage">
-          <div class="product-card" id="product-card">
-            <header class="pc-head">
+        <aside class="reveal d1" aria-label="How a fix moves from finding to live">
+          <div class="v3-demo" id="v3-demo">
+            <div class="v3-demo-head">
               <span class="lbl">CITETOME · ONE FIX</span>
-              <span class="live">ILLUSTRATIVE</span>
-            </header>
-            <div class="pc-summary">
-              <div class="cell"><span class="k">Fix</span><span class="v" style="font-size:17px;">Business details</span></div>
-              <div class="cell"><span class="k">Pages</span><span class="v" style="font-size:17px;">EN + DA</span></div>
-              <div class="cell"><span class="k">Status</span><span class="v" style="font-size:17px;">Live</span></div>
+              <span class="v3-illus">Illustrative example</span>
             </div>
-            <ol class="v2-trail">
-              <li><span class="v2-k">Found</span><span>Address, company number and opening hours are in your page text, not in machine-readable data.</span><span class="v2-s warn">Missing</span></li>
-              <li><span class="v2-k">Evidence</span><span>Each value quoted word for word, with the page it came from.</span><span class="v2-s ok">Quoted</span></li>
-              <li><span class="v2-k">Held back</span><span>A VAT number no page states. Never guessed.</span><span class="v2-s warn">Withheld</span></li>
-              <li><span class="v2-k">Approved</span><span>By the owner. People, titles and legal IDs always need the owner.</span><span class="v2-s ok">Owner</span></li>
-              <li><span class="v2-k">Live check</span><span>Read back from the live pages in both languages.</span><span class="v2-s ok">Live</span></li>
-            </ol>
-            <div class="pc-foot">
-              <span>Logged with who approved it</span>
-              <span>Can be undone</span>
+            <div class="v3-tabs" role="tablist">
+              <button role="tab" class="v3-tab on" data-step="0" aria-selected="true">1 Find</button>
+              <button role="tab" class="v3-tab" data-step="1" aria-selected="false">2 Fix</button>
+              <button role="tab" class="v3-tab" data-step="2" aria-selected="false">3 Approve</button>
+              <button role="tab" class="v3-tab" data-step="3" aria-selected="false">4 Verify</button>
             </div>
+            <div class="v3-bar"><span id="v3-bar"></span></div>
+
+            <div class="v3-pane on" data-pane="0" role="tabpanel">
+              <div class="v3-scanlist">
+                <div class="v3-row"><span>/</span><span class="v3-ok">ok</span></div>
+                <div class="v3-row"><span>/about/</span><span class="v3-warn">address in text only</span></div>
+                <div class="v3-row"><span>/da/om-os/</span><span class="v3-warn">opening hours differ</span></div>
+                <div class="v3-row"><span>/contact/</span><span class="v3-warn">no business markup</span></div>
+                <div class="v3-row"><span>/menu/</span><span class="v3-warn">12 prices not machine-readable</span></div>
+              </div>
+              <p class="v3-cap"><strong>56 pages read</strong> in English and Danish. 4 gaps ranked by impact.</p>
+            </div>
+
+            <div class="v3-pane" data-pane="1" role="tabpanel">
+<pre class="v3-code"><span class="c">// added to every page, EN + DA</span>
+{
+  "@type": "Bakery",
+  "name": "Nordhavn Bageri",
+<span class="add">+ "address": "Århusgade 12, 2100 København Ø",</span>
+<span class="add">+ "openingHours": "Mo-Sa 07:00-17:00",</span>
+<span class="add">+ "telephone": "+45 00 00 00 00"</span>
+}</pre>
+              <div class="v3-quote">“Århusgade 12, 2100 København Ø” <span>quoted from /about/</span></div>
+              <div class="v3-held">Held back: a VAT number no page states. Never guessed.</div>
+            </div>
+
+            <div class="v3-pane" data-pane="2" role="tabpanel">
+              <div class="v3-approve">
+                <div class="v3-approve-title">Business details, EN + DA</div>
+                <div class="v3-approve-meta">3 values · 3 quotes · 1 held back</div>
+                <div class="v3-btns">
+                  <button type="button" class="v3-btn v3-yes" id="v3-yes">Approve</button>
+                  <button type="button" class="v3-btn">Edit</button>
+                  <button type="button" class="v3-btn">Reject</button>
+                </div>
+                <div class="v3-approved" id="v3-approved">Approved by the owner · logged · can be undone</div>
+              </div>
+            </div>
+
+            <div class="v3-pane" data-pane="3" role="tabpanel">
+              <div class="v3-verify">
+                <div class="v3-vrow"><span>Read back from /</span><span class="v3-ok">live</span></div>
+                <div class="v3-vrow"><span>Read back from /da/</span><span class="v3-ok">live</span></div>
+                <div class="v3-vrow"><span>Markup valid</span><span class="v3-ok">yes</span></div>
+                <div class="v3-vrow"><span>New baseline</span><span class="v3-ok">saved</span></div>
+                <div class="v3-vrow"><span>Next re-check</span><span>in 30 days</span></div>
+              </div>
+            </div>
+
+            <div class="v3-result" id="v3-result" hidden aria-live="polite"></div>
           </div>
-         </div>
         </aside>
       </div>
     </div>
@@ -870,22 +925,39 @@
     <div class="container">
       <div class="section-head reveal">
         <span class="eyebrow">01 · The problem</span>
-        <h2>Your facts are on your site. Machines often miss them.</h2>
-        <p>Search engines and AI assistants read structure, not intent. When the details that matter sit only in prose, differ between languages or are missing from the basics, they get skipped or guessed.</p>
+        <h2>People read your page. Machines read its structure.</h2>
+        <p>Switch views to see the same page the way a search engine or AI assistant reads it.</p>
       </div>
-      <div class="v2-grid v2-grid-3 reveal">
-        <div class="v2-card">
-          <h3>Facts hidden in text</h3>
-          <p>Address, prices, opening hours, people and company numbers written for humans but not published as structured data.</p>
+      <div class="v3-split reveal">
+        <div class="v3-switch" role="group" aria-label="Choose a view">
+          <button type="button" class="on" data-view="human" aria-pressed="true">Person view</button>
+          <button type="button" data-view="machine" aria-pressed="false">Machine view</button>
         </div>
-        <div class="v2-card">
-          <h3>Languages that disagree</h3>
-          <p>A Danish and an English page that state different titles, prices or details, or language versions that do not point to each other.</p>
+        <div class="v3-views">
+          <div class="v3-view on" data-view="human">
+            <div class="v3-page">
+              <div class="v3-page-h">Nordhavn Bageri</div>
+              <p>Sourdough and cardamom buns since 2011. Find us at Århusgade 12, 2100 København Ø.</p>
+              <p>Open Monday to Saturday, 7 to 17. Call +45 00 00 00 00.</p>
+              <p>Cardamom bun 38 kr. · Rye loaf 52 kr.</p>
+            </div>
+          </div>
+          <div class="v3-view" data-view="machine">
+            <div class="v3-facts">
+              <div class="v3-fact"><span>Name</span><span class="v3-ok">found</span></div>
+              <div class="v3-fact"><span>Address</span><span class="v3-miss">missing</span></div>
+              <div class="v3-fact"><span>Opening hours</span><span class="v3-miss">missing</span></div>
+              <div class="v3-fact"><span>Phone</span><span class="v3-miss">missing</span></div>
+              <div class="v3-fact"><span>Prices</span><span class="v3-miss">missing</span></div>
+              <div class="v3-fact"><span>Danish page agrees</span><span class="v3-warn">hours differ</span></div>
+            </div>
+          </div>
         </div>
-        <div class="v2-card">
-          <h3>Missing basics</h3>
-          <p>Weak titles and descriptions, wrong canonicals, blocked AI crawlers, broken links. Small gaps that stop pages being read at all.</p>
-        </div>
+        <ul class="v3-points">
+          <li><strong>Facts hidden in text.</strong> Address, prices, hours and people written for humans, not published as structured data.</li>
+          <li><strong>Languages that disagree.</strong> Danish and English pages stating different details, or not linked to each other.</li>
+          <li><strong>Missing basics.</strong> Weak titles, wrong canonicals, blocked AI crawlers, broken links.</li>
+        </ul>
       </div>
     </div>
   </section>
@@ -896,25 +968,25 @@
       <div class="section-head reveal">
         <span class="eyebrow">02 · How it works</span>
         <h2>Scan. Propose. Approve. Install. Verify.</h2>
-        <p>Nothing changes on your site without your approval. Every step is recorded, so you can see what changed, why, who approved it and whether it is live.</p>
+        <p>Nothing changes on your site without your approval. Every step is recorded: what changed, why, who approved it and whether it is live.</p>
       </div>
-      <ol class="v2-loop reveal">
-        <li><span class="n">01</span><h3>Scan</h3><p>Every page in your sitemap, in every language: business facts, structured data, titles, canonicals, language links, crawler access.</p></li>
-        <li><span class="n">02</span><h3>Propose</h3><p>Ranked fixes, each with the exact change and the words on your pages that back it. Anything without evidence is held back, not guessed.</p></li>
-        <li><span class="n">03</span><h3>Approve</h3><p>You approve, edit or reject each fix. People, job titles and legal IDs always need your own confirmation.</p></li>
-        <li><span class="n">04</span><h3>Install</h3><p>You paste ready-made files, or we install them with access you grant. Each change is logged and can be undone.</p></li>
-        <li class="last"><span class="n">05</span><h3>Verify</h3><p>We read the change back from your live pages, set a new baseline and re-check monthly for regressions.</p></li>
+      <ol class="v2-loop v3-loop" id="v3-loop">
+        <li><span class="n">01</span><h3>Scan</h3><p>Every page in your sitemap, in every language.</p></li>
+        <li><span class="n">02</span><h3>Propose</h3><p>Ranked fixes with the words on your pages that back them. No evidence, no fix.</p></li>
+        <li><span class="n">03</span><h3>Approve</h3><p>Approve, edit or reject. People, titles and legal IDs always need you.</p></li>
+        <li><span class="n">04</span><h3>Install</h3><p>Paste-ready files, or installed by us with access you grant. Undoable.</p></li>
+        <li><span class="n">05</span><h3>Verify</h3><p>Read back from your live pages, then re-checked monthly.</p></li>
       </ol>
       <div class="v2-grid v2-grid-2 reveal" style="margin-top:40px;">
         <div class="v2-card">
           <span class="v2-label">WordPress</span>
           <h3>Installed with you</h3>
-          <p>Structured data plus titles, descriptions and canonicals in Yoast SEO or Rank Math. Pages translated with TranslatePress are handled per language. A CiteTome plugin that applies approved changes itself is in pilot.</p>
+          <p>Structured data plus titles, descriptions and canonicals in Yoast SEO or Rank Math, per language with TranslatePress. A CiteTome plugin that applies approved changes itself is in pilot.</p>
         </div>
         <div class="v2-card">
           <span class="v2-label">Any other site</span>
           <h3>Paste-ready files</h3>
-          <p>Static sites, Shopify, Webflow and others get files per page with a short how-to. We check them live afterwards, the same way. citetome.com itself is fixed this way.</p>
+          <p>Static sites, Shopify, Webflow and others get files per page with a short how-to, checked live afterwards. citetome.com itself is fixed this way.</p>
         </div>
       </div>
     </div>
@@ -929,9 +1001,9 @@
         <p>From our pilot with a Danish chamber of commerce: a WordPress site in English and Danish.</p>
       </div>
       <div class="v2-proof reveal">
-        <div class="v2-stat"><div class="big">7 of 7</div><div class="label">organisation details now in structured data, verified live in EN and DA</div></div>
-        <div class="v2-stat"><div class="big">16</div><div class="label">membership prices published as structured data across both languages</div></div>
-        <div class="v2-stat"><div class="big">1</div><div class="label">proposed value withdrawn in review: a VAT number no page stated</div></div>
+        <div class="v2-stat"><div class="big" data-target="7">7<small> of 7</small></div><div class="label">organisation details now in structured data, verified live in EN and DA</div></div>
+        <div class="v2-stat"><div class="big" data-target="16">16</div><div class="label">membership prices published as structured data across both languages</div></div>
+        <div class="v2-stat"><div class="big" data-target="1">1</div><div class="label">proposed value withdrawn in review: a VAT number no page stated</div></div>
       </div>
       <p class="v2-note reveal">What this does not show: traffic, rankings or AI citations. Those are not measured, so we do not claim them.</p>
     </div>
@@ -1302,5 +1374,103 @@
     });
   </script>
 
+  <script>
+  (function () {
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // hero demo
+    var demo = document.getElementById('v3-demo');
+    if (demo) {
+      var tabs = demo.querySelectorAll('.v3-tab');
+      var panes = demo.querySelectorAll('.v3-pane');
+      var bar = document.getElementById('v3-bar');
+      var yes = document.getElementById('v3-yes');
+      var approved = document.getElementById('v3-approved');
+      var step = 0, timer = null, paused = false, stopped = false, t0 = 0, DUR = 4200, raf = null;
+      function show(i) {
+        step = i;
+        tabs.forEach(function (t, k) { t.classList.toggle('on', k === i); t.setAttribute('aria-selected', k === i ? 'true' : 'false'); });
+        panes.forEach(function (p, k) { p.classList.toggle('on', k === i); });
+        if (i === 2) { yes.classList.remove('pressed'); approved.classList.remove('show'); if (!stopped) setTimeout(function () { if (step === 2) press(); }, 1400); }
+        t0 = performance.now();
+      }
+      function press() { yes.classList.add('pressed'); yes.textContent = 'Approved'; approved.classList.add('show'); }
+      yes.addEventListener('click', press);
+      function loop(t) {
+        if (!paused && !stopped) {
+          var p = Math.min(1, (t - t0) / DUR);
+          bar.style.width = (p * 100) + '%';
+          if (p >= 1) { show((step + 1) % panes.length); yes.textContent = 'Approve'; }
+        }
+        raf = requestAnimationFrame(loop);
+      }
+      tabs.forEach(function (t, k) { t.addEventListener('click', function () { stopped = true; bar.style.width = '100%'; show(k); }); });
+      demo.addEventListener('mouseenter', function () { paused = true; });
+      demo.addEventListener('mouseleave', function () { paused = false; t0 = performance.now(); });
+      if (reduce) { stopped = true; bar.style.width = '100%'; } else { show(0); raf = requestAnimationFrame(loop); }
+    }
+    // hero scan
+    var form = document.getElementById('v3-scan');
+    var input = document.getElementById('v3-url');
+    var result = document.getElementById('v3-result');
+    function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+    function render(nodes) {
+      if (!demo) return;
+      stopped = true;
+      demo.querySelectorAll('.v3-tabs,.v3-bar,.v3-pane').forEach(function (n) { n.hidden = true; n.style.display = 'none'; });
+      demo.querySelector('.v3-illus').textContent = 'Your free scan';
+      result.hidden = false; result.textContent = '';
+      nodes.forEach(function (n) { result.appendChild(n); });
+    }
+    if (form) form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var raw = (input.value || '').trim();
+      if (!raw) { input.focus(); return; }
+      if (!/^https?:\/\//i.test(raw)) raw = 'https://' + raw;
+      if (!/^https?:\/\/[^\s/]+\.[^\s]+/.test(raw)) { render([el('p', 'v3-rnote', 'That address did not look right. Try yourbusiness.dk.')]); return; }
+      render([el('p', 'v3-rnote', 'Reading ' + raw.replace(/^https?:\/\//, '') + ' ...')]);
+      if (demo.scrollIntoView && window.innerWidth < 920) demo.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+      var ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+      var to = setTimeout(function () { if (ctrl) ctrl.abort(); }, 20000);
+      fetch('https://api.citetome.com/public/preview', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify({ url: raw }), signal: ctrl ? ctrl.signal : undefined })
+        .then(function (r) { clearTimeout(to); if (r.status === 429) throw new Error('rate'); if (!r.ok) throw new Error('bad'); return r.json(); })
+        .then(function (d) {
+          if (!d || !d.reachable) { render([el('p', 'v3-rnote', 'We could not reach that site just now. The full scan on the audit page retries.')]); return; }
+          var head = el('div', 'v3-rhead'); head.appendChild(el('span', null, d.domain)); head.appendChild(el('span', null, d.passed + ' of ' + d.total + ' signals'));
+          var list = el('div');
+          (d.checks || []).forEach(function (c) { var row = el('div', 'v3-vrow'); row.appendChild(el('span', null, c.name)); row.appendChild(el('span', c.pass ? 'v3-ok' : 'v3-miss', c.pass ? 'ok' : 'missing')); list.appendChild(row); });
+          var note = el('p', 'v3-rnote', 'Homepage surface signals only. The full scan reads every page and proposes fixes with evidence.');
+          var go = el('a', 'btn', 'Get the full fix list →'); go.href = '/audit/?url=' + encodeURIComponent(raw) + '#form';
+          render([head, list, note, go]);
+        })
+        .catch(function (err) {
+          clearTimeout(to);
+          render([el('p', 'v3-rnote', err && err.message === 'rate' ? 'Too many scans in a row. Try again in a minute.' : 'The scan is waking up. Try again in a few seconds, or use the audit page.')]);
+        });
+    });
+    // problem switch
+    document.querySelectorAll('.v3-switch button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var v = b.dataset.view;
+        document.querySelectorAll('.v3-switch button').forEach(function (x) { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+        document.querySelectorAll('.v3-view').forEach(function (x) { x.classList.toggle('on', x.dataset.view === v); });
+      });
+    });
+    // loop lights up as it scrolls into view
+    var loopEl = document.getElementById('v3-loop');
+    if (loopEl) {
+      var items = loopEl.querySelectorAll('li');
+      if (reduce || !('IntersectionObserver' in window)) { items[items.length - 1].classList.add('lit'); }
+      else {
+        var lio = new IntersectionObserver(function (es) {
+          es.forEach(function (e) {
+            if (!e.isIntersecting) return; lio.disconnect();
+            items.forEach(function (li, k) { setTimeout(function () { items.forEach(function (x) { x.classList.remove('lit'); }); li.classList.add('lit'); }, k * 650); });
+          });
+        }, { threshold: 0.5 });
+        lio.observe(loopEl);
+      }
+    }
+  })();
+  </script>
 </body>
 </html>

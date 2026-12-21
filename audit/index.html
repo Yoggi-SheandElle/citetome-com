@@ -553,6 +553,7 @@
       var PLAN_LABELS = { 'audit':'Audit', 'audit-pro':'Audit Pro', 'starter':'Starter', 'standard':'Standard', 'premium':'Premium' };
       var planSlug = null;
       try {
+        try { var pre = new URLSearchParams(window.location.search).get('url'); var ui = document.getElementById('url'); if (pre && ui && !ui.value && /^https?:\/\/[^\s]+$/.test(pre)) { ui.value = pre.slice(0, 200); } } catch(_){}
         var p = new URLSearchParams(window.location.search).get('plan');
         if(p){
           p = p.trim().toLowerCase();
@@ -678,6 +679,7 @@
 
       if(urlInput){
         urlInput.addEventListener('blur', runPreview);
+        if (urlInput.value) { runPreview(); }
         urlInput.addEventListener('change', runPreview);
       }
 

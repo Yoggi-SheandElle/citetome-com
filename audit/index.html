@@ -7,6 +7,10 @@
   <meta name="description" content="Free check of your homepage in seconds, plus the 3 most important issues by email. Fix packs from 3,500 kr. when you want them fixed.">
   <meta property="og:title" content="Citetome free check">
   <meta property="og:description" content="Six signals on your homepage in seconds, plus the 3 most important issues by email. No ranking guarantees.">
+  <meta property="og:image" content="https://citetome.com/img/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:image" content="https://citetome.com/img/og-card.png">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://citetome.com/audit/">
   <meta property="og:site_name" content="Citetome">
@@ -26,7 +30,9 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;1,500&family=Inter:wght@400;450;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;1,500&family=Inter:wght@400;450;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;1,500&family=Inter:wght@400;450;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;1,500&family=Inter:wght@400;450;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"></noscript>
 
   <style>
     :root {
@@ -211,7 +217,16 @@
     .lang-switch a.on{color:var(--ink);box-shadow:0 1.5px 0 var(--gold)}
     .nav-links .lang-switch a::after{display:none}
     @media (max-width:880px){.lang-switch{padding-left:10px}}
-  </style>
+  
+    /* a11y round 2: darker gold for small text on light backgrounds, readable links */
+    :root { --gold-ink: #7D6038; }
+    .v2-loop .n, .v2-label, .pp-ix, .ix, .tstep .day, .pillar .ix, .pp-tag, .v3-pix, .v3-illus { color: var(--gold-ink); }
+    .v2-loop li.lit .n, .v3-pmain .v3-pix { color: var(--gold); }
+    .note .ix, .notes .ix { color: var(--gold-ink); }
+    .foot-col .foot-h { font-family: var(--mono); font-size: 11px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); margin: 0 0 16px; }
+    main p a:not(.btn), .audit-meta a, .lead a { text-decoration: underline; text-underline-offset: 2px; }
+    .v3-sr, .sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+</style>
 
   <script type="application/ld+json">
   {
@@ -247,6 +262,8 @@
       </div>
     </div>
   </nav>
+
+  <main id="main">
 
   <header class="ph">
     <div class="container">
@@ -437,6 +454,8 @@
     </div>
   </section>
 
+  </main>
+
   <footer>
     <div class="container">
       <div class="foot-grid">
@@ -452,7 +471,7 @@
           <p class="foot-blurb">Evidence-led organic growth for multilingual businesses. Human-reviewed, owner-approved and measurable.</p>
         </div>
         <div class="foot-col">
-          <h5>Product</h5>
+          <h2 class="foot-h">Product</h2>
           <ul>
             <li><a href="/#proof">Proof</a></li>
             <li><a href="/#how">How it works</a></li>
@@ -461,7 +480,7 @@
           </ul>
         </div>
         <div class="foot-col">
-          <h5>Live</h5>
+          <h2 class="foot-h">Live</h2>
           <ul>
             <li><a href="/dashboard/">Customer workspace</a></li>
             <li><a href="https://api.citetome.com/governance" target="_blank" rel="noopener">Governance posture</a></li>
@@ -469,7 +488,7 @@
           </ul>
         </div>
         <div class="foot-col">
-          <h5>Contact</h5>
+          <h2 class="foot-h">Contact</h2>
           <ul>
             <li><a href="mailto:hello@citetome.com">hello@citetome.com</a></li>
             <li>Copenhagen, DK</li>
@@ -477,7 +496,7 @@
           </ul>
         </div>
         <div class="foot-col">
-          <h5>Legal</h5>
+          <h2 class="foot-h">Legal</h2>
           <ul>
             <li><a href="/legal/#imprint">Imprint</a></li>
             <li><a href="/privacy/">Privacy</a></li>
@@ -506,7 +525,7 @@
     <path d="M48 318 L48 332 M48 332 L34 332" stroke="#B8915E" stroke-width="1.5" stroke-linecap="square"/>
   </svg>
 
-  <a href="#form" class="float-cta" id="float-cta">Jump to form &rarr;</a>
+  <aside aria-label="Free check"><a href="#form" class="float-cta" id="float-cta">Jump to form &rarr;</a></aside>
 
   <script>
     (function(){

@@ -1406,7 +1406,7 @@
           if (!d || !d.reachable) { render([el('p', 'v3-rnote', 'Vi kunne ikke nå det website lige nu. Det fulde tjek på tjeksiden prøver igen.')]); return; }
           var head = el('div', 'v3-rhead'); head.appendChild(el('span', null, d.domain)); head.appendChild(el('span', null, d.passed + ' af ' + d.total + ' signaler'));
           var list = el('div');
-          (d.checks || []).forEach(function (c) { var row = el('div', 'v3-vrow'); row.appendChild(el('span', null, c.name)); row.appendChild(el('span', c.pass ? 'v3-ok' : 'v3-miss', c.pass ? 'ok' : 'mangler')); list.appendChild(row); });
+          (d.checks || []).forEach(function (c) { var row = el('div', 'v3-vrow'); row.appendChild(el('span', null, ({'llms.txt present':'llms.txt findes','Page title':'Sidetitel','Canonical link':'Canonical-link','JSON-LD structured data':'Strukturerede data (JSON-LD)','hreflang declared':'Hreflang angivet','Open Graph image':'Open Graph-billede'})[c.name] || c.name)); row.appendChild(el('span', c.pass ? 'v3-ok' : 'v3-miss', c.pass ? 'ok' : 'mangler')); list.appendChild(row); });
           var note = el('p', 'v3-rnote', 'Kun overfladesignaler fra forsiden. Det fulde tjek læser alle sider og foreslår rettelser med belæg.');
           var go = el('a', 'btn', 'Få den fulde liste over rettelser →'); go.href = '/da/audit/?url=' + encodeURIComponent(raw) + '#form';
           render([head, list, note, go]);

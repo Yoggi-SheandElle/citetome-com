@@ -455,7 +455,7 @@
         <div class="foot-col">
           <h5>Produkt</h5>
           <ul>
-            <li><a href="/da/#features">Features</a></li>
+            <li><a href="/da/#proof">Bevis</a></li>
             <li><a href="/da/#how">Sådan virker det</a></li>
             <li><a href="/da/pricing/">Priser</a></li>
             <li><a href="/da/audit/">Audit</a></li>
@@ -552,7 +552,7 @@
       var PLAN_LABELS = { 'basis':'Fix-pakke Basis', 'plus':'Fix-pakke Plus', 'monitoring':'Overvågning', 'growth':'Vækst' };
       var planSlug = null;
       try {
-        try { var pre = new URLSearchParams(window.location.search).get('url'); var ui = document.getElementById('url'); if (pre && ui && !ui.value && /^https?:\/\/[^\s]+$/.test(pre)) { ui.value = pre.slice(0, 200); } } catch(_){}
+        try { var pre = new URLSearchParams(window.location.search).get('url'); var ui = document.getElementById('url'); if (pre && ui && !ui.value) { pre = pre.trim(); if (!/^https?:\/\//i.test(pre)) pre = 'https://' + pre; if (/^https?:\/\/[^\s\/]+\.[^\s]+$/.test(pre)) ui.value = pre.slice(0, 200); } } catch(_){}
         var p = new URLSearchParams(window.location.search).get('plan');
         if(p){
           p = p.trim().toLowerCase();
@@ -604,7 +604,7 @@
           var li = document.createElement('li');
           li.className = c.pass ? 'pass' : 'miss';
           var name = document.createElement('span');
-          name.textContent = c.name;
+          name.textContent = ({'llms.txt present':'llms.txt findes','Page title':'Sidetitel','Canonical link':'Canonical-link','JSON-LD structured data':'Strukturerede data (JSON-LD)','hreflang declared':'Hreflang angivet','Open Graph image':'Open Graph-billede'})[c.name] || c.name;
           var mark = document.createElement('span');
           mark.className = 'pmark';
           mark.textContent = c.pass ? 'OK' : 'MISS';
@@ -784,8 +784,9 @@
           company:   field('company')   || null,
           region:    field('region')    || null,
           languages: field('languages') || null,
-          notes:     field('notes')     || null,
-          plan:      planSlug,
+          // The API only accepts its old plan names, so the chosen plan travels in the notes.
+          notes:     ([planSlug ? 'Plan: ' + PLAN_LABELS[planSlug] : '', field('notes') || ''].filter(Boolean).join('\n')) || null,
+          plan:      null,
           source:    (f.elements['source'] && f.elements['source'].value) || null
         };
 

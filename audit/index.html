@@ -454,7 +454,7 @@
         <div class="foot-col">
           <h5>Product</h5>
           <ul>
-            <li><a href="/#features">Features</a></li>
+            <li><a href="/#proof">Proof</a></li>
             <li><a href="/#how">How it works</a></li>
             <li><a href="/pricing/">Pricing</a></li>
             <li><a href="/audit/">Audit</a></li>
@@ -551,7 +551,7 @@
       var PLAN_LABELS = { 'basis':'Fix pack Basis', 'plus':'Fix pack Plus', 'monitoring':'Monitoring', 'growth':'Growth' };
       var planSlug = null;
       try {
-        try { var pre = new URLSearchParams(window.location.search).get('url'); var ui = document.getElementById('url'); if (pre && ui && !ui.value && /^https?:\/\/[^\s]+$/.test(pre)) { ui.value = pre.slice(0, 200); } } catch(_){}
+        try { var pre = new URLSearchParams(window.location.search).get('url'); var ui = document.getElementById('url'); if (pre && ui && !ui.value) { pre = pre.trim(); if (!/^https?:\/\//i.test(pre)) pre = 'https://' + pre; if (/^https?:\/\/[^\s\/]+\.[^\s]+$/.test(pre)) ui.value = pre.slice(0, 200); } } catch(_){}
         var p = new URLSearchParams(window.location.search).get('plan');
         if(p){
           p = p.trim().toLowerCase();
@@ -783,8 +783,9 @@
           company:   field('company')   || null,
           region:    field('region')    || null,
           languages: field('languages') || null,
-          notes:     field('notes')     || null,
-          plan:      planSlug,
+          // The API only accepts its old plan names, so the chosen plan travels in the notes.
+          notes:     ([planSlug ? 'Plan: ' + PLAN_LABELS[planSlug] : '', field('notes') || ''].filter(Boolean).join('\n')) || null,
+          plan:      null,
           source:    (f.elements['source'] && f.elements['source'].value) || null
         };
 

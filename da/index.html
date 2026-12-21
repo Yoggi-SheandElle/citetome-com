@@ -64,13 +64,7 @@
         "applicationCategory": "BusinessApplication",
         "operatingSystem": "Web",
         "provider": { "@id": "https://citetome.com/#org" },
-        "offers": [
-          {"@type": "Offer", "name": "Audit", "price": "3750", "priceCurrency": "DKK", "availability": "https://schema.org/InStock"},
-          {"@type": "Offer", "name": "Audit Pro", "price": "11250", "priceCurrency": "DKK", "availability": "https://schema.org/InStock"},
-          {"@type": "Offer", "name": "Managed Starter", "price": "1500", "priceCurrency": "DKK", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "1500", "priceCurrency": "DKK", "unitCode": "MON", "referenceQuantity": {"@type": "QuantitativeValue", "value": 1, "unitCode": "MON"}}, "availability": "https://schema.org/InStock"},
-          {"@type": "Offer", "name": "Managed Standard", "price": "3750", "priceCurrency": "DKK", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "3750", "priceCurrency": "DKK", "unitCode": "MON", "referenceQuantity": {"@type": "QuantitativeValue", "value": 1, "unitCode": "MON"}}, "availability": "https://schema.org/InStock"},
-          {"@type": "Offer", "name": "Managed Premium", "price": "6000", "priceCurrency": "DKK", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "6000", "priceCurrency": "DKK", "unitCode": "MON", "referenceQuantity": {"@type": "QuantitativeValue", "value": 1, "unitCode": "MON"}}, "availability": "https://schema.org/InStock"}
-        ]
+        "offers": [{"@type": "Offer", "name": "Gratis tjek", "price": "0", "priceCurrency": "DKK", "description": "Tjek af seks signaler på forsiden og de 3 vigtigste problemer.", "url": "https://citetome.com/da/pricing/", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "0", "priceCurrency": "DKK", "valueAddedTaxIncluded": false}, "availability": "https://schema.org/InStock"}, {"@type": "Offer", "name": "Fix-pakke Basis", "price": "3500", "priceCurrency": "DKK", "description": "Op til 25 sider, op til 10 godkendte rettelser installeret og tjekket live.", "url": "https://citetome.com/da/pricing/", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "3500", "priceCurrency": "DKK", "valueAddedTaxIncluded": false}, "availability": "https://schema.org/InStock"}, {"@type": "Offer", "name": "Fix-pakke Plus", "price": "6500", "priceCurrency": "DKK", "description": "Op til 150 sider på dansk og engelsk, op til 25 rettelser, CVR-tjek.", "url": "https://citetome.com/da/pricing/", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "6500", "priceCurrency": "DKK", "valueAddedTaxIncluded": false}, "availability": "https://schema.org/InStock"}, {"@type": "Offer", "name": "Overvågning", "price": "495", "priceCurrency": "DKK", "description": "Månedligt gentjek og op til 3 rettelser om måneden. Ingen binding.", "url": "https://citetome.com/da/pricing/", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "495", "priceCurrency": "DKK", "valueAddedTaxIncluded": false, "unitCode": "MON"}, "availability": "https://schema.org/InStock"}, {"@type": "Offer", "name": "Vækst", "price": "2995", "priceCurrency": "DKK", "description": "Op til 10 nye rettelser om måneden ud fra Search Console-data. Ingen binding.", "url": "https://citetome.com/da/pricing/", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "2995", "priceCurrency": "DKK", "valueAddedTaxIncluded": false, "unitCode": "MON"}, "availability": "https://schema.org/PreOrder"}]
       }
     ]
   }
@@ -686,6 +680,16 @@
     .flow-diagram { overflow-x: auto !important; -webkit-overflow-scrolling: touch; }
     @media (max-width: 720px) { .flow-diagram svg { min-width: 860px; } }
     @media (max-width: 920px) { .hero-decor { display: none; } }
+    .v3-price { display:grid; grid-template-columns:1fr 1.25fr 1fr; gap:14px; margin-top:24px; }
+    @media (max-width:860px){ .v3-price { grid-template-columns:1fr; } }
+    .v3-pstep { display:flex; flex-direction:column; gap:6px; padding:24px; background:var(--bone); border:1px solid var(--rule); border-radius:14px; color:var(--ink); text-decoration:none; transition:transform .2s var(--ease), border-color .2s var(--ease); }
+    .v3-pstep:hover { transform:translateY(-2px); border-color:var(--ink); }
+    .v3-pmain { background:var(--ink); border-color:var(--ink); color:var(--paper); }
+    .v3-pmain .v3-pdesc { color:#CFC6B4; }
+    .v3-pix { font-family:var(--mono); font-size:11px; letter-spacing:1.3px; text-transform:uppercase; color:var(--gold); }
+    .v3-pname { font-size:17px; font-weight:600; }
+    .v3-pprice { font-size:30px; font-weight:600; letter-spacing:-.02em; }
+    .v3-pdesc { font-size:14px; line-height:1.5; color:var(--ink-mid); }
   </style>
 </head>
 <body>
@@ -704,7 +708,7 @@
         </svg>
         <span class="brand-word">citetome</span>
       </a>
-      <a href="/da/audit/" class="nav-cta-mobile" aria-label="Bestil audit">Bestil audit</a>
+      <a href="/da/audit/#form" class="nav-cta-mobile" aria-label="Kør det gratis tjek">Gratis tjek</a>
       <div class="nav-links">
         <a href="#how" data-section="how">Sådan virker det</a>
         <a href="#network" data-section="network">Evidens</a>
@@ -712,7 +716,7 @@
         <a href="#faq" data-section="faq">FAQ</a>
         <a href="https://api.citetome.com/customer" target="_blank" rel="noopener" title="Live kundedashboard">Konsol</a>
         <span class="lang-switch"><a href="/" lang="en" hreflang="en">EN</a><a href="/da/" class="on" aria-current="true">DA</a><a href="/fr/" lang="fr" hreflang="fr">FR</a></span>
-        <a href="/da/audit/" class="btn">Bestil audit</a>
+        <a href="/da/audit/#form" class="btn">Gratis tjek</a>
       </div>
     </div>
   </nav>
@@ -792,7 +796,7 @@
             Bygget i København til danske og europæiske virksomheder, også med sites på flere sprog. Et menneske gennemgår fundene, før du ser dem. Ingen trafik, placering eller citering garanteres.
           </p>
           <div class="hero-actions">
-            <a href="/da/audit/" class="btn btn-lg">Få mit vækstaudit <span class="arrow">→</span></a>
+            <a href="/da/audit/#form" class="btn btn-lg">Kør det gratis tjek <span class="arrow">→</span></a>
             <a href="/da/audit/#form" class="btn btn-ghost btn-lg">Kør den gratis scanning</a>
           </div>
           <div class="hero-trust">
@@ -1263,72 +1267,31 @@
   <section id="pricing" class="tinted">
     <div class="container">
       <div class="section-head reveal">
-        <span class="eyebrow">04 · Priser</span>
-        <h2>Fast pris. Ingen forbrugsoverraskelser.</h2>
-        <p>Start med et evidensaudit med fast omfang. Tilføj først overvågning eller implementering, når det skaber værdi. Priser ekskl. moms. Priserne er sidst opdateret <time datetime="2026-12-12">12. december 2026</time>.</p>
+        <span class="eyebrow">05 · Priser</span>
+        <h2>Start gratis. Ret én gang. Hold det rettet.</h2>
+        <p>Én prisliste i danske kroner, ekskl. moms. Ingen binding på månedlige pakker.</p>
       </div>
-      <div class="price-grid reveal">
-        <div class="price-card">
-          <div class="name">Audit</div>
-          <div class="price">3.750 kr.</div>
-          <div class="desc">Jeres organiske vækstgrundlag til Google- og AI-søgning.</div>
-          <ul class="feat">
-            <li>Teknisk gennemgang af indhold og evidens</li>
-            <li>Auditrapport gennemgået af os</li>
-            <li>15 minutters gennemgangsmøde</li>
-          </ul>
-          <div class="cta"><a href="/da/audit/?plan=audit">Bestil audit</a></div>
-        </div>
-        <div class="price-card">
-          <div class="name">Audit Pro</div>
-          <div class="price">11.250 kr.</div>
-          <div class="desc">Flersprogede vækstmuligheder og entitetsdybde.</div>
-          <ul class="feat">
-            <li>Alt i Audit</li>
-            <li>Flersproget gennemgang</li>
-            <li>Gennemgang af evidens og modstridende fakta</li>
-            <li>Virksomhedsprofil + 10 prioriterede vækstmuligheder</li>
-          </ul>
-          <div class="cta"><a href="/da/audit/?plan=audit-pro">Bestil Audit Pro</a></div>
-        </div>
-        <div class="price-card">
-          <div class="name">Starter</div>
-          <div class="price">1.500 kr.<small>/md.</small></div>
-          <div class="desc">Månedlig overvågning af muligheder og evidens.</div>
-          <ul class="feat">
-            <li>Månedligt audit-sweep</li>
-            <li>1 governance-gennemgang</li>
-            <li>Månedlig rapport om vækstmuligheder - systemudkast, menneskeligt gennemgået</li>
-            <li>Medlemskab af registret</li>
-          </ul>
-          <div class="cta"><a href="/da/audit/?plan=starter">Vælg Starter</a></div>
-        </div>
-        <div class="price-card featured">
-          <div class="name">Standard</div>
-          <div class="price">3.750 kr.<small>/md.</small></div>
-          <div class="desc">Forvaltet evidensbaseret organisk vækst.</div>
-          <ul class="feat">
-            <li>Alt i Starter</li>
-            <li>Onboarding af evidens og entiteter</li>
-            <li>Hands-on CMS-implementering</li>
-            <li>Månedlige indholdsbriefs og implementeringsklare anbefalinger</li>
-            <li>Prioriteret e-mailsupport</li>
-          </ul>
-          <div class="cta"><a href="/da/audit/?plan=standard">Vælg Standard</a></div>
-        </div>
-        <div class="price-card">
-          <div class="name">Premium</div>
-          <div class="price">6.000 kr.<small>/md.</small></div>
-          <div class="desc">Flersproget organisk vækstkoordinering + redigeringer.</div>
-          <ul class="feat">
-            <li>Alt i Standard</li>
-            <li>Menneskegodkendte CMS-redigeringer</li>
-            <li>Flersproget koordinering af indhold og virksomhedsdata</li>
-            <li>Kvartalsvist strategimøde</li>
-          </ul>
-          <div class="cta"><a href="/da/audit/?plan=premium">Vælg Premium</a></div>
-        </div>
+      <div class="v3-price reveal">
+        <a class="v3-pstep" href="/da/audit/#form">
+          <span class="v3-pix">Trin 1</span>
+          <span class="v3-pname">Gratis tjek</span>
+          <span class="v3-pprice">0 kr.</span>
+          <span class="v3-pdesc">Tjek af forsiden og de 3 vigtigste problemer.</span>
+        </a>
+        <a class="v3-pstep v3-pmain" href="/da/pricing/#fix">
+          <span class="v3-pix">Trin 2</span>
+          <span class="v3-pname">Fix-pakke</span>
+          <span class="v3-pprice">fra 3.500 kr.</span>
+          <span class="v3-pdesc">Op til 10 eller 25 rettelser, som du godkender, installeret og tjekket live. Lanceringspris fra 2.500 kr. for vores første 5 kunder.</span>
+        </a>
+        <a class="v3-pstep" href="/da/pricing/#keep">
+          <span class="v3-pix">Trin 3</span>
+          <span class="v3-pname">Overvågning</span>
+          <span class="v3-pprice">495 kr./md.</span>
+          <span class="v3-pdesc">Månedligt gentjek, besked ved ændringer og små rettelser.</span>
+        </a>
       </div>
+      <p class="reveal" style="margin-top:20px;font-size:14px;"><a href="/da/pricing/" style="color:var(--ink);border-bottom:1px solid currentColor;">Se alt, hvad hver pakke indeholder →</a></p>
     </div>
   </section>
 
@@ -1336,10 +1299,10 @@
   <section id="audit">
     <div class="container">
       <div class="audit-form reveal">
-        <span class="eyebrow">Gratis indledende audit</span>
-        <h2>Vis mig, hvor den organiske vækst går i stå.</h2>
-        <p>Send jeres URL på audit-siden. Vi gennemgår crawl-evidens, virksomhedsfakta og søgemuligheder og sender hovedpunkterne. Det fulde Audit til 3.750 kr. ekskl. moms indeholder ti prioriterede muligheder og et valgfrit gennemgangsmøde. Ingen binding og ingen placeringsløfter.</p>
-        <a href="/da/audit/" class="btn">Få mit vækstaudit →</a>
+        <span class="eyebrow">Gratis tjek</span>
+        <h2>Se hvad Google og AI overser på dit website.</h2>
+        <p>Tjekket viser seks signaler på din forside på få sekunder. Giv os din e-mail, så sender et menneske dig de 3 vigtigste problemer. Vil du have dem rettet, starter en fix-pakke ved 3.500 kr. ekskl. moms. Ingen binding og ingen placeringsløfter.</p>
+        <a href="/da/audit/#form" class="btn">Kør det gratis tjek →</a>
       </div>
     </div>
   </section>
@@ -1418,7 +1381,7 @@
             <li><a href="/da/#how">Sådan virker det</a></li>
             <li><a href="/da/#network">Evidens</a></li>
             <li><a href="/da/pricing/">Priser</a></li>
-            <li><a href="/da/audit/">Bestil audit</a></li>
+            <li><a href="/da/audit/#form">Gratis tjek</a></li>
             <li><a href="/da/#faq">FAQ</a></li>
           </ul>
         </div>

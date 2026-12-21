@@ -3,17 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Pricing - Citetome organic growth audits and managed plans</title>
-  <meta name="description" content="Evidence-led organic growth audits and managed implementation across Google and AI search. Fixed scope, human approval and no ranking guarantees.">
+  <title>Pricing - Citetome fix packs and monitoring in DKK</title>
+  <meta name="description" content="Free check, fix packs from 3,500 kr. and monitoring from 495 kr. a month. Fixes you approve, installed and checked live. No binding, no ranking guarantees.">
   <meta property="og:title" content="Citetome Pricing">
-  <meta property="og:description" content="Organic growth audits and monthly managed plans. Fixed scope, human-reviewed and measurable.">
+  <meta property="og:description" content="Free check, fix packs from 3,500 kr. and monitoring from 495 kr. a month. Fixes you approve, installed and checked live.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://citetome.com/pricing/">
   <meta property="og:site_name" content="Citetome">
   <meta property="og:locale" content="en_GB">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Citetome Pricing">
-  <meta name="twitter:description" content="One-shot audits + monthly managed plans. Fixed scope.">
+  <meta name="twitter:description" content="Free check, fix packs from 3,500 kr., monitoring from 495 kr. a month.">
   <meta name="theme-color" content="#FAF6EE">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta name="author" content="Yossra Benzad">
@@ -223,16 +223,116 @@
     .lang-switch a.on{color:var(--ink);box-shadow:0 1.5px 0 var(--gold)}
     .nav-links .lang-switch a::after{display:none}
     @media (max-width:880px){.lang-switch{padding-left:10px}}
+    /* one DKK price list */
+    .pp-path{display:grid;grid-template-columns:1fr 1.15fr 1.15fr;gap:18px;align-items:start}
+    @media (max-width:980px){.pp-path{grid-template-columns:1fr}}
+    .pp-step{display:grid;gap:14px}
+    .pp-ix{font-family:var(--mono);font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:var(--gold);padding-left:2px}
+    .pp-card{position:relative;background:var(--bone);border:1px solid var(--rule);border-radius:14px;padding:24px 22px;display:flex;flex-direction:column;gap:10px}
+    .pp-feature{border-color:var(--ink);box-shadow:0 20px 40px -28px rgba(15,14,12,.45)}
+    .pp-badge{position:absolute;top:-11px;right:18px;background:var(--ink);color:var(--paper,#FAF6EE);font-size:11px;font-weight:500;padding:3px 10px;border-radius:999px}
+    .pp-name{font-size:15px;font-weight:600;color:var(--ink)}
+    .pp-price{font-size:32px;font-weight:600;letter-spacing:-.025em;color:var(--ink);font-variant-numeric:tabular-nums}
+    .pp-price small{font-size:13px;font-weight:500;color:var(--ink-mid)}
+    .pp-launch{font-size:12.5px;color:#2F5D43;background:#E3EEE6;border-radius:6px;padding:4px 8px;align-self:flex-start}
+    .pp-for{font-size:14px;color:var(--ink-mid);margin:0;line-height:1.5}
+    .pp-feat{list-style:none;margin:4px 0 6px;padding:0;display:grid;gap:8px;font-size:13.5px;color:var(--ink-soft);line-height:1.45}
+    .pp-feat li{display:flex;gap:8px}
+    .pp-feat li::before{content:'✓';color:var(--green,#2F5D43);font-weight:600;flex-shrink:0}
+    .pp-note{font-size:12.5px;color:#7A5C36;margin:0}
+    .pp-cta{justify-content:center;margin-top:4px}
   </style>
 
   <script type="application/ld+json">
-  {
-    "@context":"https://schema.org",
-    "@type":"PriceSpecification",
-    "name":"Citetome Pricing",
-    "url":"https://citetome.com/pricing/",
-    "priceCurrency":"EUR"
-  }
+{
+  "@context": "https://schema.org",
+  "@type": "OfferCatalog",
+  "@id": "https://citetome.com/pricing/#catalog",
+  "name": "Citetome price list",
+  "url": "https://citetome.com/pricing/",
+  "provider": {
+    "@id": "https://citetome.com/#org"
+  },
+  "itemListElement": [
+    {
+      "@type": "Offer",
+      "name": "Free check",
+      "price": "0",
+      "priceCurrency": "DKK",
+      "description": "Six-signal homepage scan and the 3 most important issues.",
+      "url": "https://citetome.com/pricing/",
+      "priceSpecification": {
+        "@type": "UnitPriceSpecification",
+        "price": "0",
+        "priceCurrency": "DKK",
+        "valueAddedTaxIncluded": false
+      },
+      "availability": "https://schema.org/InStock"
+    },
+    {
+      "@type": "Offer",
+      "name": "Fix pack Basis",
+      "price": "3500",
+      "priceCurrency": "DKK",
+      "description": "Up to 25 pages, up to 10 approved fixes installed and checked live.",
+      "url": "https://citetome.com/pricing/",
+      "priceSpecification": {
+        "@type": "UnitPriceSpecification",
+        "price": "3500",
+        "priceCurrency": "DKK",
+        "valueAddedTaxIncluded": false
+      },
+      "availability": "https://schema.org/InStock"
+    },
+    {
+      "@type": "Offer",
+      "name": "Fix pack Plus",
+      "price": "6500",
+      "priceCurrency": "DKK",
+      "description": "Up to 150 pages in Danish and English, up to 25 fixes, CVR fact check.",
+      "url": "https://citetome.com/pricing/",
+      "priceSpecification": {
+        "@type": "UnitPriceSpecification",
+        "price": "6500",
+        "priceCurrency": "DKK",
+        "valueAddedTaxIncluded": false
+      },
+      "availability": "https://schema.org/InStock"
+    },
+    {
+      "@type": "Offer",
+      "name": "Monitoring",
+      "price": "495",
+      "priceCurrency": "DKK",
+      "description": "Monthly re-check, alerts and up to 3 regression fixes a month. No binding.",
+      "url": "https://citetome.com/pricing/",
+      "priceSpecification": {
+        "@type": "UnitPriceSpecification",
+        "price": "495",
+        "priceCurrency": "DKK",
+        "valueAddedTaxIncluded": false,
+        "unitCode": "MON"
+      },
+      "availability": "https://schema.org/InStock"
+    },
+    {
+      "@type": "Offer",
+      "name": "Growth",
+      "price": "2995",
+      "priceCurrency": "DKK",
+      "description": "Up to 10 new fixes a month from Search Console data. No binding. Needs a fix pack first.",
+      "url": "https://citetome.com/pricing/",
+      "priceSpecification": {
+        "@type": "UnitPriceSpecification",
+        "price": "2995",
+        "priceCurrency": "DKK",
+        "valueAddedTaxIncluded": false,
+        "unitCode": "MON"
+      },
+      "availability": "https://schema.org/PreOrder"
+    }
+  ]
+}
   </script>
 </head>
 <body>
@@ -247,144 +347,125 @@
         </svg>
         <span class="brand-word">citetome</span>
       </a>
-      <a href="/audit/" class="nav-cta-mobile" aria-label="Book an audit">Book an audit</a>
+      <a href="/audit/#form" class="nav-cta-mobile" aria-label="Run the free check">Free check</a>
       <div class="nav-links">
         <a href="/#how">How it works</a>
         <a href="/#proof">Proof</a>
         <a href="/pricing/" class="active">Pricing</a>
-        <a href="https://api.citetome.com/customer" target="_blank" rel="noopener" title="Live customer dashboard">Console</a>
         <span class="lang-switch"><a href="/pricing/" class="on" aria-current="true">EN</a><a href="/da/pricing/" lang="da" hreflang="da">DA</a><a href="/fr/pricing/" lang="fr" hreflang="fr">FR</a></span>
-        <a href="/audit/" class="btn">Book an audit</a>
+        <a href="/audit/#form" class="btn">Free check</a>
       </div>
     </div>
   </nav>
 
   <header class="ph">
     <div class="container">
-      <span class="eyebrow">04 · Pricing</span>
-      <h1>Fixed-fee. <em>No metered surprises.</em></h1>
-      <p class="sub">Evidence-led organic growth audits from <strong>EUR 500</strong> and managed opportunity monitoring from <strong>EUR 200/month</strong>. Fixed scope, human review and approved implementation. No agency retainer. No traffic, ranking or citation guarantees. Cancel anytime. Prices last updated <time datetime="2026-12-12">12 December 2026</time>.</p>
+      <span class="eyebrow">Pricing</span>
+      <h1>One price list. <em>In kroner.</em></h1>
+      <p class="sub">Start with a free check. Fix your site once. Then keep it fixed. Prices exclude VAT (moms). No binding on monthly plans. No traffic, ranking or citation guarantees. Prices last updated <time datetime="2026-12-21">21 December 2026</time>.</p>
     </div>
   </header>
 
-  <div class="trust">
-    <div class="trust-inner">
-      <span><span class="dot"></span>Human-reviewed scope</span>
-      <span><span class="dot"></span>Fixed scope</span>
-      <span><a href="https://api.citetome.com/governance/pact" target="_blank" rel="noopener" style="color:inherit;border-bottom:1px dotted currentColor;"><span class="dot"></span>Read the governance pact</a></span>
-      <span><span class="dot"></span>Audit log</span>
-    </div>
-  </div>
-
   <section>
     <div class="container">
-      <div class="free-scan">
-        <div>
-          <span class="free-scan-tag">Start here &middot; Free</span>
-          <h2>The free scan</h2>
-          <p>Six surface signals on your homepage, checked live in a couple of seconds. No email, no call, no commitment. It tells you whether a paid audit is worth your money before you spend any of it.</p>
+      <div class="pp-path">
+        <div class="pp-step">
+          <div class="pp-ix">Step 1 · Free</div>
+          <div class="pp-card">
+            <div class="pp-name">Free check</div>
+            <div class="pp-price">0 kr.</div>
+            <p class="pp-for">See where you stand before you pay anything.</p>
+            <ul class="pp-feat">
+              <li>Six-signal scan of your homepage, in seconds</li>
+              <li>The 3 most important issues, written up in Danish or English, if you leave your email</li>
+              <li>No call, no commitment</li>
+            </ul>
+            <a class="btn pp-cta" href="/audit/#form">Run the free check</a>
+          </div>
         </div>
-        <div class="free-scan-cta">
-          <a href="/audit/#form">Run the free scan</a>
-          <span class="free-scan-note">The paid audits below start where the free scan stops.</span>
+
+        <div class="pp-step">
+          <div class="pp-ix" id="fix">Step 2 · Fix once</div>
+          <div class="pp-card">
+            <div class="pp-name">Fix pack Basis</div>
+            <div class="pp-price">3,500 kr.<small> one-off</small></div>
+            <div class="pp-launch">Launch price 2,500 kr. for our first 5 clients</div>
+            <p class="pp-for">For a small business site that needs its basics right.</p>
+            <ul class="pp-feat">
+              <li>Crawl of up to 25 pages</li>
+              <li>Up to 10 fixes you approve, each backed by your own pages</li>
+              <li>Installed for you on WordPress, or paste-ready files for other sites</li>
+              <li>Each fix checked live, with a before and after report</li>
+              <li>Every change can be undone</li>
+            </ul>
+            <a class="btn pp-cta" href="/audit/?plan=basis#form">Ask for Basis</a>
+          </div>
+          <div class="pp-card pp-feature">
+            <div class="pp-badge">Most complete</div>
+            <div class="pp-name">Fix pack Plus</div>
+            <div class="pp-price">6,500 kr.<small> one-off</small></div>
+            <div class="pp-launch">Launch price 4,500 kr. for our first 5 clients</div>
+            <p class="pp-for">For larger or two-language sites.</p>
+            <ul class="pp-feat">
+              <li>Everything in Basis</li>
+              <li>Up to 150 pages, in Danish and English</li>
+              <li>Up to 25 fixes</li>
+              <li>Company facts checked against the CVR register</li>
+              <li>Search Console baseline when you connect it</li>
+              <li>We check how AI assistants answer your customers' questions, and fix the gaps on your pages</li>
+            </ul>
+            <a class="btn pp-cta" href="/audit/?plan=plus#form">Ask for Plus</a>
+          </div>
+        </div>
+
+        <div class="pp-step">
+          <div class="pp-ix" id="keep">Step 3 · Keep it fixed</div>
+          <div class="pp-card">
+            <div class="pp-name">Monitoring</div>
+            <div class="pp-price">495 kr.<small> /month</small></div>
+            <p class="pp-for">After a fix pack, so nothing slips back.</p>
+            <ul class="pp-feat">
+              <li>Monthly re-check of every fixed page</li>
+              <li>Alert when something breaks or changes</li>
+              <li>Up to 3 regression fixes a month</li>
+              <li>Monthly report</li>
+              <li>No binding</li>
+            </ul>
+            <a class="btn pp-cta" href="/audit/?plan=monitoring#form">Ask for Monitoring</a>
+          </div>
+          <div class="pp-card">
+            <div class="pp-name">Growth</div>
+            <div class="pp-price">2,995 kr.<small> /month</small></div>
+            <p class="pp-for">For businesses that want new improvements every month.</p>
+            <ul class="pp-feat">
+              <li>Everything in Monitoring</li>
+              <li>Up to 10 new fixes a month, picked from your Search Console data</li>
+              <li>Draft answers for the questions AI assistants get wrong</li>
+              <li>Approved by our staff under your written consent, or by you</li>
+              <li>30-minute call each month</li>
+              <li>No binding. Needs a fix pack first</li>
+            </ul>
+            <p class="pp-note">Opens when Google approves our Search Console connection. Ask to join the list.</p>
+            <a class="btn pp-cta" href="/audit/?plan=growth#form">Join the list</a>
+          </div>
         </div>
       </div>
-      <div class="fixpack" id="fixpack">
-        <span class="free-scan-tag">For Danish businesses &middot; DKK</span>
-        <h2>Fix pack</h2>
-        <p>A small fixed package that corrects the information Google and AI assistants read about your business. We measure before and after. Prices exclude VAT (moms).</p>
-        <div class="fixpack-grid">
-          <div class="fixpack-item"><div class="n">Basis</div><div class="p">2,500 kr.<small></small></div><div>Business data as JSON-LD (address, phone, opening hours, booking link), meta description, one H1 and Open Graph, robots.txt and sitemap check. Paste-ready files with a how-to for your CMS.</div></div>
-          <div class="fixpack-item"><div class="n">Plus</div><div class="p">4,500 kr.<small></small></div><div>Everything in Basis, plus prices, menu, treatments or events as structured data on up to 3 service or location pages. We install it for you.</div></div>
-          <div class="fixpack-item"><div class="n">Follow-up</div><div class="p">400 kr.<small>/mo</small></div><div>Monthly re-measure, opening hours and prices updated in the data when they change, and a short email report.</div></div>
-        </div>
-        <div class="fixpack-foot"><span>The first 3 customers pay half price in return for letting us show their before and after results.</span><a href="/audit/#form">Ask about a fix pack</a></div>
-      </div>
-      <div class="price-grid">
-        <div class="price-card">
-          <div class="name">Audit</div>
-          <div class="price">€500</div>
-          <div class="desc">Your organic growth baseline for Google and AI search.</div>
-          <ul class="feat">
-            <li>Technical, content and evidence review</li>
-            <li>Audit report reviewed by us</li>
-            <li>15-min walkthrough call</li>
-          </ul>
-          <div class="cta"><a href="/audit/?plan=audit">Order audit</a></div>
-        </div>
-        <div class="price-card">
-          <div class="name">Audit Pro</div>
-          <div class="price">€1,500</div>
-          <div class="desc">Multilingual growth opportunities and entity depth.</div>
-          <ul class="feat">
-            <li>Everything in Audit</li>
-            <li>Multilingual review</li>
-            <li>Evidence and conflicting-facts review</li>
-            <li>Business profile + 10 prioritized growth opportunities</li>
-          </ul>
-          <div class="cta"><a href="/audit/?plan=audit-pro">Order Audit Pro</a></div>
-        </div>
-        <div class="price-card">
-          <div class="name">Starter</div>
-          <div class="price">€200<small>/mo</small></div>
-          <div class="desc">Monthly opportunity and evidence monitoring.</div>
-          <ul class="feat">
-            <li>Monthly audit sweep</li>
-            <li>1 governance review</li>
-            <li>Monthly growth opportunity report - system-drafted, human-reviewed</li>
-            <li>Business information monitoring</li>
-          </ul>
-          <div class="cta"><a href="/audit/?plan=starter">Start Starter</a></div>
-        </div>
-        <div class="price-card featured">
-          <div class="name">Standard</div>
-          <div class="price">€500<small>/mo</small></div>
-          <div class="desc">Managed evidence-led organic growth.</div>
-          <ul class="feat">
-            <li>Everything in Starter</li>
-            <li>Evidence and entity onboarding</li>
-            <li>Hands-on CMS implementation</li>
-            <li>Monthly content briefs and implementation-ready recommendations</li>
-            <li>Priority email support</li>
-          </ul>
-          <div class="cta"><a href="/audit/?plan=standard">Start Standard</a></div>
-        </div>
-        <div class="price-card">
-          <div class="name">Premium</div>
-          <div class="price">€800<small>/mo</small></div>
-          <div class="desc">Multilingual organic growth coordination + edits.</div>
-          <ul class="feat">
-            <li>Everything in Standard</li>
-            <li>Human-approved CMS edits</li>
-            <li>Multilingual content and business-data coordination</li>
-            <li>Quarterly strategy call</li>
-          </ul>
-          <div class="cta"><a href="/audit/?plan=premium">Start Premium</a></div>
-        </div>
-      </div>
-
-      <p style="text-align:center;font-size:14px;color:var(--ink-mid);margin:28px auto 4px;max-width:62ch;">Every plan begins with the initial audit. Choose a tier, request your audit, and we scope and invoice the engagement on the walkthrough call - no checkout to click, no commitment until you have the report in hand.</p>
-
-      <p style="text-align:center;margin:16px auto 0;">
-        <a href="https://cal.com/citetome/audit-walkthrough" target="_blank" rel="noopener" class="btn">Book a 15-minute walkthrough &rarr;</a>
-      </p>
-
 
       <div class="notes">
         <div class="note">
           <div class="ix">01 · Billing</div>
-          <h3>Invoiced in EUR or DKK.</h3>
-          <p>Payment terms are agreed in writing before any work starts.</p>
+          <h3>Invoiced in DKK.</h3>
+          <p>Prices exclude 25% VAT (moms). Outside Denmark? Write to <a href="mailto:hello@citetome.com" style="color:var(--oxblood)">hello@citetome.com</a> for a quote in EUR.</p>
         </div>
         <div class="note">
-          <div class="ix">02 · Cancellation</div>
-          <h3>Monthly, no lock-in.</h3>
-          <p>Managed plans roll month to month. Cancel before the next billing cycle. Your governance log, entity catalogue and audit history are exportable on departure.</p>
+          <div class="ix">02 · No binding</div>
+          <h3>Cancel any month.</h3>
+          <p>Monthly plans roll month to month. Your fix history and audit log are yours to export when you leave.</p>
         </div>
         <div class="note">
-          <div class="ix">03 · Custom</div>
-          <h3>Multi-site portfolios.</h3>
-          <p>3+ domains, regulated verticals, or franchise networks: write to <a href="mailto:hello@citetome.com" style="color:var(--oxblood)">hello@citetome.com</a> for a portfolio quote.</p>
+          <div class="ix">03 · More sites</div>
+          <h3>Several domains?</h3>
+          <p>For 3 or more sites, chains or franchises, write to <a href="mailto:hello@citetome.com" style="color:var(--oxblood)">hello@citetome.com</a> for a fixed quote.</p>
         </div>
       </div>
     </div>
@@ -394,35 +475,23 @@
     <div class="container">
       <div class="section-head">
         <span class="eyebrow">Compare</span>
-        <h2>Plans, side by side.</h2>
-        <p>Every plan includes the signed governance pact and the audit log. The differences are scope, cadence and depth.</p>
+        <h2>Side by side.</h2>
       </div>
       <div class="compare">
         <table>
           <thead>
-            <tr>
-              <th>Capability</th>
-              <th>Audit</th>
-              <th>Audit Pro</th>
-              <th>Starter</th>
-              <th>Standard</th>
-              <th>Premium</th>
-            </tr>
+            <tr><th></th><th>Free check</th><th>Basis</th><th>Plus</th><th>Monitoring</th><th>Growth</th></tr>
           </thead>
           <tbody>
-            <tr><th>Audit cadence</th><td>One-shot</td><td>One-shot</td><td>Monthly</td><td>Monthly</td><td>Monthly</td></tr>
-            <tr><th>Monthly growth opportunity report (system-drafted, human-reviewed)</th><td class="n">-</td><td class="n">-</td><td class="y">Yes</td><td class="y">Yes</td><td class="y">Yes</td></tr>
-            <tr><th>Technical and evidence signals</th><td class="y">Yes</td><td class="y">Yes</td><td class="y">Yes</td><td class="y">Yes</td><td class="y">Yes</td></tr>
-            <tr><th>AI crawler access review</th><td class="n">-</td><td class="y">Yes</td><td class="y">Yes</td><td class="y">Yes</td><td class="y">Yes</td></tr>
-            <tr><th>Multilingual review</th><td class="n">-</td><td class="y">Yes</td><td class="n">-</td><td class="y">Yes</td><td class="y">Yes</td></tr>
-            <tr><th>Evidence and conflicting-facts review</th><td class="n">-</td><td class="y">Yes</td><td class="n">-</td><td class="y">Monthly</td><td class="y">Monthly</td></tr>
-            <tr><th>Signed governance pact</th><td class="y">Yes</td><td class="y">Yes</td><td class="y">Yes</td><td class="y">Yes</td><td class="y">Yes</td></tr>
-            <tr><th>Audit log</th><td class="y">Yes</td><td class="y">Yes</td><td class="y">Yes</td><td class="y">Yes</td><td class="y">Yes</td></tr>
-            <tr><th>Hands-on CMS implementation of approved fixes</th><td class="n">-</td><td class="n">-</td><td class="n">-</td><td class="y">Yes</td><td class="y">Yes</td></tr>
-            <tr><th>Human-approved CMS edits</th><td class="n">-</td><td class="n">-</td><td class="n">-</td><td class="n">-</td><td class="y">Yes</td></tr>
-            <tr><th>Multilingual hub coordination</th><td class="n">-</td><td class="n">-</td><td class="n">-</td><td class="n">-</td><td class="y">Yes</td></tr>
-            <tr><th>Support channel</th><td>Email</td><td>Email</td><td>Email</td><td>Priority email</td><td>Priority email + call</td></tr>
-            <tr><th>Strategy call</th><td>15-min walkthrough</td><td>30-min walkthrough</td><td class="n">-</td><td class="n">-</td><td>Quarterly</td></tr>
+            <tr><th>Price (ex. moms)</th><td>0 kr.</td><td>3,500 kr.</td><td>6,500 kr.</td><td>495 kr./month</td><td>2,995 kr./month</td></tr>
+            <tr><th>Pages read</th><td>Homepage</td><td>Up to 25</td><td>Up to 150</td><td>Your fixed pages</td><td>Your site</td></tr>
+            <tr><th>Fixes</th><td class="n">-</td><td>Up to 10</td><td>Up to 25</td><td>Up to 3 a month</td><td>Up to 10 a month</td></tr>
+            <tr><th>Installed and checked live</th><td class="n">-</td><td class="y">Yes</td><td class="y">Yes</td><td class="y">Yes</td><td class="y">Yes</td></tr>
+            <tr><th>Danish and English</th><td class="y">Yes</td><td>One language</td><td class="y">Both</td><td class="y">As fixed</td><td class="y">Both</td></tr>
+            <tr><th>CVR fact check</th><td class="n">-</td><td class="n">-</td><td class="y">Yes</td><td class="n">-</td><td class="y">Yes</td></tr>
+            <tr><th>Search Console</th><td class="n">-</td><td class="n">-</td><td>Baseline</td><td class="n">-</td><td>Monthly</td></tr>
+            <tr><th>AI-answer gaps</th><td class="n">-</td><td class="n">-</td><td class="y">Fixed once</td><td class="n">-</td><td class="y">Monthly drafts</td></tr>
+            <tr><th>Binding</th><td class="n">-</td><td>One-off</td><td>One-off</td><td>None</td><td>None</td></tr>
           </tbody>
         </table>
       </div>
@@ -433,32 +502,32 @@
     <div class="container">
       <div class="section-head">
         <span class="eyebrow">FAQ</span>
-        <h2>Billing &amp; scope.</h2>
+        <h2>Prices and scope.</h2>
       </div>
       <div class="faq">
         <details open>
-          <summary>How is Citetome different from an SEO agency?</summary>
-          <p>Agencies bill hours. We bill a fixed list of deliverables, agreed before work starts. Every plan has a signed governance pact - your scope is the contract, not a vague monthly retainer.</p>
+          <summary>How is this different from an SEO agency?</summary>
+          <p>Agencies usually bill hours or a retainer. We bill a fixed list of deliverables, agreed before work starts, and every fix is installed and checked live, so you can see exactly what you paid for.</p>
         </details>
         <details>
-          <summary>Do you cover both AEO and GEO?</summary>
-          <p>Yes. AEO covers crawlability, content clarity and structured business information. GEO work checks how consistently your business facts appear across the sources AI systems read. Citations are not measured. Neither is a promise of a citation or ranking outcome.</p>
+          <summary>Do you do AEO or GEO?</summary>
+          <p>Yes, as part of the same work. AEO and GEO are names for making your business show up correctly in answers from ChatGPT, Perplexity, Gemini and Google AI Overviews. We fix the facts and pages those answers rely on. We do not measure or promise citations.</p>
         </details>
         <details>
-          <summary>What if my site is in French, Arabic or Danish?</summary>
-          <p>Yes. Multilingual checks (hreflang links, x-default, and whether each language version exists and has structured data) are part of Audit Pro and Standard upwards, and the checks work for any language version of your site.</p>
+          <summary>My site is not on WordPress. Can you still help?</summary>
+          <p>Yes. You get the same fixes as paste-ready files with a short how-to, and we check them live after you install them. citetome.com, a static site, is fixed this way.</p>
         </details>
         <details>
-          <summary>Do you auto-publish changes?</summary>
-          <p>No. Every proposed change waits in an approval queue until you, or someone you have authorised in writing, approves it. Approved changes are installed by you from paste-ready files, or by us with access you grant. Each change is logged and can be undone. We never write to your CMS without explicit sign-off.</p>
+          <summary>Do you change my site without asking?</summary>
+          <p>No. Every proposed change waits for approval, by you or by someone you have authorised in writing. People, job titles and legal IDs always need your own confirmation. Each change is logged and can be undone.</p>
+        </details>
+        <details>
+          <summary>What does the launch price mean?</summary>
+          <p>Our first 5 clients pay 2,500 kr. for Basis or 4,500 kr. for Plus. After that, the normal prices apply.</p>
         </details>
         <details>
           <summary>What happens to my data if I leave?</summary>
-          <p>If you leave, we send your governance log, entity catalogue and audit history as JSON on request. GDPR Article 17 erasure is supported on demand.</p>
-        </details>
-        <details>
-          <summary>Do you do custom scopes?</summary>
-          <p>For 3+ domains, regulated verticals (legal, finance, healthtech) or franchise networks, write to <a href="mailto:hello@citetome.com">hello@citetome.com</a>. We quote per-portfolio with a fixed scope sheet, not hourly.</p>
+          <p>We send your fix history and audit log as JSON on request, and erase your data on request under GDPR Article 17.</p>
         </details>
       </div>
     </div>
@@ -466,9 +535,9 @@
 
   <section class="closing">
     <div class="container">
-      <h2>Start with your growth baseline.</h2>
-      <p>Ten prioritized opportunities. Zero commitment to a plan.</p>
-      <a href="/audit/?plan=audit" class="btn">Book a growth audit →</a>
+      <h2>Start with the free check.</h2>
+      <p>Six signals on your homepage in seconds. No email needed.</p>
+      <a href="/audit/#form" class="btn">Run the free check →</a>
     </div>
   </section>
 

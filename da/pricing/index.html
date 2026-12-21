@@ -3,17 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Priser - Citetome organiske vækstaudits og forvaltede planer</title>
-  <meta name="description" content="Evidensbaserede vækstaudits og forvaltet implementering i Google- og AI-søgning. Fast omfang, menneskelig godkendelse og ingen placeringsgarantier.">
+  <title>Priser - Citetome fix-pakker og overvågning i DKK</title>
+  <meta name="description" content="Gratis tjek, fix-pakker fra 3.500 kr. og overvågning fra 495 kr. om måneden. Rettelser du godkender, installeret og tjekket live. Ingen binding.">
   <meta property="og:title" content="Citetome-priser">
-  <meta property="og:description" content="Organiske vækstaudits og månedlige forvaltede planer. Fast omfang, menneskeligt gennemgået og målbart.">
+  <meta property="og:description" content="Gratis tjek, fix-pakker fra 3.500 kr. og overvågning fra 495 kr. om måneden. Rettelser du godkender, installeret og tjekket live.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://citetome.com/da/pricing/">
   <meta property="og:site_name" content="Citetome">
   <meta property="og:locale" content="da_DK">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Citetome-priser">
-  <meta name="twitter:description" content="Engangsaudits + månedlige forvaltede planer. Fast omfang.">
+  <meta name="twitter:description" content="Gratis tjek, fix-pakker fra 3.500 kr., overvågning fra 495 kr. om måneden.">
   <meta name="theme-color" content="#FAF6EE">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta name="author" content="Yossra Benzad">
@@ -223,16 +223,116 @@
     .lang-switch a.on{color:var(--ink);box-shadow:0 1.5px 0 var(--gold)}
     .nav-links .lang-switch a::after{display:none}
     @media (max-width:880px){.lang-switch{padding-left:10px}}
+    /* one DKK price list */
+    .pp-path{display:grid;grid-template-columns:1fr 1.15fr 1.15fr;gap:18px;align-items:start}
+    @media (max-width:980px){.pp-path{grid-template-columns:1fr}}
+    .pp-step{display:grid;gap:14px}
+    .pp-ix{font-family:var(--mono);font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:var(--gold);padding-left:2px}
+    .pp-card{position:relative;background:var(--bone);border:1px solid var(--rule);border-radius:14px;padding:24px 22px;display:flex;flex-direction:column;gap:10px}
+    .pp-feature{border-color:var(--ink);box-shadow:0 20px 40px -28px rgba(15,14,12,.45)}
+    .pp-badge{position:absolute;top:-11px;right:18px;background:var(--ink);color:var(--paper,#FAF6EE);font-size:11px;font-weight:500;padding:3px 10px;border-radius:999px}
+    .pp-name{font-size:15px;font-weight:600;color:var(--ink)}
+    .pp-price{font-size:32px;font-weight:600;letter-spacing:-.025em;color:var(--ink);font-variant-numeric:tabular-nums}
+    .pp-price small{font-size:13px;font-weight:500;color:var(--ink-mid)}
+    .pp-launch{font-size:12.5px;color:#2F5D43;background:#E3EEE6;border-radius:6px;padding:4px 8px;align-self:flex-start}
+    .pp-for{font-size:14px;color:var(--ink-mid);margin:0;line-height:1.5}
+    .pp-feat{list-style:none;margin:4px 0 6px;padding:0;display:grid;gap:8px;font-size:13.5px;color:var(--ink-soft);line-height:1.45}
+    .pp-feat li{display:flex;gap:8px}
+    .pp-feat li::before{content:'✓';color:var(--green,#2F5D43);font-weight:600;flex-shrink:0}
+    .pp-note{font-size:12.5px;color:#7A5C36;margin:0}
+    .pp-cta{justify-content:center;margin-top:4px}
   </style>
 
   <script type="application/ld+json">
-  {
-    "@context":"https://schema.org",
-    "@type":"PriceSpecification",
-    "name":"Citetome-priser",
-    "url":"https://citetome.com/da/pricing/",
-    "priceCurrency":"DKK"
-  }
+{
+  "@context": "https://schema.org",
+  "@type": "OfferCatalog",
+  "@id": "https://citetome.com/da/pricing/#catalog",
+  "name": "Citetome prisliste",
+  "url": "https://citetome.com/da/pricing/",
+  "provider": {
+    "@id": "https://citetome.com/#org"
+  },
+  "itemListElement": [
+    {
+      "@type": "Offer",
+      "name": "Gratis tjek",
+      "price": "0",
+      "priceCurrency": "DKK",
+      "description": "Tjek af seks signaler på forsiden og de 3 vigtigste problemer.",
+      "url": "https://citetome.com/da/pricing/",
+      "priceSpecification": {
+        "@type": "UnitPriceSpecification",
+        "price": "0",
+        "priceCurrency": "DKK",
+        "valueAddedTaxIncluded": false
+      },
+      "availability": "https://schema.org/InStock"
+    },
+    {
+      "@type": "Offer",
+      "name": "Fix-pakke Basis",
+      "price": "3500",
+      "priceCurrency": "DKK",
+      "description": "Op til 25 sider, op til 10 godkendte rettelser installeret og tjekket live.",
+      "url": "https://citetome.com/da/pricing/",
+      "priceSpecification": {
+        "@type": "UnitPriceSpecification",
+        "price": "3500",
+        "priceCurrency": "DKK",
+        "valueAddedTaxIncluded": false
+      },
+      "availability": "https://schema.org/InStock"
+    },
+    {
+      "@type": "Offer",
+      "name": "Fix-pakke Plus",
+      "price": "6500",
+      "priceCurrency": "DKK",
+      "description": "Op til 150 sider på dansk og engelsk, op til 25 rettelser, CVR-tjek.",
+      "url": "https://citetome.com/da/pricing/",
+      "priceSpecification": {
+        "@type": "UnitPriceSpecification",
+        "price": "6500",
+        "priceCurrency": "DKK",
+        "valueAddedTaxIncluded": false
+      },
+      "availability": "https://schema.org/InStock"
+    },
+    {
+      "@type": "Offer",
+      "name": "Overvågning",
+      "price": "495",
+      "priceCurrency": "DKK",
+      "description": "Månedligt gentjek, besked ved ændringer og op til 3 rettelser om måneden. Ingen binding.",
+      "url": "https://citetome.com/da/pricing/",
+      "priceSpecification": {
+        "@type": "UnitPriceSpecification",
+        "price": "495",
+        "priceCurrency": "DKK",
+        "valueAddedTaxIncluded": false,
+        "unitCode": "MON"
+      },
+      "availability": "https://schema.org/InStock"
+    },
+    {
+      "@type": "Offer",
+      "name": "Vækst",
+      "price": "2995",
+      "priceCurrency": "DKK",
+      "description": "Op til 10 nye rettelser om måneden ud fra Search Console-data. Ingen binding. Kræver en fix-pakke først.",
+      "url": "https://citetome.com/da/pricing/",
+      "priceSpecification": {
+        "@type": "UnitPriceSpecification",
+        "price": "2995",
+        "priceCurrency": "DKK",
+        "valueAddedTaxIncluded": false,
+        "unitCode": "MON"
+      },
+      "availability": "https://schema.org/PreOrder"
+    }
+  ]
+}
   </script>
 </head>
 <body>
@@ -247,144 +347,126 @@
         </svg>
         <span class="brand-word">citetome</span>
       </a>
-      <a href="/da/audit/" class="nav-cta-mobile" aria-label="Bestil audit">Bestil audit</a>
+      <a href="/da/audit/#form" class="nav-cta-mobile" aria-label="Kør det gratis tjek">Gratis tjek</a>
       <div class="nav-links">
         <a href="/da/#how">Sådan virker det</a>
         <a href="/da/#network">Evidens</a>
         <a href="/da/pricing/" class="active">Priser</a>
         <a href="https://api.citetome.com/customer" target="_blank" rel="noopener" title="Live kundedashboard">Konsol</a>
         <span class="lang-switch"><a href="/pricing/" lang="en" hreflang="en">EN</a><a href="/da/pricing/" class="on" aria-current="true">DA</a><a href="/fr/pricing/" lang="fr" hreflang="fr">FR</a></span>
-        <a href="/da/audit/" class="btn">Bestil audit</a>
+        <a href="/da/audit/#form" class="btn">Gratis tjek</a>
       </div>
     </div>
   </nav>
 
   <header class="ph">
     <div class="container">
-      <span class="eyebrow">04 · Priser</span>
-      <h1>Fast pris. <em>Ingen forbrugsoverraskelser.</em></h1>
-      <p class="sub">Fix pack til danske virksomheder fra <strong>2.500 kr.</strong> ekskl. moms. Evidensbaserede organiske vækstaudits fra <strong>3.750 kr.</strong> og forvaltet mulighedsovervågning fra <strong>1.500 kr. pr. måned</strong>. Fast omfang, menneskelig gennemgang og godkendt implementering. Ingen trafik, placerings- eller citeringsgarantier. Opsig når som helst. Priserne er sidst opdateret <time datetime="2026-12-12">12. december 2026</time>.</p>
+      <span class="eyebrow">Priser</span>
+      <h1>Én prisliste. <em>I kroner.</em></h1>
+      <p class="sub">Start med et gratis tjek. Få rettet dit website én gang. Hold det rettet bagefter. Alle priser er ekskl. moms. Ingen binding på månedlige pakker. Ingen garanti for trafik, placeringer eller citeringer. Priserne er senest opdateret <time datetime="2026-12-21">21. december 2026</time>.</p>
     </div>
   </header>
 
-  <div class="trust">
-    <div class="trust-inner">
-      <span><span class="dot"></span>Menneskeligt gennemgået omfang</span>
-      <span><span class="dot"></span>Fast omfang</span>
-      <span><a href="https://api.citetome.com/governance/pact" target="_blank" rel="noopener" style="color:inherit;border-bottom:1px dotted currentColor;"><span class="dot"></span>Læs governance-pagten</a></span>
-      <span><span class="dot"></span>Revisionslog</span>
-    </div>
-  </div>
-
   <section>
     <div class="container">
-      <div class="fixpack" id="fixpack">
-        <span class="free-scan-tag">Til danske virksomheder &middot; DKK</span>
-        <h2>Fix pack</h2>
-        <p>En lille, fast pakke, hvor vi retter de oplysninger, Google og AI-assistenter læser om jeres virksomhed. Vi måler før og efter. Priser ekskl. moms.</p>
-        <div class="fixpack-grid">
-          <div class="fixpack-item"><div class="n">Basis</div><div class="p">2.500 kr.<small></small></div><div>Virksomhedsdata som JSON-LD (adresse, telefon, åbningstider, bookinglink), metabeskrivelse, én H1 og Open Graph, tjek af robots.txt og sitemap. Filer klar til at indsætte, med vejledning til jeres CMS.</div></div>
-          <div class="fixpack-item"><div class="n">Plus</div><div class="p">4.500 kr.<small></small></div><div>Alt i Basis, plus priser, menu, behandlinger eller events som strukturerede data på op til 3 side- eller lokationssider. Vi installerer det for jer.</div></div>
-          <div class="fixpack-item"><div class="n">Opfølgning</div><div class="p">400 kr.<small>/md.</small></div><div>Månedlig genmåling, opdatering af åbningstider og priser i data, når de ændrer sig, og en kort rapport på mail.</div></div>
+      <div class="pp-path">
+        <div class="pp-step">
+          <div class="pp-ix">Trin 1 · Gratis</div>
+          <div class="pp-card">
+            <div class="pp-name">Gratis tjek</div>
+            <div class="pp-price">0 kr.</div>
+            <p class="pp-for">Se hvor du står, før du betaler noget.</p>
+            <ul class="pp-feat">
+              <li>Tjek af seks signaler på din forside på få sekunder</li>
+              <li>De 3 vigtigste problemer, skrevet på dansk eller engelsk, hvis du giver os din e-mail</li>
+              <li>Intet opkald, ingen forpligtelse</li>
+            </ul>
+            <a class="btn pp-cta" href="/da/audit/#form">Kør det gratis tjek</a>
+          </div>
         </div>
-        <div class="fixpack-foot"><span>De første 3 kunder betaler halv pris mod at vi må vise deres før- og efter-resultat.</span><a href="/da/audit/#form">Spørg om en fix pack</a></div>
-      </div>
-      <div class="free-scan">
-        <div>
-          <span class="free-scan-tag">Start her &middot; Gratis</span>
-          <h2>Den gratis scanning</h2>
-          <p>Seks signaler på din forside, tjekket live på få sekunder. Ingen e-mail, intet møde, ingen forpligtelse. Den fortæller dig, om et betalt audit er pengene værd, før du bruger nogen.</p>
+
+        <div class="pp-step">
+          <div class="pp-ix" id="fix">Trin 2 · Ret én gang</div>
+          <div class="pp-card">
+            <div class="pp-name">Fix-pakke Basis</div>
+            <div class="pp-price">3.500 kr.<small> engangsbeløb</small></div>
+            <div class="pp-launch">Lanceringspris 2.500 kr. for vores første 5 kunder</div>
+            <p class="pp-for">Til en mindre virksomheds website, der skal have det grundlæggende på plads.</p>
+            <ul class="pp-feat">
+              <li>Gennemgang af op til 25 sider</li>
+              <li>Op til 10 rettelser, som du godkender, hver med belæg fra dine egne sider</li>
+              <li>Installeret for dig på WordPress, eller færdige filer til andre websites</li>
+              <li>Hver rettelse tjekket live, med en før og efter-rapport</li>
+              <li>Alle ændringer kan fortrydes</li>
+            </ul>
+            <a class="btn pp-cta" href="/da/audit/?plan=basis#form">Spørg om Basis</a>
+          </div>
+          <div class="pp-card pp-feature">
+            <div class="pp-badge">Mest komplet</div>
+            <div class="pp-name">Fix-pakke Plus</div>
+            <div class="pp-price">6.500 kr.<small> engangsbeløb</small></div>
+            <div class="pp-launch">Lanceringspris 4.500 kr. for vores første 5 kunder</div>
+            <p class="pp-for">Til større websites eller websites på to sprog.</p>
+            <ul class="pp-feat">
+              <li>Alt i Basis</li>
+              <li>Op til 150 sider, på dansk og engelsk</li>
+              <li>Op til 25 rettelser</li>
+              <li>Virksomhedsoplysninger tjekket mod CVR</li>
+              <li>Udgangspunkt fra Search Console, når du forbinder den</li>
+              <li>Vi tjekker, hvordan AI-assistenter svarer på dine kunders spørgsmål, og retter hullerne på dine sider</li>
+            </ul>
+            <a class="btn pp-cta" href="/da/audit/?plan=plus#form">Spørg om Plus</a>
+          </div>
         </div>
-        <div class="free-scan-cta">
-          <a href="/da/audit/#form">Kør den gratis scanning</a>
-          <span class="free-scan-note">De betalte audits nedenfor starter, hvor den gratis scanning slutter.</span>
-        </div>
-      </div>
-      <div class="price-grid">
-        <div class="price-card">
-          <div class="name">Audit</div>
-          <div class="price">3.750 kr.</div>
-          <div class="desc">Jeres organiske vækstgrundlag til Google- og AI-søgning.</div>
-          <ul class="feat">
-            <li>Teknisk gennemgang af indhold og evidens</li>
-            <li>Auditrapport gennemgået af os</li>
-            <li>15 minutters gennemgangsmøde</li>
-          </ul>
-          <div class="cta"><a href="/da/audit/?plan=audit">Bestil audit</a></div>
-        </div>
-        <div class="price-card">
-          <div class="name">Audit Pro</div>
-          <div class="price">11.250 kr.</div>
-          <div class="desc">Flersprogede vækstmuligheder og entitetsdybde.</div>
-          <ul class="feat">
-            <li>Alt i Audit</li>
-            <li>Flersproget gennemgang</li>
-            <li>Gennemgang af evidens og modstridende fakta</li>
-            <li>Virksomhedsprofil + 10 prioriterede vækstmuligheder</li>
-          </ul>
-          <div class="cta"><a href="/da/audit/?plan=audit-pro">Bestil Audit Pro</a></div>
-        </div>
-        <div class="price-card">
-          <div class="name">Starter</div>
-          <div class="price">1.500 kr.<small>/md.</small></div>
-          <div class="desc">Månedlig overvågning af muligheder og evidens.</div>
-          <ul class="feat">
-            <li>Månedligt audit-sweep</li>
-            <li>1 governance-gennemgang</li>
-            <li>Månedlig rapport om vækstmuligheder - systemudkast, menneskeligt gennemgået</li>
-            <li>Overvågning af virksomhedsoplysninger</li>
-          </ul>
-          <div class="cta"><a href="/da/audit/?plan=starter">Vælg Starter</a></div>
-        </div>
-        <div class="price-card featured">
-          <div class="name">Standard</div>
-          <div class="price">3.750 kr.<small>/md.</small></div>
-          <div class="desc">Forvaltet evidensbaseret organisk vækst.</div>
-          <ul class="feat">
-            <li>Alt i Starter</li>
-            <li>Onboarding af evidens og entiteter</li>
-            <li>Hands-on CMS-implementering</li>
-            <li>Månedlige indholdsbriefs og implementeringsklare anbefalinger</li>
-            <li>Prioriteret e-mailsupport</li>
-          </ul>
-          <div class="cta"><a href="/da/audit/?plan=standard">Vælg Standard</a></div>
-        </div>
-        <div class="price-card">
-          <div class="name">Premium</div>
-          <div class="price">6.000 kr.<small>/md.</small></div>
-          <div class="desc">Flersproget organisk vækstkoordinering + redigeringer.</div>
-          <ul class="feat">
-            <li>Alt i Standard</li>
-            <li>Menneskegodkendte CMS-redigeringer</li>
-            <li>Flersproget koordinering af indhold og virksomhedsdata</li>
-            <li>Kvartalsvist strategimøde</li>
-          </ul>
-          <div class="cta"><a href="/da/audit/?plan=premium">Vælg Premium</a></div>
+
+        <div class="pp-step">
+          <div class="pp-ix" id="keep">Trin 3 · Hold det rettet</div>
+          <div class="pp-card">
+            <div class="pp-name">Overvågning</div>
+            <div class="pp-price">495 kr.<small> /md.</small></div>
+            <p class="pp-for">Efter en fix-pakke, så intet glider tilbage.</p>
+            <ul class="pp-feat">
+              <li>Månedligt gentjek af alle rettede sider</li>
+              <li>Besked, når noget går i stykker eller ændrer sig</li>
+              <li>Op til 3 rettelser af tilbagefald om måneden</li>
+              <li>Månedlig rapport</li>
+              <li>Ingen binding</li>
+            </ul>
+            <a class="btn pp-cta" href="/da/audit/?plan=monitoring#form">Spørg om Overvågning</a>
+          </div>
+          <div class="pp-card">
+            <div class="pp-name">Vækst</div>
+            <div class="pp-price">2.995 kr.<small> /md.</small></div>
+            <p class="pp-for">Til virksomheder, der vil have nye forbedringer hver måned.</p>
+            <ul class="pp-feat">
+              <li>Alt i Overvågning</li>
+              <li>Op til 10 nye rettelser om måneden, valgt ud fra dine Search Console-data</li>
+              <li>Udkast til svar på de spørgsmål, AI-assistenter svarer forkert på</li>
+              <li>Godkendt af vores medarbejdere efter dit skriftlige samtykke, eller af dig</li>
+              <li>30 minutters samtale hver måned</li>
+              <li>Ingen binding. Kræver en fix-pakke først</li>
+            </ul>
+            <p class="pp-note">Åbner, når Google har godkendt vores forbindelse til Search Console. Skriv dig på listen.</p>
+            <a class="btn pp-cta" href="/da/audit/?plan=growth#form">Skriv mig på listen</a>
+          </div>
         </div>
       </div>
-
-      <p style="text-align:center;font-size:14px;color:var(--ink-mid);margin:28px auto 4px;max-width:62ch;">Hver plan begynder med det indledende audit. Vælg et niveau, bestil dit audit, og vi afgrænser og fakturerer opgaven på gennemgangsmødet - ingen checkout at klikke på, ingen forpligtelse, før du har rapporten i hånden.</p>
-
-      <p style="text-align:center;margin:16px auto 0;">
-        <a href="https://cal.com/citetome/audit-walkthrough" target="_blank" rel="noopener" class="btn">Book en 15-minutters gennemgang &rarr;</a>
-      </p>
-
 
       <div class="notes">
         <div class="note">
           <div class="ix">01 · Fakturering</div>
           <h3>Faktureres i DKK.</h3>
-          <p>Betalingsbetingelser aftales skriftligt, før arbejdet går i gang.</p>
+          <p>Priserne er ekskl. 25 % moms. Uden for Danmark? Skriv til <a href="mailto:hello@citetome.com" style="color:var(--oxblood)">hello@citetome.com</a> for et tilbud i EUR.</p>
         </div>
         <div class="note">
-          <div class="ix">02 · Opsigelse</div>
-          <h3>Måned til måned, ingen binding.</h3>
-          <p>Forvaltede planer løber måned for måned. Opsig inden næste faktureringsperiode. Din governance-log, dit entitetskatalog og din audithistorik kan eksporteres, når du forlader os.</p>
+          <div class="ix">02 · Ingen binding</div>
+          <h3>Opsig fra måned til måned.</h3>
+          <p>Månedlige pakker løber måned for måned. Din rettelseshistorik og din log kan eksporteres, når du stopper.</p>
         </div>
         <div class="note">
-          <div class="ix">03 · Skræddersyet</div>
-          <h3>Porteføljer med flere sites.</h3>
-          <p>3+ domæner, regulerede brancher eller franchisenetværk: skriv til <a href="mailto:hello@citetome.com" style="color:var(--oxblood)">hello@citetome.com</a> for et porteføljetilbud.</p>
+          <div class="ix">03 · Flere websites</div>
+          <h3>Flere domæner?</h3>
+          <p>Til 3 eller flere websites, kæder eller franchises: skriv til <a href="mailto:hello@citetome.com" style="color:var(--oxblood)">hello@citetome.com</a> for en fast pris.</p>
         </div>
       </div>
     </div>
@@ -394,35 +476,23 @@
     <div class="container">
       <div class="section-head">
         <span class="eyebrow">Sammenlign</span>
-        <h2>Planerne, side om side.</h2>
-        <p>Alle planer inkluderer den underskrevne governance-pagt og revisionsloggen. Forskellene er omfang, kadence og dybde.</p>
+        <h2>Side om side.</h2>
       </div>
       <div class="compare">
         <table>
           <thead>
-            <tr>
-              <th>Funktion</th>
-              <th>Audit</th>
-              <th>Audit Pro</th>
-              <th>Starter</th>
-              <th>Standard</th>
-              <th>Premium</th>
-            </tr>
+            <tr><th></th><th>Gratis tjek</th><th>Basis</th><th>Plus</th><th>Overvågning</th><th>Vækst</th></tr>
           </thead>
           <tbody>
-            <tr><th>Auditkadence</th><td>Engangs</td><td>Engangs</td><td>Månedlig</td><td>Månedlig</td><td>Månedlig</td></tr>
-            <tr><th>Månedlig rapport om vækstmuligheder (systemudkast, menneskeligt gennemgået)</th><td class="n">-</td><td class="n">-</td><td class="y">Ja</td><td class="y">Ja</td><td class="y">Ja</td></tr>
-            <tr><th>Tekniske signaler og evidenssignaler</th><td class="y">Ja</td><td class="y">Ja</td><td class="y">Ja</td><td class="y">Ja</td><td class="y">Ja</td></tr>
-            <tr><th>Gennemgang af AI-crawleradgang</th><td class="n">-</td><td class="y">Ja</td><td class="y">Ja</td><td class="y">Ja</td><td class="y">Ja</td></tr>
-            <tr><th>Flersproget gennemgang</th><td class="n">-</td><td class="y">Ja</td><td class="n">-</td><td class="y">Ja</td><td class="y">Ja</td></tr>
-            <tr><th>Gennemgang af evidens og modstridende fakta</th><td class="n">-</td><td class="y">Ja</td><td class="n">-</td><td class="y">Månedligt</td><td class="y">Månedligt</td></tr>
-            <tr><th>Underskrevet governance-pagt</th><td class="y">Ja</td><td class="y">Ja</td><td class="y">Ja</td><td class="y">Ja</td><td class="y">Ja</td></tr>
-            <tr><th>Revisionslog</th><td class="y">Ja</td><td class="y">Ja</td><td class="y">Ja</td><td class="y">Ja</td><td class="y">Ja</td></tr>
-            <tr><th>Hands-on CMS-implementering af godkendte rettelser</th><td class="n">-</td><td class="n">-</td><td class="n">-</td><td class="y">Ja</td><td class="y">Ja</td></tr>
-            <tr><th>Menneskegodkendte CMS-redigeringer</th><td class="n">-</td><td class="n">-</td><td class="n">-</td><td class="n">-</td><td class="y">Ja</td></tr>
-            <tr><th>Flersproget hub-koordinering</th><td class="n">-</td><td class="n">-</td><td class="n">-</td><td class="n">-</td><td class="y">Ja</td></tr>
-            <tr><th>Supportkanal</th><td>E-mail</td><td>E-mail</td><td>E-mail</td><td>Prioriteret e-mail</td><td>Prioriteret e-mail + møde</td></tr>
-            <tr><th>Strategimøde</th><td>15 min. gennemgang</td><td>30 min. gennemgang</td><td class="n">-</td><td class="n">-</td><td>Kvartalsvist</td></tr>
+            <tr><th>Pris (ekskl. moms)</th><td>0 kr.</td><td>3.500 kr.</td><td>6.500 kr.</td><td>495 kr./md.</td><td>2.995 kr./md.</td></tr>
+            <tr><th>Sider gennemgået</th><td>Forsiden</td><td>Op til 25</td><td>Op til 150</td><td>Dine rettede sider</td><td>Dit website</td></tr>
+            <tr><th>Rettelser</th><td class="n">-</td><td>Op til 10</td><td>Op til 25</td><td>Op til 3 om måneden</td><td>Op til 10 om måneden</td></tr>
+            <tr><th>Installeret og tjekket live</th><td class="n">-</td><td class="y">Ja</td><td class="y">Ja</td><td class="y">Ja</td><td class="y">Ja</td></tr>
+            <tr><th>Dansk og engelsk</th><td class="y">Ja</td><td>Ét sprog</td><td class="y">Begge</td><td class="y">Som rettet</td><td class="y">Begge</td></tr>
+            <tr><th>CVR-tjek</th><td class="n">-</td><td class="n">-</td><td class="y">Ja</td><td class="n">-</td><td class="y">Ja</td></tr>
+            <tr><th>Search Console</th><td class="n">-</td><td class="n">-</td><td>Udgangspunkt</td><td class="n">-</td><td>Hver måned</td></tr>
+            <tr><th>Huller i AI-svar</th><td class="n">-</td><td class="n">-</td><td class="y">Rettet én gang</td><td class="n">-</td><td class="y">Udkast hver måned</td></tr>
+            <tr><th>Binding</th><td class="n">-</td><td>Engangsbeløb</td><td>Engangsbeløb</td><td>Ingen</td><td>Ingen</td></tr>
           </tbody>
         </table>
       </div>
@@ -433,32 +503,32 @@
     <div class="container">
       <div class="section-head">
         <span class="eyebrow">FAQ</span>
-        <h2>Fakturering &amp; omfang.</h2>
+        <h2>Priser og omfang.</h2>
       </div>
       <div class="faq">
         <details open>
-          <summary>Hvordan adskiller Citetome sig fra et SEO-bureau?</summary>
-          <p>Bureauer fakturerer timer. Vi fakturerer en fast leveranceliste, aftalt før arbejdet starter. Hver plan har en underskrevet governance-pagt - dit omfang er kontrakten, ikke en vag månedlig retainer.</p>
+          <summary>Hvordan adskiller I jer fra et SEO-bureau?</summary>
+          <p>Bureauer fakturerer typisk timer eller et fast månedligt beløb. Vi fakturerer en fast liste af leverancer, aftalt før arbejdet starter, og hver rettelse bliver installeret og tjekket live, så du kan se præcis, hvad du har betalt for.</p>
         </details>
         <details>
-          <summary>Dækker I både AEO og GEO?</summary>
-          <p>Ja. AEO (Answer Engine Optimization) dækker HTML- og struktureret data-læsbarhed for ChatGPT, Perplexity, Google AI Overviews og Claude. GEO (Generative Engine Optimization) tjekker, hvor ensartet dine virksomhedsfakta fremgår i de kilder, AI-systemer læser. Citeringer bliver ikke målt. Audit Pro og alle forvaltede planer inkluderer begge.</p>
+          <summary>Laver I AEO eller GEO?</summary>
+          <p>Ja, som en del af det samme arbejde. AEO og GEO er navne for at gøre din virksomhed synlig og korrekt i svar fra ChatGPT, Perplexity, Gemini og Googles AI-oversigter. Vi retter de fakta og sider, som svarene bygger på. Vi måler og lover ikke citeringer.</p>
         </details>
         <details>
-          <summary>Hvad hvis mit site er på fransk, arabisk eller dansk?</summary>
-          <p>Ja. Flersprogede tjek (hreflang-links, x-default og om hver sprogversion findes og har strukturerede data) er en del af Audit Pro og fra Standard og opefter, og tjekkene virker for alle sprogversioner af dit website.</p>
+          <summary>Mit website kører ikke på WordPress. Kan I stadig hjælpe?</summary>
+          <p>Ja. Du får de samme rettelser som færdige filer med en kort vejledning, og vi tjekker dem live, når du har installeret dem. citetome.com, et statisk website, bliver rettet på den måde.</p>
         </details>
         <details>
-          <summary>Auto-publicerer I ændringer?</summary>
-          <p>Nej. Hver foreslået ændring venter i en godkendelseskø, indtil du, eller en du skriftligt har givet lov, godkender den. Godkendte ændringer installeres af dig ud fra færdige filer, eller af os med den adgang, du giver. Hver ændring logges og kan fortrydes. Vi skriver aldrig til dit CMS uden eksplicit godkendelse.</p>
+          <summary>Ændrer I mit website uden at spørge?</summary>
+          <p>Nej. Hver foreslået ændring venter på godkendelse, fra dig eller fra en du skriftligt har givet lov. Personer, titler og juridiske numre kræver altid din egen bekræftelse. Hver ændring logges og kan fortrydes.</p>
+        </details>
+        <details>
+          <summary>Hvad betyder lanceringsprisen?</summary>
+          <p>Vores første 5 kunder betaler 2.500 kr. for Basis eller 4.500 kr. for Plus. Derefter gælder de normale priser.</p>
         </details>
         <details>
           <summary>Hvad sker der med mine data, hvis jeg stopper?</summary>
-          <p>Hvis du stopper, sender vi på forespørgsel din governance-log, dit entitetskatalog og din audithistorik som JSON. GDPR artikel 17-sletning understøttes på forlangende.</p>
-        </details>
-        <details>
-          <summary>Laver I skræddersyede aftaler?</summary>
-          <p>For 3+ domæner, regulerede brancher (jura, finans, healthtech) eller franchisenetværk: skriv til <a href="mailto:hello@citetome.com">hello@citetome.com</a>. Vi giver tilbud pr. portefølje med et fast omfangsark, ikke pr. time.</p>
+          <p>Vi sender din rettelseshistorik og log som JSON, hvis du beder om det, og sletter dine data på anmodning efter GDPR artikel 17.</p>
         </details>
       </div>
     </div>
@@ -466,9 +536,9 @@
 
   <section class="closing">
     <div class="container">
-      <h2>Start med jeres vækstgrundlag.</h2>
-      <p>Ti prioriterede muligheder. Nul forpligtelse til en plan.</p>
-      <a href="/da/audit/?plan=audit" class="btn">Bestil vækstaudit →</a>
+      <h2>Start med det gratis tjek.</h2>
+      <p>Seks signaler på din forside på få sekunder. Ingen e-mail nødvendig.</p>
+      <a href="/da/audit/#form" class="btn">Kør det gratis tjek →</a>
     </div>
   </section>
 

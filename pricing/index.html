@@ -7,6 +7,10 @@
   <meta name="description" content="Free check, fix packs from 3,500 kr. and monitoring from 495 kr. a month. Fixes you approve, installed and checked live. No binding, no ranking guarantees.">
   <meta property="og:title" content="Citetome Pricing">
   <meta property="og:description" content="Free check, fix packs from 3,500 kr. and monitoring from 495 kr. a month. Fixes you approve, installed and checked live.">
+  <meta property="og:image" content="https://citetome.com/img/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:image" content="https://citetome.com/img/og-card.png">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://citetome.com/pricing/">
   <meta property="og:site_name" content="Citetome">
@@ -26,7 +30,9 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;1,500&family=Inter:wght@400;450;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;1,500&family=Inter:wght@400;450;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;1,500&family=Inter:wght@400;450;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;1,500&family=Inter:wght@400;450;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"></noscript>
 
   <style>
     :root {
@@ -179,7 +185,7 @@
     @media (max-width:760px){.notes{grid-template-columns:1fr}}
     .note{background:var(--bone);padding:28px 24px}
     .note .ix{font-family:var(--mono);font-size:11px;color:var(--gold);letter-spacing:.06em;margin-bottom:10px}
-    .note h3{font-size:16px;margin-bottom:8px}
+    .note h2,.note h3{font-size:16px;margin-bottom:8px}
     .note p{font-size:13.5px;line-height:1.55;color:var(--ink-mid);margin:0;max-width:none}
 
     /* FAQ */
@@ -242,7 +248,16 @@
     .pp-soon{font-size:12.5px;color:var(--ink-mid);margin:0;padding:8px 10px;border:1px dashed var(--rule);border-radius:8px}
     .pp-tag{align-self:flex-start;font-family:var(--mono);font-size:10.5px;letter-spacing:1px;text-transform:uppercase;color:#7A5C36;background:#F4E7CF;padding:2px 8px;border-radius:999px}
     .pp-cta{justify-content:center;margin-top:4px}
-  </style>
+  
+    /* a11y round 2: darker gold for small text on light backgrounds, readable links */
+    :root { --gold-ink: #7D6038; }
+    .v2-loop .n, .v2-label, .pp-ix, .ix, .tstep .day, .pillar .ix, .pp-tag, .v3-pix, .v3-illus { color: var(--gold-ink); }
+    .v2-loop li.lit .n, .v3-pmain .v3-pix { color: var(--gold); }
+    .note .ix, .notes .ix { color: var(--gold-ink); }
+    .foot-col .foot-h { font-family: var(--mono); font-size: 11px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); margin: 0 0 16px; }
+    main p a:not(.btn), .audit-meta a, .lead a { text-decoration: underline; text-underline-offset: 2px; }
+    .v3-sr, .sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+</style>
 
   <script type="application/ld+json">
 {
@@ -359,6 +374,8 @@
     </div>
   </nav>
 
+  <main id="main">
+
   <header class="ph">
     <div class="container">
       <span class="eyebrow">Pricing</span>
@@ -461,17 +478,17 @@
       <div class="notes">
         <div class="note">
           <div class="ix">01 · Billing</div>
-          <h3>Invoiced in DKK.</h3>
+          <h2>Invoiced in DKK.</h2>
           <p>Prices exclude 25% VAT (moms). Outside Denmark? Write to <a href="mailto:hello@citetome.com" style="color:var(--oxblood)">hello@citetome.com</a> for a quote in EUR.</p>
         </div>
         <div class="note">
           <div class="ix">02 · No binding</div>
-          <h3>Cancel any month.</h3>
+          <h2>Cancel any month.</h2>
           <p>Monthly plans roll month to month. Your fix history and audit log are yours to export when you leave.</p>
         </div>
         <div class="note">
           <div class="ix">03 · More sites</div>
-          <h3>Several domains?</h3>
+          <h2>Several domains?</h2>
           <p>For 3 or more sites, chains or franchises, write to <a href="mailto:hello@citetome.com" style="color:var(--oxblood)">hello@citetome.com</a> for a fixed quote.</p>
         </div>
       </div>
@@ -487,7 +504,7 @@
       <div class="compare">
         <table>
           <thead>
-            <tr><th></th><th>Free check</th><th>Basis</th><th>Plus</th><th>Monitoring</th><th>Growth</th></tr>
+            <tr><th><span class="sr-only">Plan</span></th><th>Free check</th><th>Basis</th><th>Plus</th><th>Monitoring</th><th>Growth</th></tr>
           </thead>
           <tbody>
             <tr><th>Price (ex. moms)</th><td>0 kr.</td><td>3,500 kr.</td><td>6,500 kr.</td><td>495 kr./month</td><td>2,995 kr./month</td></tr>
@@ -551,6 +568,8 @@
     </div>
   </section>
 
+  </main>
+
   <footer>
     <div class="container">
       <div class="foot-grid">
@@ -566,7 +585,7 @@
           <p class="foot-blurb">Evidence-led organic growth for multilingual businesses. Human-reviewed, owner-approved and measurable.</p>
         </div>
         <div class="foot-col">
-          <h5>Product</h5>
+          <h2 class="foot-h">Product</h2>
           <ul>
             <li><a href="/#proof">Proof</a></li>
             <li><a href="/#how">How it works</a></li>
@@ -575,7 +594,7 @@
           </ul>
         </div>
         <div class="foot-col">
-          <h5>Live</h5>
+          <h2 class="foot-h">Live</h2>
           <ul>
             <li><a href="/dashboard/">Customer workspace</a></li>
             <li><a href="https://api.citetome.com/governance" target="_blank" rel="noopener">Governance posture</a></li>
@@ -583,7 +602,7 @@
           </ul>
         </div>
         <div class="foot-col">
-          <h5>Contact</h5>
+          <h2 class="foot-h">Contact</h2>
           <ul>
             <li><a href="mailto:hello@citetome.com">hello@citetome.com</a></li>
             <li>Copenhagen, DK</li>
@@ -591,7 +610,7 @@
           </ul>
         </div>
         <div class="foot-col">
-          <h5>Legal</h5>
+          <h2 class="foot-h">Legal</h2>
           <ul>
             <li><a href="/legal/#imprint">Imprint</a></li>
             <li><a href="/privacy/">Privacy</a></li>

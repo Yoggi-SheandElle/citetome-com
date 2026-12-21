@@ -11,9 +11,10 @@
   <meta property="og:url" content="https://citetome.com/da/">
   <meta property="og:site_name" content="Citetome">
   <meta property="og:locale" content="da_DK">
-  <meta property="og:image" content="https://citetome.com/img/og-card.png">
+  <meta property="og:image" content="https://citetome.com/img/og-card-da.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="675">
+  <meta name="twitter:image" content="https://citetome.com/img/og-card-da.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Citetome - Find, ret og bekræft">
   <meta name="twitter:description" content="Rettelser med belæg, som du godkender, installeret og tjekket live på alle sprog. Ingen garanti for placeringer eller citeringer.">
@@ -72,7 +73,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://api.citetome.com">
-  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;1,500&family=Inter:wght@400;450;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;1,500&family=Inter:wght@400;450;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;1,500&family=Inter:wght@400;450;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;1,500&family=Inter:wght@400;450;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"></noscript>
 
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 
@@ -798,6 +801,23 @@
       .v3-google{margin-top:28px;padding:22px 26px;border:1px solid var(--rule);border-radius:14px;background:var(--bone,#FAF6EE)}
     .v3-google p{margin:10px 0 0;max-width:78ch;font-size:15px;line-height:1.6;color:var(--ink-soft)}
     .v3-google a{color:var(--ink);border-bottom:1px solid currentColor;text-decoration:none;white-space:nowrap}
+
+    /* a11y round 2: darker gold for small text on light backgrounds, readable links */
+    :root { --gold-ink: #7D6038; }
+    .v2-loop .n, .v2-label, .pp-ix, .ix, .tstep .day, .pillar .ix, .pp-tag, .v3-pix, .v3-illus { color: var(--gold-ink); }
+    .v2-loop li.lit .n, .v3-pmain .v3-pix { color: var(--gold); }
+    .note .ix, .notes .ix { color: var(--gold-ink); }
+    .foot-col .foot-h { font-family: var(--mono); font-size: 11px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); margin: 0 0 16px; }
+    main p a:not(.btn), .audit-meta a, .lead a { text-decoration: underline; text-underline-offset: 2px; }
+    .v3-sr, .sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+    @media (max-width: 640px) {
+      section { padding: 56px 0; }
+      .closing { padding: 64px 0; }
+      .section-head { margin-bottom: 28px; }
+      .numbers { grid-template-columns: 1fr 1fr; }
+      .v2-loop li { padding: 16px 18px; }
+    }
+    .v3-hero h1 { font-size: clamp(38px, 4.4vw, 62px); }
 </style>
 </head>
 <body>
@@ -1145,7 +1165,7 @@
           <p class="foot-blurb">Find, ret og bekræft det, Google og AI læser forkert om din virksomhed. Menneskeligt gennemgået og ejergodkendt.</p>
         </div>
         <div class="foot-col">
-          <h5>Produkt</h5>
+          <h2 class="foot-h">Produkt</h2>
           <ul>
             <li><a href="/da/#how">Sådan virker det</a></li>
             <li><a href="/da/#proof">Bevis</a></li>
@@ -1155,7 +1175,7 @@
           </ul>
         </div>
         <div class="foot-col">
-          <h5>Live</h5>
+          <h2 class="foot-h">Live</h2>
           <ul>
             <li><a href="/dashboard/">Kundeportal</a></li>
             <li><a href="https://api.citetome.com/governance" target="_blank" rel="noopener">Governance-status</a></li>
@@ -1163,7 +1183,7 @@
           </ul>
         </div>
         <div class="foot-col">
-          <h5>Kontakt</h5>
+          <h2 class="foot-h">Kontakt</h2>
           <ul>
             <li><a href="mailto:hello@citetome.com">hello@citetome.com</a></li>
             <li>København, DK</li>
@@ -1171,7 +1191,7 @@
           </ul>
         </div>
         <div class="foot-col">
-          <h5>Jura</h5>
+          <h2 class="foot-h">Jura</h2>
           <ul>
             <li><a href="/legal/#imprint">Kolofon</a></li>
             <li><a href="/da/privacy/">Privatlivspolitik</a></li>
@@ -1200,7 +1220,7 @@
     <path d="M48 318 L48 332 M48 332 L34 332" stroke="#B8915E" stroke-width="1.5" stroke-linecap="square"/>
   </svg>
 
-  <a href="/da/audit/#form" class="float-cta" id="float-cta">Kør det gratis tjek</a>
+  <aside aria-label="Gratis tjek"><a href="/da/audit/#form" class="float-cta" id="float-cta">Kør det gratis tjek</a></aside>
   <div class="tip" id="tip"></div>
 
   <script>

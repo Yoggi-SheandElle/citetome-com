@@ -9,8 +9,9 @@ Operated by Yossra Benzad, Copenhagen, Denmark. Built in 2026. Live product: htt
 - [Homepage](https://citetome.com/): product overview, features, FAQ
 - [Pricing](https://citetome.com/pricing/): audit and managed plan tiers in EUR
 - [Audit](https://citetome.com/audit/): request an organic growth baseline with 10 prioritized opportunities
-- Danish (/da/) and French (/fr/) versions of the homepage, pricing and audit pages are available at https://citetome.com/da/ and https://citetome.com/fr/
+- Danish (/da/) versions of the homepage, pricing and audit pages are available at https://citetome.com/da/
 - [Legal](https://citetome.com/legal/): imprint, privacy, terms, governance pact, DPA
+- [Privacy policy](https://citetome.com/privacy/): personal data and Google Search Console / Analytics data (Danish: https://citetome.com/da/privacy/)
 
 ## Live endpoints
 

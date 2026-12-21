@@ -4,7 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Legal . Privacy . Imprint - Citetome</title>
-  <meta name="description" content="Imprint, privacy policy, cookie policy, terms of service and governance pact for Citetome - the AEO and GEO control plane.">
+  <meta name="description" content="Imprint, privacy policy, cookie policy, terms of service and governance pact for Citetome.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://citetome.com/legal/">
+  <meta property="og:title" content="Legal . Privacy . Imprint - Citetome">
+  <meta property="og:description" content="Imprint, privacy policy, cookie policy, terms of service and governance pact for Citetome.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://citetome.com/legal/">
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
@@ -83,7 +87,7 @@
   <div class="container">
     <div class="eyebrow">Legal</div>
     <h1>Imprint, privacy &amp; terms.</h1>
-    <p class="updated">Last updated: 12 December 2026 . Version 1.2</p>
+    <p class="updated">Last updated: 21 December 2026 . Version 1.3</p>
 
     <div class="toc">
       <h3>Contents</h3>
@@ -112,6 +116,7 @@
     </table>
 
     <h2 id="privacy">02 . Privacy policy</h2>
+    <p>Our privacy policy also has its own page: <a href="/privacy/">citetome.com/privacy/</a> (<a href="/da/privacy/">dansk</a>). It includes section 2.7 on Google Search Console and Google Analytics data.</p>
     <p>Citetome processes personal data only to the extent necessary to deliver the service. We operate under the EU General Data Protection Regulation (Regulation 2016/679, "GDPR") and the Danish Act on Data Protection (Databeskyttelsesloven, 2018).</p>
 
     <h3>2.1 What we collect</h3>
@@ -142,6 +147,16 @@
     <h3>2.6 International transfers</h3>
     <p>Customer-facing data is held in the EU and the UK: the API runs on Render in Frankfurt (EU) and the database on Neon in the AWS London region (UK, covered by the European Commission's UK adequacy decision). The marketing site is delivered via GitHub Pages, which may route traffic through US edge nodes; only publicly accessible HTML is served from these nodes, no personal data is processed there. Where any onward transfer to a non-EEA country occurs, it is covered by the European Commission's Standard Contractual Clauses (2021/914).</p>
 
+    <h3 id="google-data">2.7 Google Search Console and Google Analytics data</h3>
+    <p>If you choose to connect your Google account, Citetome asks Google for read-only access to two things: your Search Console data (scope <code>webmasters.readonly</code>) and your Google Analytics data (scope <code>analytics.readonly</code>). We cannot change anything in your Google account.</p>
+    <p><strong>What we read:</strong> for the website you asked us to work on, search queries, pages, clicks, impressions, click-through rate and average position from Search Console, and sessions, engaged sessions and key events (conversions) per page from Google Analytics 4. This is aggregated data about your website; it contains nothing about individual visitors. We only read a Search Console property that matches your own website's domain.</p>
+    <p><strong>Why:</strong> to show which pages and queries bring visitors, to rank the fixes we recommend, and to measure in the monthly re-check whether a fix improved results. These calculations run in our own code; no AI is involved.</p>
+    <p><strong>AI drafting:</strong> when we prepare a content suggestion for you, we may send one search query from your Search Console data, with its clicks, impressions, click-through rate and average position and your website's domain, to an AI provider (Anthropic or Groq) so it can draft an outline. No Google Analytics data and no personal data is sent. These providers process it only to return the draft and do not use it to train their models. Nothing is published until you approve it.</p>
+    <p><strong>How we store it:</strong> Google's access token is encrypted (AES-256-GCM) and stored on our servers in the EU (Render, Frankfurt) with our database in the UK (Neon on AWS London). It is never shown or sent to anyone. The numbers we read are kept as a dated history for your reports, for the duration of your contract and up to 12 months after.</p>
+    <p><strong>Sharing:</strong> we do not sell Google user data, do not use it for advertising, and do not share it with anyone except the hosting providers named in section 7.1 that run our service and the AI providers named above for drafting. We never use Google user data to train AI models. People at Citetome read it only with your permission, for support, for security, or where the law requires it.</p>
+    <p><strong>Disconnecting:</strong> you can disconnect at any time from Citetome or at <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener">myaccount.google.com/permissions</a>. When you disconnect, we revoke the access at Google and delete the stored token.</p>
+    <p>Citetome's use and transfer to any other app of information received from Google APIs will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
+
     <h2 id="cookies">03 . Cookies &amp; tracking</h2>
     <p>This site uses no cookies, no analytics, no advertising and no third-party tracking. The only client-side storage we use is:</p>
     <ul>
@@ -163,10 +178,10 @@
     </ul>
 
     <h3>4.3 Pricing &amp; payment</h3>
-    <p>Pricing is set per the published price list at <a href="/pricing/">citetome.com/pricing</a>. Audits are billed on completion; managed plans are billed monthly in advance. All prices are exclusive of VAT where applicable. Payment terms: 14 days net from invoice issue. Late payment interest is charged at the Danish national bank reference rate plus 8 percentage points per Renteloven &sect; 5.</p>
+    <p>Pricing is set per the published price list at <a href="/pricing/">citetome.com/pricing</a>. Fix packs are billed on completion; monthly plans are billed monthly in advance. All prices are exclusive of VAT where applicable. Payment terms: 14 days net from invoice issue. Late payment interest is charged at the Danish national bank reference rate plus 8 percentage points per Renteloven &sect; 5.</p>
 
     <h3>4.4 Cancellation &amp; refunds</h3>
-    <p>Managed plans can be cancelled at the end of any monthly billing cycle with no notice period. One-off audits are refundable in full until the audit run has started, and not refundable thereafter, except where required by mandatory consumer protection law.</p>
+    <p>Monthly plans can be cancelled at the end of any monthly billing cycle with no notice period. Fix packs are refundable in full until work has started, and not refundable thereafter, except where required by mandatory consumer protection law.</p>
 
     <h3>4.5 Service level &amp; limitation of liability</h3>
     <p>The service is provided on a commercially reasonable best-effort basis. We do not guarantee specific rankings, citation rates, or visibility outcomes in AI search engines, as these are governed by third-party algorithms outside our control. Liability for direct damages is capped at the fees paid by the customer in the 12 months preceding the claim. Liability for indirect, consequential, or lost-profit damages is excluded to the extent permitted by Danish law. Nothing in these terms limits liability for gross negligence, wilful misconduct, or personal injury.</p>
@@ -192,7 +207,8 @@
       <tr><th>Sub-processor</th><th>Purpose</th><th>Location / transfer basis</th></tr>
       <tr><td>Render Services, Inc.</td><td>Application hosting (api.citetome.com)</td><td>Frankfurt, Germany (EU); US entity under SCCs</td></tr>
       <tr><td>Neon, Inc.</td><td>Database hosting (PostgreSQL)</td><td>AWS eu-west-2, London, UK; UK adequacy decision; US entity under SCCs</td></tr>
-      <tr><td>Groq, Inc.</td><td>AI answer checks: buyer questions and public brand and site names are sent to a language model; no personal data</td><td>United States; SCCs</td></tr>
+      <tr><td>Groq, Inc.</td><td>AI answer checks (buyer questions and public brand and site names) and drafting content outlines (one Search Console query with its four metrics and the site's domain); no personal data</td><td>United States; SCCs</td></tr>
+      <tr><td>Anthropic, PBC</td><td>Drafting content outlines: one Search Console query with its four metrics and the site's domain; no personal data</td><td>United States; SCCs</td></tr>
       <tr><td>Google LLC (PageSpeed Insights API)</td><td>Performance measurement of public URLs; no personal data</td><td>US/global; Data Privacy Framework</td></tr>
       <tr><td>Resend Inc.</td><td>Transactional email: sending from @citetome.com and receiving all inbound email to @citetome.com</td><td>EU region (Ireland); US entity under SCCs</td></tr>
       <tr><td>Amazon Web Services EMEA SARL (via Resend)</td><td>Underlying email infrastructure (Amazon SES)</td><td>eu-west-1, Ireland (EU)</td></tr>
@@ -217,7 +233,7 @@
 <footer>
   <div class="container">
     <div>&copy; 2026 Citetome . Operated from Copenhagen, Denmark</div>
-    <div><a href="/">Home</a> . <a href="/pricing/">Pricing</a> . <a href="mailto:hello@citetome.com">hello@citetome.com</a></div>
+    <div><a href="/">Home</a> . <a href="/pricing/">Pricing</a> . <a href="/privacy/">Privacy</a> . <a href="mailto:hello@citetome.com">hello@citetome.com</a></div>
   </div>
 </footer>
 

@@ -803,9 +803,8 @@
           company:   field('company')   || null,
           region:    field('region')    || null,
           languages: field('languages') || null,
-          // The API only accepts its old plan names, so the chosen plan travels in the notes.
-          notes:     ([planSlug ? 'Plan: ' + PLAN_LABELS[planSlug] : '', field('notes') || ''].filter(Boolean).join('\n')) || null,
-          plan:      null,
+          notes:     field('notes')     || null,
+          plan:      planSlug           || null,
           source:    (f.elements['source'] && f.elements['source'].value) || null
         };
 

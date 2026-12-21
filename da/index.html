@@ -75,7 +75,7 @@
   <link rel="preconnect" href="https://api.citetome.com">
   <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;1,500&family=Inter:wght@400;450;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
-  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 
   <style>
     :root {
@@ -796,7 +796,10 @@
     .v3-loop li.last:not(.lit) h3, .v3-loop li.last:not(.lit) p { color:inherit; }
     .v3-loop li.last:not(.lit) p { color:var(--ink-mid); }
     @media (prefers-reduced-motion: reduce) { .v3-pane, .v3-view, .v3-pane.on .v3-row, .v3-pane.on .v3-vrow { animation:none; } .v3-loop li { transition:none; } }
-  </style>
+      .v3-google{margin-top:28px;padding:22px 26px;border:1px solid var(--rule);border-radius:14px;background:var(--bone,#FAF6EE)}
+    .v3-google p{margin:10px 0 0;max-width:78ch;font-size:15px;line-height:1.6;color:var(--ink-soft)}
+    .v3-google a{color:var(--ink);border-bottom:1px solid currentColor;text-decoration:none;white-space:nowrap}
+</style>
 </head>
 <body>
 
@@ -1029,7 +1032,11 @@
         <div class="v2-card"><h3>Adgang for AI-crawlere</h3><p>Om GPTBot, ClaudeBot, PerplexityBot, OAI-SearchBot og Google-Extended må læse dine sider.</p></div>
         <div class="v2-card"><h3>Search Console <span class="v2-soon">På vej</span></h3><p>Sider og søgninger med plads til vækst, når Google har godkendt vores forbindelse.</p></div>
       </div>
-      <div class="numbers reveal" style="margin-top:40px;">
+      <div class="v3-google reveal">
+        <span class="v2-label">Google Search Console og Analytics <span class="v2-soon">På vej</span></span>
+        <p>Forbind Google Search Console og Google Analytics med et skrivebeskyttet Google-login, så prioriterer Citetome dine rettelser efter rigtige søge- og trafikdata og måler hver rettelse ved et månedligt tjek. Du kan til enhver tid afbryde forbindelsen. Vi sælger aldrig Google-data og bruger dem ikke til annoncering. <a href="/da/privacy/#google-data">Sådan håndterer vi Google-data</a></p>
+      </div>
+      <div class="numbers reveal" style="margin-top:28px;">
         <div class="stat"><div class="big">Tjekket</div><div class="label">Dine sider, fakta og markup</div></div>
         <div class="stat"><div class="big">Ikke målt</div><div class="label">Placeringer og trafik</div></div>
         <div class="stat"><div class="big">Ikke målt</div><div class="label">AI-citeringer</div></div>
@@ -1168,7 +1175,7 @@
           <h5>Jura</h5>
           <ul>
             <li><a href="/legal/#imprint">Kolofon</a></li>
-            <li><a href="/legal/#privacy">Privatlivspolitik</a></li>
+            <li><a href="/da/privacy/">Privatlivspolitik</a></li>
             <li><a href="/legal/#terms">Vilkår</a></li>
             <li><a href="/legal/#pact">Governance-pagt</a></li>
           </ul>

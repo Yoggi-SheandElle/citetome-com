@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privatlivspolitik - Citetome</title>
+  <meta name="description" content="Sådan håndterer Citetome personoplysninger og data fra Google Search Console og Google Analytics: hvad vi læser, hvorfor, hvordan det opbevares, og hvordan du afbryder.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://citetome.com/da/privacy/">
+  <meta property="og:title" content="Privatlivspolitik - Citetome">
+  <meta property="og:description" content="Sådan håndterer Citetome personoplysninger og data fra Google Search Console og Google Analytics: hvad vi læser, hvorfor, hvordan det opbevares, og hvordan du afbryder.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://citetome.com/da/privacy/">
+  <link rel="alternate" hreflang="en" href="https://citetome.com/privacy/">
+  <link rel="alternate" hreflang="da" href="https://citetome.com/da/privacy/">
+  <link rel="alternate" hreflang="x-default" href="https://citetome.com/privacy/">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;1,500&family=Inter:wght@400;450;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bone:#FAF6EE; --paper:#F3EEE2; --tea:#E6DDC8; --ink:#0F0E0C;
+      --ink-soft:#2A2722; --ink-mid:#56524A; --stone:#8A8377;
+      --gold:#B8915E; --oxblood:#6F2D1D; --rule:#DED4BD;
+      --serif:'EB Garamond', Georgia, serif;
+      --sans:'Inter', -apple-system, 'Segoe UI', Roboto, sans-serif;
+      --mono:'JetBrains Mono', Consolas, monospace;
+      --container:840px;
+      --gutter:clamp(20px, 4vw, 56px);
+    }
+    *,*::before,*::after{box-sizing:border-box}
+    html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:80px}
+    body{margin:0;background:var(--bone);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
+    a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:3px}
+    a:hover{color:var(--oxblood);text-decoration-color:var(--oxblood)}
+    .container{max-width:var(--container);margin:0 auto;padding:0 var(--gutter)}
+    nav{position:sticky;top:0;background:rgba(250,246,238,0.92);backdrop-filter:saturate(180%) blur(14px);z-index:50;border-bottom:1px solid var(--rule)}
+    nav .container{padding-top:16px;padding-bottom:16px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{display:inline-flex;align-items:center;gap:12px;text-decoration:none}
+    .brand-mark{width:28px;height:28px}
+    .brand-word{font-family:var(--serif);font-style:italic;font-weight:500;font-size:24px;letter-spacing:-0.015em;color:var(--ink);text-decoration:none}
+    .nav-back{font-family:var(--mono);font-size:12px;color:var(--ink-mid);text-decoration:none}
+    .nav-back:hover{color:var(--ink)}
+    main{padding:56px 0 96px}
+    h1{font-size:clamp(36px,5vw,56px);letter-spacing:-0.03em;font-weight:600;margin:0 0 8px}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink-mid);margin-bottom:16px}
+    .eyebrow::before{content:'';width:6px;height:6px;background:var(--gold);border-radius:50%}
+    .updated{color:var(--ink-mid);font-size:14px;margin-bottom:48px}
+    h2{font-size:28px;letter-spacing:-0.02em;font-weight:600;margin:48px 0 12px;border-top:1px solid var(--rule);padding-top:32px}
+    h2:first-of-type{border-top:0;padding-top:0}
+    h3{font-size:18px;font-weight:600;margin:24px 0 8px}
+    p{color:var(--ink-soft);margin:0 0 14px;max-width:68ch}
+    ul{color:var(--ink-soft);padding-left:22px;margin:0 0 14px}
+    li{margin-bottom:6px}
+    .table{width:100%;border-collapse:collapse;margin:16px 0;font-size:14px}
+    .table th,.table td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+    .table th{font-family:var(--mono);font-weight:500;font-size:11px;letter-spacing:0.06em;text-transform:uppercase;color:var(--ink-mid);background:var(--paper)}
+    .toc{background:var(--paper);border:1px solid var(--rule);border-radius:12px;padding:24px 28px;margin:24px 0 48px}
+    .toc h3{margin:0 0 12px;font-size:13px;font-family:var(--mono);letter-spacing:0.06em;text-transform:uppercase;color:var(--ink-mid);font-weight:500}
+    .toc ol{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 24px;font-size:14px}
+    .toc a{text-decoration:none;color:var(--ink-soft)}
+    .toc a:hover{color:var(--oxblood)}
+    .toc .num{font-family:var(--mono);font-size:11px;color:var(--ink-mid);margin-right:10px}
+    footer{background:var(--ink);color:var(--tea);padding:48px 0 32px;margin-top:96px}
+    footer .container{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;font-family:var(--mono);font-size:12px}
+    footer a{color:var(--tea)}
+    .small{font-size:13px;color:var(--ink-mid)}
+    code{font-family:var(--mono);font-size:13px;background:var(--paper);padding:1px 6px;border-radius:4px}
+    @media (max-width:600px){.toc ol{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="container">
+    <a href="/da/" class="brand" aria-label="Citetome forside">
+      <svg class="brand-mark" viewBox="60 50 120 134" aria-hidden="true">
+        <rect x="74" y="84" width="24" height="88" rx="5" fill="#0F0E0C"/>
+        <rect x="108" y="62" width="24" height="110" rx="5" fill="#B8915E"/>
+        <rect x="142" y="84" width="24" height="88" rx="5" fill="#2A2722"/>
+      </svg>
+      <span class="brand-word">citetome</span>
+    </a>
+    <a href="/da/" class="nav-back">&larr; Tilbage til forsiden</a>
+  </div>
+</nav>
+
+<main>
+  <div class="container">
+    <div class="eyebrow">Privatliv</div>
+    <h1>Privatlivspolitik.</h1>
+    <p class="updated">Senest opdateret: 21. december 2026 . Version 1.3 . <a href="/privacy/" lang="en" hreflang="en">English</a></p>
+
+    <p>Citetome behandler kun personoplysninger i det omfang, det er nødvendigt for at levere tjenesten. Vi følger EU's databeskyttelsesforordning (forordning 2016/679, "GDPR") og databeskyttelsesloven (2018).</p>
+
+    <h3>2.1 Hvad vi indsamler</h3>
+    <ul>
+      <li><strong>Kontaktformular / e-mail:</strong> navn, e-mailadresse og beskedens indhold. Retsgrundlag: GDPR art. 6, stk. 1, litra b, foranstaltninger før en aftale på din anmodning.</li>
+      <li><strong>Anmodninger om tjek:</strong> websitets URL, kontakt-e-mail og eventuelt dit navn, virksomhed, primære marked, websitets sprog og fritekstnoter. Retsgrundlag: GDPR art. 6, stk. 1, litra b, foranstaltninger før en aftale på din anmodning.</li>
+      <li><strong>Login til dashboard:</strong> API-nøgle (gemmes kun i browserens sessionshukommelse og sendes aldrig til tredjepart).</li>
+      <li><strong>Serverlogs:</strong> IP-adresse, user-agent, tidspunkter og URL-stier. Gemmes i 30 dage af hensyn til sikkerhed og forebyggelse af misbrug. Retsgrundlag: GDPR art. 6, stk. 1, litra f, legitim interesse.</li>
+    </ul>
+
+    <h3>2.2 Hvad vi ikke indsamler</h3>
+    <ul>
+      <li>Ingen annoncecookies, ingen analysecookies og ingen tredjeparts-trackere.</li>
+      <li>Ingen fingerprinting, ingen optagelse af sessioner og ingen adfærdsprofilering.</li>
+      <li>Ingen data sælges eller deles med markedsføringspartnere.</li>
+    </ul>
+
+    <h3>2.3 Sådan håndterer vi e-mail og interne beskeder</h3>
+    <p>Udgående e-mail fra Citetome sendes via Resend fra hello@citetome.com. Indgående e-mail til enhver @citetome.com-adresse modtages af Resend (på Amazon SES-infrastruktur i EU, Irland) og videresendes automatisk til operatørens erhvervspostkasse, som ligger hos Google (Gmail). Afsenderens adresse bevares, så svar går direkte til dig. Korrespondancen læses og besvares kun af operatøren.</p>
+    <p>Når du sender en anmodning om et tjek, sendes en intern besked med dit navn, din e-mailadresse, dit domæne og eventuelle noter til vores private driftskanal i Slack, så vi kan svare hurtigt. Slack og Google er underdatabehandlere med de garantier, der står i afsnit 7.1. Vi bruger ikke dine kontaktoplysninger til annoncering og tilføjer dig ikke til nogen mailingliste.</p>
+
+    <h3>2.4 Opbevaring</h3>
+    <p>E-mails med kontakt og anmodninger om tjek: gemmes, så længe samarbejdet varer, plus den lovpligtige opbevaringsperiode (5 år efter bogføringsloven), hvor de indgår i regnskabsmaterialet; ellers slettes de, når de ikke længere er nødvendige. Rå crawldata fra enkeltstående tjek slettes, når de ikke længere er nødvendige for rapporten. Resultater og logposter gemmes, så længe kundeaftalen løber, og op til 12 måneder derefter. Videresendte kopier af e-mails i operatørens postkasse følger samme opbevaring som kontakt-e-mails. Databasekopier til genopretning roteres med kort interval; data, der slettes efter anmodning, forsvinder fra kopierne, efterhånden som de roteres ud. Anmodninger om sletting efter artikel 17 efterkommes inden for 30 dage, medmindre en retlig forpligtelse går forud.</p>
+
+    <h3>2.5 Dine rettigheder (GDPR art. 15-22)</h3>
+    <p>Du har ret til indsigt, berigtigelse, sletning, begrænsning, dataportabilitet og indsigelse mod behandling af dine personoplysninger. Skriv til <a href="mailto:hello@citetome.com">hello@citetome.com</a> for at bruge dine rettigheder. Vi svarer inden for 30 dage, som art. 12, stk. 3, kræver.</p>
+
+    <h3>2.6 Overførsler til andre lande</h3>
+    <p>Kundedata opbevares i EU og Storbritannien: API'et kører hos Render i Frankfurt (EU), og databasen hos Neon i AWS' London-region (Storbritannien, omfattet af Europa-Kommissionens tilstrækkelighedsafgørelse for Storbritannien). Markedsføringssitet leveres via GitHub Pages, som kan sende trafik gennem servere i USA; kun offentligt tilgængelig HTML leveres fra disse servere, og der behandles ingen personoplysninger dér. Hvor der sker en videre overførsel til et land uden for EØS, er den omfattet af Europa-Kommissionens standardkontraktbestemmelser (2021/914).</p>
+
+    <h3 id="google-data">2.7 Data fra Google Search Console og Google Analytics</h3>
+    <p>Hvis du vælger at forbinde din Google-konto, beder Citetome Google om skrivebeskyttet adgang (kun læsning) til to ting: dine Search Console-data (scope <code>webmasters.readonly</code>) og dine Google Analytics-data (scope <code>analytics.readonly</code>). Vi kan ikke ændre noget i din Google-konto.</p>
+    <p><strong>Hvad vi læser:</strong> for det website, du har bedt os arbejde med, læser vi søgeforespørgsler, sider, klik, visninger, klikrate og gennemsnitlig placering fra Search Console, og sessioner, engagerede sessioner og nøglehændelser (konverteringer) pr. side fra Google Analytics 4. Det er samlede tal om dit website; de indeholder intet om enkelte besøgende. Vi læser kun en Search Console-ejendom, der matcher dit eget websites domæne.</p>
+    <p><strong>Hvorfor:</strong> for at vise, hvilke sider og søgninger der giver besøgende, for at prioritere de rettelser, vi anbefaler, og for at måle ved det månedlige tjek, om en rettelse har forbedret resultaterne. Disse beregninger kører i vores egen kode; der indgår ingen AI.</p>
+    <p><strong>AI-udkast:</strong> når vi forbereder et indholdsforslag til dig, kan vi sende én søgeforespørgsel fra dine Search Console-data, med dens klik, visninger, klikrate og gennemsnitlige placering samt dit websites domæne, til en AI-udbyder (Anthropic eller Groq), så den kan skrive et udkast til en disposition. Der sendes ingen Google Analytics-data og ingen personoplysninger. Udbyderne behandler kun data for at returnere udkastet og bruger dem ikke til at træne deres modeller. Intet bliver offentliggjort, før du har godkendt det.</p>
+    <p><strong>Sådan opbevarer vi det:</strong> Googles adgangstoken krypteres (AES-256-GCM) og opbevares på vores servere i EU (Render, Frankfurt) med vores database i Storbritannien (Neon på AWS London). Det vises eller sendes aldrig til nogen. Tallene, vi læser, gemmes som en dateret historik til dine rapporter, så længe din aftale løber og op til 12 måneder derefter.</p>
+    <p><strong>Deling:</strong> vi sælger ikke Google-brugerdata, bruger dem ikke til annoncering og deler dem ikke med andre end de hostingudbydere, der er nævnt i afsnit 7.1 og driver vores tjeneste, og de AI-udbydere, der er nævnt ovenfor, til udkast. Vi bruger aldrig Google-brugerdata til at træne AI-modeller. Medarbejdere hos Citetome læser dem kun med din tilladelse, til support, af sikkerhedshensyn eller hvor loven kræver det.</p>
+    <p><strong>Afbrydelse:</strong> du kan til enhver tid afbryde forbindelsen i Citetome eller på <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener">myaccount.google.com/permissions</a>. Når du afbryder, tilbagekalder vi adgangen hos Google og sletter det gemte token.</p>
+    <p>Citetomes brug og overførsel til andre apps af oplysninger modtaget fra Google API'er følger <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener">Google API Services User Data Policy</a>, herunder kravene om begrænset brug (Limited Use).</p>
+
+    <h3 id="sub-processors">7.1 Underdatabehandlere</h3>
+    <p>Vi bruger følgende udbydere til at drive tjenesten. Udbydere uden for EU/EØS anvendes under Europa-Kommissionens standardkontraktbestemmelser (2021/914) og, hvor de er certificeret, EU-US Data Privacy Framework. Overførsler til Storbritannien er omfattet af Europa-Kommissionens tilstrækkelighedsafgørelse for Storbritannien (fornyet 19. december 2025).</p>
+    <table class="table">
+      <tr><th>Underdatabehandler</th><th>Formål</th><th>Placering / overførselsgrundlag</th></tr>
+      <tr><td>Render Services, Inc.</td><td>Hosting af applikationen (api.citetome.com)</td><td>Frankfurt, Tyskland (EU); amerikansk selskab under SCC'er</td></tr>
+      <tr><td>Neon, Inc.</td><td>Hosting af database (PostgreSQL)</td><td>AWS eu-west-2, London, Storbritannien; tilstrækkelighedsafgørelse; amerikansk selskab under SCC'er</td></tr>
+      <tr><td>Groq, Inc.</td><td>AI-svartjek (købers spørgsmål og offentlige brand- og sitenavne) og udkast til indholdsdispositioner (én Search Console-forespørgsel med dens fire tal og websitets domæne); ingen personoplysninger</td><td>USA; SCC'er</td></tr>
+      <tr><td>Anthropic, PBC</td><td>Udkast til indholdsdispositioner: én Search Console-forespørgsel med dens fire tal og websitets domæne; ingen personoplysninger</td><td>USA; SCC'er</td></tr>
+      <tr><td>Google LLC (PageSpeed Insights API)</td><td>Måling af ydeevne på offentlige URL'er; ingen personoplysninger</td><td>USA/globalt; Data Privacy Framework</td></tr>
+      <tr><td>Resend Inc.</td><td>Transaktionsmails: afsendelse fra @citetome.com og modtagelse af al indgående e-mail til @citetome.com</td><td>EU-region (Irland); amerikansk selskab under SCC'er</td></tr>
+      <tr><td>Amazon Web Services EMEA SARL (via Resend)</td><td>Underliggende e-mailinfrastruktur (Amazon SES)</td><td>eu-west-1, Irland (EU)</td></tr>
+      <tr><td>Google LLC (Gmail)</td><td>Operatørens postkasse: indgående erhvervskorrespondance videresendes til og behandles i operatørens Google-postkasse</td><td>EU/USA; EU-US Data Privacy Framework</td></tr>
+      <tr><td>Slack Technologies LLC</td><td>Interne driftsbeskeder (nye anmodninger om tjek, inkl. kontaktnavn, e-mail og domæne)</td><td>USA; EU-US Data Privacy Framework / SCC'er</td></tr>
+      <tr><td>GitHub Inc.</td><td>Hosting af markedsføringssitet (citetome.com)</td><td>USA med global levering; Data Privacy Framework / SCC'er</td></tr>
+      <tr><td>Namecheap Inc.</td><td>Domæneregistrering og DNS for citetome.com</td><td>USA; SCC'er</td></tr>
+      <tr><td>UptimeRobot Service Provider Ltd.</td><td>Overvågning af oppetid for offentlige endpoints</td><td>Malta (EU)</td></tr>
+      <tr><td>Google LLC (Fonts CDN)</td><td>Levering af webskrifttyper på markedsføringssitet (besøgendes IP-adresse sendes ved sideindlæsning)</td><td>USA/global; Data Privacy Framework</td></tr>
+    </table>
+    <p class="small">Listen opdateres, når en udbyder tilføjes eller udskiftes. Væsentlige ændringer meddeles kunder med administrerede pakker, før den nye udbyder behandler deres data.</p>
+
+    <h3 id="contact">Kontakt og klager</h3>
+    <p>Skriv til <a href="mailto:hello@citetome.com">hello@citetome.com</a> med spørgsmål om privatliv eller for at bruge dine rettigheder. Du kan også klage til Datatilsynet (<a href="https://www.datatilsynet.dk" target="_blank" rel="noopener">datatilsynet.dk</a>). Operatør og fulde vilkår står på vores <a href="/legal/">juridiske side</a> (på engelsk).</p>
+
+    <p class="small" style="margin-top:48px;color:var(--stone)">Denne politik er afsnit 02 og 7.1 fra vores <a href="/legal/">juridiske side</a>, udgivet for sig. Oversættelsen er til din bekvemmelighed; den engelske version er gældende.</p>
+  </div>
+</main>
+
+<footer>
+  <div class="container">
+    <div>&copy; 2026 Citetome . Drives fra København, Danmark</div>
+    <div><a href="/da/">Forside</a> . <a href="/da/pricing/">Priser</a> . <a href="/da/privacy/">Privatlivspolitik</a> . <a href="mailto:hello@citetome.com">hello@citetome.com</a></div>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -797,7 +797,10 @@
     .v3-loop li.last:not(.lit) h3, .v3-loop li.last:not(.lit) p { color:inherit; }
     .v3-loop li.last:not(.lit) p { color:var(--ink-mid); }
     @media (prefers-reduced-motion: reduce) { .v3-pane, .v3-view, .v3-pane.on .v3-row, .v3-pane.on .v3-vrow { animation:none; } .v3-loop li { transition:none; } }
-  </style>
+      .v3-google{margin-top:28px;padding:22px 26px;border:1px solid var(--rule);border-radius:14px;background:var(--bone,#FAF6EE)}
+    .v3-google p{margin:10px 0 0;max-width:78ch;font-size:15px;line-height:1.6;color:var(--ink-soft)}
+    .v3-google a{color:var(--ink);border-bottom:1px solid currentColor;text-decoration:none;white-space:nowrap}
+</style>
 </head>
 <body>
 
@@ -1030,7 +1033,11 @@
         <div class="v2-card"><h3>AI crawler access</h3><p>Whether GPTBot, ClaudeBot, PerplexityBot, OAI-SearchBot and Google-Extended may read your pages.</p></div>
         <div class="v2-card"><h3>Search Console <span class="v2-soon">Coming</span></h3><p>Pages and queries with room to grow, once Google approves our connection.</p></div>
       </div>
-      <div class="numbers reveal" style="margin-top:40px;">
+      <div class="v3-google reveal">
+        <span class="v2-label">Google Search Console and Analytics <span class="v2-soon">Coming</span></span>
+        <p>Connect Google Search Console and Google Analytics with a read-only Google sign-in, and Citetome ranks your fixes by real search and traffic data and measures each fix in a monthly re-check. You can disconnect at any time. We never sell Google data or use it for advertising. <a href="/privacy/#google-data">How we handle Google data</a></p>
+      </div>
+      <div class="numbers reveal" style="margin-top:28px;">
         <div class="stat"><div class="big">Checked</div><div class="label">Your pages, facts and markup</div></div>
         <div class="stat"><div class="big">Not measured</div><div class="label">Rankings and traffic</div></div>
         <div class="stat"><div class="big">Not measured</div><div class="label">AI citations</div></div>
@@ -1169,7 +1176,7 @@
           <h5>Legal</h5>
           <ul>
             <li><a href="/legal/#imprint">Imprint</a></li>
-            <li><a href="/legal/#privacy">Privacy</a></li>
+            <li><a href="/privacy/">Privacy</a></li>
             <li><a href="/legal/#terms">Terms</a></li>
             <li><a href="/legal/#pact">Governance pact</a></li>
           </ul>

@@ -240,6 +240,8 @@
     .pp-feat li{display:flex;gap:8px}
     .pp-feat li::before{content:'✓';color:var(--green,#2F5D43);font-weight:600;flex-shrink:0}
     .pp-note{font-size:12.5px;color:#7A5C36;margin:0}
+    .pp-soon{font-size:12.5px;color:var(--ink-mid);margin:0;padding:8px 10px;border:1px dashed var(--rule);border-radius:8px}
+    .pp-tag{align-self:flex-start;font-family:var(--mono);font-size:10.5px;letter-spacing:1px;text-transform:uppercase;color:#7A5C36;background:#F4E7CF;padding:2px 8px;border-radius:999px}
     .pp-cta{justify-content:center;margin-top:4px}
   </style>
 
@@ -289,7 +291,7 @@
       "name": "Fix-pakke Plus",
       "price": "6500",
       "priceCurrency": "DKK",
-      "description": "Op til 150 sider på dansk og engelsk, op til 25 rettelser, CVR-tjek.",
+      "description": "Op til 150 sider på dansk og engelsk, op til 25 godkendte rettelser tjekket live.",
       "url": "https://citetome.com/da/pricing/",
       "priceSpecification": {
         "@type": "UnitPriceSpecification",
@@ -304,7 +306,7 @@
       "name": "Overvågning",
       "price": "495",
       "priceCurrency": "DKK",
-      "description": "Månedligt gentjek, besked ved ændringer og op til 3 rettelser om måneden. Ingen binding.",
+      "description": "Månedligt gentjek, besked ved ændringer og op til 3 små rettelser om måneden. Ingen binding. I pilot.",
       "url": "https://citetome.com/da/pricing/",
       "priceSpecification": {
         "@type": "UnitPriceSpecification",
@@ -313,14 +315,14 @@
         "valueAddedTaxIncluded": false,
         "unitCode": "MON"
       },
-      "availability": "https://schema.org/InStock"
+      "availability": "https://schema.org/LimitedAvailability"
     },
     {
       "@type": "Offer",
       "name": "Vækst",
       "price": "2995",
       "priceCurrency": "DKK",
-      "description": "Op til 10 nye rettelser om måneden ud fra Search Console-data. Ingen binding. Kræver en fix-pakke først.",
+      "description": "Op til 6 nye rettelser om måneden ud fra Search Console-data. Ingen binding. Kræver en fix-pakke først. På vej.",
       "url": "https://citetome.com/da/pricing/",
       "priceSpecification": {
         "@type": "UnitPriceSpecification",
@@ -395,10 +397,11 @@
             <ul class="pp-feat">
               <li>Gennemgang af op til 25 sider</li>
               <li>Op til 10 rettelser, som du godkender, hver med belæg fra dine egne sider</li>
-              <li>Installeret for dig på WordPress, eller færdige filer til andre websites</li>
               <li>Hver rettelse tjekket live, med en før og efter-rapport</li>
-              <li>Alle ændringer kan fortrydes</li>
+              <li>Installeret fra en færdig pakke, af dig eller af os med den adgang, du giver</li>
+              <li>Ekstra rettelser 350 kr. pr. stk.</li>
             </ul>
+            <p class="pp-soon">I pilot: et CiteTome WordPress-plugin, der selv installerer godkendte rettelser, med 90 dages fortrydelse.</p>
             <a class="btn pp-cta" href="/da/audit/?plan=basis#form">Spørg om Basis</a>
           </div>
           <div class="pp-card pp-feature">
@@ -410,11 +413,11 @@
             <ul class="pp-feat">
               <li>Alt i Basis</li>
               <li>Op til 150 sider, på dansk og engelsk</li>
-              <li>Op til 25 rettelser</li>
-              <li>Virksomhedsoplysninger tjekket mod CVR</li>
-              <li>Udgangspunkt fra Search Console, når du forbinder den</li>
-              <li>Vi tjekker, hvordan AI-assistenter svarer på dine kunders spørgsmål, og retter hullerne på dine sider</li>
+              <li>Op til 25 rettelser, som du godkender</li>
+              <li>Et kig på, hvordan AI-assistenter svarer på dine kunders spørgsmål, med udvalgte rettelser på dine sider</li>
+              <li>Ekstra rettelser 350 kr. pr. stk.</li>
             </ul>
+            <p class="pp-soon">På vej: virksomhedsoplysninger tjekket mod CVR, og et udgangspunkt fra Search Console, når Google har godkendt vores forbindelse.</p>
             <a class="btn pp-cta" href="/da/audit/?plan=plus#form">Spørg om Plus</a>
           </div>
         </div>
@@ -422,31 +425,36 @@
         <div class="pp-step">
           <div class="pp-ix" id="keep">Trin 3 · Hold det rettet</div>
           <div class="pp-card">
+            <div class="pp-tag">I pilot</div>
             <div class="pp-name">Overvågning</div>
             <div class="pp-price">495 kr.<small> /md.</small></div>
+            <div class="pp-launch">Lanceringspris 395 kr. for vores første 5 kunder</div>
             <p class="pp-for">Efter en fix-pakke, så intet glider tilbage.</p>
             <ul class="pp-feat">
-              <li>Månedligt gentjek af alle rettede sider</li>
+              <li>Månedligt gentjek af dine rettede sider</li>
               <li>Besked, når noget går i stykker eller ændrer sig</li>
-              <li>Op til 3 rettelser af tilbagefald om måneden</li>
+              <li>Op til 3 små rettelser om måneden: en CiteTome-rettelse, der er gået i stykker, eller et nyt problem af en slags, vi allerede retter</li>
               <li>Månedlig rapport</li>
               <li>Ingen binding</li>
             </ul>
+            <p class="pp-note">Ikke inkluderet: omskrivning af indhold, nye sider eller udviklerarbejde. Ubrugte rettelser overføres ikke.</p>
             <a class="btn pp-cta" href="/da/audit/?plan=monitoring#form">Spørg om Overvågning</a>
           </div>
           <div class="pp-card">
+            <div class="pp-tag">På vej</div>
             <div class="pp-name">Vækst</div>
             <div class="pp-price">2.995 kr.<small> /md.</small></div>
+            <div class="pp-launch">Lanceringspris 2.495 kr. for vores første 5 kunder</div>
             <p class="pp-for">Til virksomheder, der vil have nye forbedringer hver måned.</p>
             <ul class="pp-feat">
               <li>Alt i Overvågning</li>
-              <li>Op til 10 nye rettelser om måneden, valgt ud fra dine Search Console-data</li>
-              <li>Udkast til svar på de spørgsmål, AI-assistenter svarer forkert på</li>
-              <li>Godkendt af vores medarbejdere efter dit skriftlige samtykke, eller af dig</li>
-              <li>30 minutters samtale hver måned</li>
+              <li>Op til 6 nye rettelser om måneden, valgt ud fra dine Search Console-data</li>
+              <li>Op til 2 udkast om måneden til svar på spørgsmål, AI-assistenter svarer forkert på</li>
+              <li>Du godkender hver ændring. Stående samtykke til ændringer med lav risiko er valgfrit</li>
+              <li>30 minutters samtale hvert kvartal</li>
               <li>Ingen binding. Kræver en fix-pakke først</li>
             </ul>
-            <p class="pp-note">Åbner, når Google har godkendt vores forbindelse til Search Console. Skriv dig på listen.</p>
+            <p class="pp-note">Åbner, når Google har godkendt vores forbindelse til Search Console.</p>
             <a class="btn pp-cta" href="/da/audit/?plan=growth#form">Skriv mig på listen</a>
           </div>
         </div>
@@ -486,12 +494,15 @@
           <tbody>
             <tr><th>Pris (ekskl. moms)</th><td>0 kr.</td><td>3.500 kr.</td><td>6.500 kr.</td><td>495 kr./md.</td><td>2.995 kr./md.</td></tr>
             <tr><th>Sider gennemgået</th><td>Forsiden</td><td>Op til 25</td><td>Op til 150</td><td>Dine rettede sider</td><td>Dit website</td></tr>
-            <tr><th>Rettelser</th><td class="n">-</td><td>Op til 10</td><td>Op til 25</td><td>Op til 3 om måneden</td><td>Op til 10 om måneden</td></tr>
-            <tr><th>Installeret og tjekket live</th><td class="n">-</td><td class="y">Ja</td><td class="y">Ja</td><td class="y">Ja</td><td class="y">Ja</td></tr>
+            <tr><th>Rettelser</th><td class="n">-</td><td>Op til 10</td><td>Op til 25</td><td>Op til 3 små rettelser om måneden</td><td>Op til 6 om måneden</td></tr>
+            <tr><th>Ekstra rettelser</th><td class="n">-</td><td>350 kr. pr. stk.</td><td>350 kr. pr. stk.</td><td class="n">-</td><td class="n">-</td></tr>
+            <tr><th>Tjekket live</th><td class="n">-</td><td class="y">Ja</td><td class="y">Ja</td><td class="y">Ja</td><td class="y">Ja</td></tr>
             <tr><th>Dansk og engelsk</th><td class="y">Ja</td><td>Ét sprog</td><td class="y">Begge</td><td class="y">Som rettet</td><td class="y">Begge</td></tr>
-            <tr><th>CVR-tjek</th><td class="n">-</td><td class="n">-</td><td class="y">Ja</td><td class="n">-</td><td class="y">Ja</td></tr>
-            <tr><th>Search Console</th><td class="n">-</td><td class="n">-</td><td>Udgangspunkt</td><td class="n">-</td><td>Hver måned</td></tr>
-            <tr><th>Huller i AI-svar</th><td class="n">-</td><td class="n">-</td><td class="y">Rettet én gang</td><td class="n">-</td><td class="y">Udkast hver måned</td></tr>
+            <tr><th>CVR-tjek</th><td class="n">-</td><td class="n">-</td><td>På vej</td><td class="n">-</td><td>På vej</td></tr>
+            <tr><th>Search Console</th><td class="n">-</td><td class="n">-</td><td>Udgangspunkt, på vej</td><td class="n">-</td><td>Hver måned, på vej</td></tr>
+            <tr><th>Huller i AI-svar</th><td class="n">-</td><td class="n">-</td><td class="y">Vurdering og udvalgte rettelser</td><td class="n">-</td><td class="y">Op til 2 udkast om måneden</td></tr>
+            <tr><th>Samtale</th><td class="n">-</td><td class="n">-</td><td class="n">-</td><td class="n">-</td><td>30 min. hvert kvartal</td></tr>
+            <tr><th>Status</th><td>Live</td><td>Live</td><td>Live, dele på vej</td><td>I pilot</td><td>På vej</td></tr>
             <tr><th>Binding</th><td class="n">-</td><td>Engangsbeløb</td><td>Engangsbeløb</td><td>Ingen</td><td>Ingen</td></tr>
           </tbody>
         </table>
@@ -516,7 +527,7 @@
         </details>
         <details>
           <summary>Mit website kører ikke på WordPress. Kan I stadig hjælpe?</summary>
-          <p>Ja. Du får de samme rettelser som færdige filer med en kort vejledning, og vi tjekker dem live, når du har installeret dem. citetome.com, et statisk website, bliver rettet på den måde.</p>
+          <p>Ja. I dag får alle websites deres rettelser som en færdig pakke med en kort vejledning, og vi tjekker dem live, når de er installeret. citetome.com, et statisk website, bliver rettet på den måde. Et WordPress-plugin, der selv installerer rettelser, er i pilot.</p>
         </details>
         <details>
           <summary>Ændrer I mit website uden at spørge?</summary>
@@ -524,7 +535,7 @@
         </details>
         <details>
           <summary>Hvad betyder lanceringsprisen?</summary>
-          <p>Vores første 5 kunder betaler 2.500 kr. for Basis eller 4.500 kr. for Plus. Derefter gælder de normale priser.</p>
+          <p>Vores første 5 kunder betaler 2.500 kr. for Basis, 4.500 kr. for Plus, 395 kr. om måneden for Overvågning og 2.495 kr. om måneden for Vækst. Derefter gælder de normale priser.</p>
         </details>
         <details>
           <summary>Hvad sker der med mine data, hvis jeg stopper?</summary>

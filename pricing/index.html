@@ -240,6 +240,8 @@
     .pp-feat li{display:flex;gap:8px}
     .pp-feat li::before{content:'✓';color:var(--green,#2F5D43);font-weight:600;flex-shrink:0}
     .pp-note{font-size:12.5px;color:#7A5C36;margin:0}
+    .pp-soon{font-size:12.5px;color:var(--ink-mid);margin:0;padding:8px 10px;border:1px dashed var(--rule);border-radius:8px}
+    .pp-tag{align-self:flex-start;font-family:var(--mono);font-size:10.5px;letter-spacing:1px;text-transform:uppercase;color:#7A5C36;background:#F4E7CF;padding:2px 8px;border-radius:999px}
     .pp-cta{justify-content:center;margin-top:4px}
   </style>
 
@@ -289,7 +291,7 @@
       "name": "Fix pack Plus",
       "price": "6500",
       "priceCurrency": "DKK",
-      "description": "Up to 150 pages in Danish and English, up to 25 fixes, CVR fact check.",
+      "description": "Up to 150 pages in Danish and English, up to 25 approved fixes checked live.",
       "url": "https://citetome.com/pricing/",
       "priceSpecification": {
         "@type": "UnitPriceSpecification",
@@ -304,7 +306,7 @@
       "name": "Monitoring",
       "price": "495",
       "priceCurrency": "DKK",
-      "description": "Monthly re-check, alerts and up to 3 regression fixes a month. No binding.",
+      "description": "Monthly re-check, alerts and up to 3 small repair fixes a month. No binding. In pilot.",
       "url": "https://citetome.com/pricing/",
       "priceSpecification": {
         "@type": "UnitPriceSpecification",
@@ -313,14 +315,14 @@
         "valueAddedTaxIncluded": false,
         "unitCode": "MON"
       },
-      "availability": "https://schema.org/InStock"
+      "availability": "https://schema.org/LimitedAvailability"
     },
     {
       "@type": "Offer",
       "name": "Growth",
       "price": "2995",
       "priceCurrency": "DKK",
-      "description": "Up to 10 new fixes a month from Search Console data. No binding. Needs a fix pack first.",
+      "description": "Up to 6 new fixes a month from Search Console data. No binding. Needs a fix pack first. Coming.",
       "url": "https://citetome.com/pricing/",
       "priceSpecification": {
         "@type": "UnitPriceSpecification",
@@ -394,10 +396,11 @@
             <ul class="pp-feat">
               <li>Crawl of up to 25 pages</li>
               <li>Up to 10 fixes you approve, each backed by your own pages</li>
-              <li>Installed for you on WordPress, or paste-ready files for other sites</li>
               <li>Each fix checked live, with a before and after report</li>
-              <li>Every change can be undone</li>
+              <li>Installed from a ready-made bundle, by you or by us with access you grant</li>
+              <li>Extra fixes 350 kr. each</li>
             </ul>
+            <p class="pp-soon">In pilot: a CiteTome WordPress plugin that installs approved fixes itself, with 90-day undo.</p>
             <a class="btn pp-cta" href="/audit/?plan=basis#form">Ask for Basis</a>
           </div>
           <div class="pp-card pp-feature">
@@ -409,11 +412,11 @@
             <ul class="pp-feat">
               <li>Everything in Basis</li>
               <li>Up to 150 pages, in Danish and English</li>
-              <li>Up to 25 fixes</li>
-              <li>Company facts checked against the CVR register</li>
-              <li>Search Console baseline when you connect it</li>
-              <li>We check how AI assistants answer your customers' questions, and fix the gaps on your pages</li>
+              <li>Up to 25 fixes you approve</li>
+              <li>A look at how AI assistants answer your customers' questions, with selected corrections on your pages</li>
+              <li>Extra fixes 350 kr. each</li>
             </ul>
+            <p class="pp-soon">Coming: company facts checked against the CVR register, and a Search Console baseline once Google approves our connection.</p>
             <a class="btn pp-cta" href="/audit/?plan=plus#form">Ask for Plus</a>
           </div>
         </div>
@@ -421,31 +424,36 @@
         <div class="pp-step">
           <div class="pp-ix" id="keep">Step 3 · Keep it fixed</div>
           <div class="pp-card">
+            <div class="pp-tag">In pilot</div>
             <div class="pp-name">Monitoring</div>
             <div class="pp-price">495 kr.<small> /month</small></div>
+            <div class="pp-launch">Launch price 395 kr. for our first 5 clients</div>
             <p class="pp-for">After a fix pack, so nothing slips back.</p>
             <ul class="pp-feat">
-              <li>Monthly re-check of every fixed page</li>
+              <li>Monthly re-check of your fixed pages</li>
               <li>Alert when something breaks or changes</li>
-              <li>Up to 3 regression fixes a month</li>
+              <li>Up to 3 small repair fixes a month: a CiteTome fix that broke, or a new issue of a kind we already fix</li>
               <li>Monthly report</li>
               <li>No binding</li>
             </ul>
-            <a class="btn pp-cta" href="/audit/?plan=monitoring#form">Ask for Monitoring</a>
+            <p class="pp-note">Not included: rewriting content, new pages or developer work. Unused fixes do not carry over.</p>
+            <a class="btn pp-cta" href="/audit/?plan=monitoring#form">Ask about Monitoring</a>
           </div>
           <div class="pp-card">
+            <div class="pp-tag">Coming</div>
             <div class="pp-name">Growth</div>
             <div class="pp-price">2,995 kr.<small> /month</small></div>
+            <div class="pp-launch">Launch price 2,495 kr. for our first 5 clients</div>
             <p class="pp-for">For businesses that want new improvements every month.</p>
             <ul class="pp-feat">
               <li>Everything in Monitoring</li>
-              <li>Up to 10 new fixes a month, picked from your Search Console data</li>
-              <li>Draft answers for the questions AI assistants get wrong</li>
-              <li>Approved by our staff under your written consent, or by you</li>
-              <li>30-minute call each month</li>
+              <li>Up to 6 new fixes a month, picked from your Search Console data</li>
+              <li>Up to 2 draft answers a month for questions AI assistants get wrong</li>
+              <li>You approve each change. Standing consent for low-risk changes is optional</li>
+              <li>30-minute call each quarter</li>
               <li>No binding. Needs a fix pack first</li>
             </ul>
-            <p class="pp-note">Opens when Google approves our Search Console connection. Ask to join the list.</p>
+            <p class="pp-note">Opens when Google approves our Search Console connection.</p>
             <a class="btn pp-cta" href="/audit/?plan=growth#form">Join the list</a>
           </div>
         </div>
@@ -485,12 +493,15 @@
           <tbody>
             <tr><th>Price (ex. moms)</th><td>0 kr.</td><td>3,500 kr.</td><td>6,500 kr.</td><td>495 kr./month</td><td>2,995 kr./month</td></tr>
             <tr><th>Pages read</th><td>Homepage</td><td>Up to 25</td><td>Up to 150</td><td>Your fixed pages</td><td>Your site</td></tr>
-            <tr><th>Fixes</th><td class="n">-</td><td>Up to 10</td><td>Up to 25</td><td>Up to 3 a month</td><td>Up to 10 a month</td></tr>
-            <tr><th>Installed and checked live</th><td class="n">-</td><td class="y">Yes</td><td class="y">Yes</td><td class="y">Yes</td><td class="y">Yes</td></tr>
+            <tr><th>Fixes</th><td class="n">-</td><td>Up to 10</td><td>Up to 25</td><td>Up to 3 small repairs a month</td><td>Up to 6 a month</td></tr>
+            <tr><th>Extra fixes</th><td class="n">-</td><td>350 kr. each</td><td>350 kr. each</td><td class="n">-</td><td class="n">-</td></tr>
+            <tr><th>Checked live</th><td class="n">-</td><td class="y">Yes</td><td class="y">Yes</td><td class="y">Yes</td><td class="y">Yes</td></tr>
             <tr><th>Danish and English</th><td class="y">Yes</td><td>One language</td><td class="y">Both</td><td class="y">As fixed</td><td class="y">Both</td></tr>
-            <tr><th>CVR fact check</th><td class="n">-</td><td class="n">-</td><td class="y">Yes</td><td class="n">-</td><td class="y">Yes</td></tr>
-            <tr><th>Search Console</th><td class="n">-</td><td class="n">-</td><td>Baseline</td><td class="n">-</td><td>Monthly</td></tr>
-            <tr><th>AI-answer gaps</th><td class="n">-</td><td class="n">-</td><td class="y">Fixed once</td><td class="n">-</td><td class="y">Monthly drafts</td></tr>
+            <tr><th>CVR fact check</th><td class="n">-</td><td class="n">-</td><td>Coming</td><td class="n">-</td><td>Coming</td></tr>
+            <tr><th>Search Console</th><td class="n">-</td><td class="n">-</td><td>Baseline, coming</td><td class="n">-</td><td>Monthly, coming</td></tr>
+            <tr><th>AI-answer gaps</th><td class="n">-</td><td class="n">-</td><td class="y">Assessment and selected corrections</td><td class="n">-</td><td class="y">Up to 2 drafts a month</td></tr>
+            <tr><th>Call</th><td class="n">-</td><td class="n">-</td><td class="n">-</td><td class="n">-</td><td>30 min each quarter</td></tr>
+            <tr><th>Status</th><td>Live</td><td>Live</td><td>Live, parts coming</td><td>In pilot</td><td>Coming</td></tr>
             <tr><th>Binding</th><td class="n">-</td><td>One-off</td><td>One-off</td><td>None</td><td>None</td></tr>
           </tbody>
         </table>
@@ -515,7 +526,7 @@
         </details>
         <details>
           <summary>My site is not on WordPress. Can you still help?</summary>
-          <p>Yes. You get the same fixes as paste-ready files with a short how-to, and we check them live after you install them. citetome.com, a static site, is fixed this way.</p>
+          <p>Yes. Today every site gets its fixes as a ready-made bundle with a short how-to, and we check them live after they are installed. citetome.com, a static site, is fixed this way. A WordPress plugin that installs fixes itself is in pilot.</p>
         </details>
         <details>
           <summary>Do you change my site without asking?</summary>
@@ -523,7 +534,7 @@
         </details>
         <details>
           <summary>What does the launch price mean?</summary>
-          <p>Our first 5 clients pay 2,500 kr. for Basis or 4,500 kr. for Plus. After that, the normal prices apply.</p>
+          <p>Our first 5 clients pay 2,500 kr. for Basis, 4,500 kr. for Plus, 395 kr. a month for Monitoring and 2,495 kr. a month for Growth. After that, the normal prices apply.</p>
         </details>
         <details>
           <summary>What happens to my data if I leave?</summary>

@@ -83,7 +83,7 @@
     /* Specificity fix: .nav-links a wins over .btn for color, leaving the
        inverted button as dark text on dark background. Force the readable
        palette here and suppress the underline pseudo on the button. */
-    .nav-links a.btn{color:var(--bone)}
+    .nav-links a.btn{color:var(--bone);padding:10px 18px}
     .nav-links a.btn:hover{color:var(--bone)}
     .nav-links a.btn::after{display:none}
 
@@ -310,7 +310,7 @@
             <div class="fld">
               <label for="region">Primary market</label>
               <select id="region" name="region">
-                <option value="">Choose-</option>
+                <option value="">Choose</option>
                 <option value="EU">Europe (EU/EEA)</option>
                 <option value="UK">United Kingdom</option>
                 <option value="MA">Morocco</option>
@@ -327,7 +327,7 @@
 
           <div class="fld">
             <label for="notes">Anything specific you want us to look at</label>
-            <textarea id="notes" name="notes" placeholder="Pages, locales, regulatory concerns, competitors-"></textarea>
+            <textarea id="notes" name="notes" placeholder="Pages, locales, regulatory concerns, competitors"></textarea>
           </div>
 
           <input type="hidden" name="source" value="citetome.com/audit/">
@@ -625,7 +625,7 @@
           name.textContent = c.name;
           var mark = document.createElement('span');
           mark.className = 'pmark';
-          mark.textContent = c.pass ? 'OK' : 'MISS';
+          mark.textContent = c.pass ? 'OK' : 'MISSING';
           li.appendChild(name);
           li.appendChild(mark);
           ul.appendChild(li);
@@ -633,13 +633,15 @@
         previewBox.appendChild(ul);
         var note = document.createElement('div');
         note.className = 'preview-note';
-        note.textContent = state.note || 'Surface signals only. Submit the form for the full audit.';
+        note.textContent = 'Six signals from your homepage. Submit the form and we send you the 3 most important issues.';
         previewBox.appendChild(note);
       }
 
       function runPreview(){
         if(!urlInput || !previewBox) return;
         var raw = urlInput.value.trim();
+        // Visitors type "example.com". Add the scheme so the scan runs.
+        if(/^[^\s\/:@]+\.[^\s.\/:@]{2,}(\/\S*)?$/.test(raw)){ raw = 'https://' + raw; urlInput.value = raw; }
         if(raw === previewLastValue) return;
         if(!/^https?:\/\/.+\..+/.test(raw)){
           previewBox.hidden = true;
@@ -654,7 +656,7 @@
         var fetchOpts = {
           method: 'POST',
           headers: { 'Content-Type':'application/json', 'Accept':'application/json' },
-          body: JSON.stringify({ url: raw })
+          body: JSON.stringify({ url: (function(u){ try { return new URL(u).href; } catch(_){ return u; } })(raw) }) // blåbær.dk is sent as xn--...
         };
         if(controller){ fetchOpts.signal = controller.signal; }
         var timeoutId = setTimeout(function(){ if(controller){ try { controller.abort(); } catch(_){} } }, 12000);
@@ -703,6 +705,9 @@
       // Preserve ?plan= on in-page nav CTAs so users who arrived with a plan
       // selection do not lose it by clicking the top "Request audit" links.
       if(planSlug){
+        // Keep the plan when the visitor switches language.
+        var langLink = document.querySelector('.lang-switch a[href="/da/audit/"]');
+        if(langLink) langLink.setAttribute('href', '/da/audit/?plan=' + encodeURIComponent(planSlug) + '#form');
         var navCtas = document.querySelectorAll('a[href="/audit/#form"], a[href="/audit/"]');
         for(var i = 0; i < navCtas.length; i++){
           var href = navCtas[i].getAttribute('href');
@@ -796,7 +801,7 @@
         }
 
         var payload = {
-          url:       url,
+          url:       (function(u){ try { return new URL(u).href; } catch(_){ return u; } })(url),
           email:     email,
           name:      field('name')      || null,
           company:   field('company')   || null,
@@ -844,16 +849,16 @@
             if(r.status === 201){
               return r.json().then(function(data){
                 var ref = (data && data.request_id) ? ' Reference #' + data.request_id + '.' : '';
-                fb.textContent = 'Received.' + ref + ' Your audit is running now - we will review the report and email it to you.';
+                fb.textContent = 'Received.' + ref + ' A person now picks your 3 most important issues and emails them to you.';
                 trackConversion('audit_request_submitted', { plan: planSlug || 'none', request_id: data && data.request_id });
                 f.reset();
               }).catch(function(){
-                fb.textContent = 'Received. Your audit is running now - we will review the report and email it to you.';
+                fb.textContent = 'Received. A person now picks your 3 most important issues and emails them to you.';
                 trackConversion('audit_request_submitted', { plan: planSlug || 'none' });
                 f.reset();
               });
             } else if(r.status === 409){
-              fb.textContent = 'Received. Your audit is running now - we will review the report and email it to you.';
+              fb.textContent = 'Received. A person now picks your 3 most important issues and emails them to you.';
               trackConversion('audit_request_submitted', { plan: planSlug || 'none', status: 409 });
               f.reset();
             } else if(r.status === 429){

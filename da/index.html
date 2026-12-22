@@ -206,7 +206,7 @@
     /* Specificity fix: .nav-links a overrides .btn color, leaving the inverted
        nav button as dark text on a dark background. Force the readable palette
        here and suppress the underline pseudo on the button. */
-    .nav-links a.btn { color: var(--bone); }
+    .nav-links a.btn { color: var(--bone);padding:10px 18px; }
     .nav-links a.btn:hover { color: var(--bone); }
     .nav-links a.btn::after { display: none; }
 
@@ -1420,7 +1420,7 @@
       if (demo.scrollIntoView && window.innerWidth < 920) demo.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
       var ctrl = typeof AbortController === 'function' ? new AbortController() : null;
       var to = setTimeout(function () { if (ctrl) ctrl.abort(); }, 20000);
-      fetch('https://api.citetome.com/public/preview', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify({ url: raw }), signal: ctrl ? ctrl.signal : undefined })
+      fetch('https://api.citetome.com/public/preview', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify({ url: (function(u){ try { return new URL(u).href; } catch(_){ return u; } })(raw) }), signal: ctrl ? ctrl.signal : undefined })
         .then(function (r) { clearTimeout(to); if (r.status === 429) throw new Error('rate'); if (!r.ok) throw new Error('bad'); return r.json(); })
         .then(function (d) {
           if (!d || !d.reachable) { render([el('p', 'v3-rnote', 'Vi kunne ikke nå det website lige nu. Det fulde tjek på tjeksiden prøver igen.')]); return; }

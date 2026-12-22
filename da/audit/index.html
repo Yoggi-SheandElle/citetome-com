@@ -83,7 +83,7 @@
     /* Specificity fix: .nav-links a wins over .btn for color, leaving the
        inverted button as dark text on dark background. Force the readable
        palette here and suppress the underline pseudo on the button. */
-    .nav-links a.btn{color:var(--bone)}
+    .nav-links a.btn{color:var(--bone);padding:10px 18px}
     .nav-links a.btn:hover{color:var(--bone)}
     .nav-links a.btn::after{display:none}
 
@@ -311,7 +311,7 @@
             <div class="fld">
               <label for="region">Primært marked</label>
               <select id="region" name="region">
-                <option value="">Vælg-</option>
+                <option value="">Vælg</option>
                 <option value="EU">Europa (EU/EØS)</option>
                 <option value="UK">Storbritannien</option>
                 <option value="MA">Marokko</option>
@@ -328,7 +328,7 @@
 
           <div class="fld">
             <label for="notes">Noget bestemt du vil have os til at se på</label>
-            <textarea id="notes" name="notes" placeholder="Sider, sprogversioner, regulatoriske forhold, konkurrenter-"></textarea>
+            <textarea id="notes" name="notes" placeholder="Sider, sprogversioner, regulatoriske forhold, konkurrenter"></textarea>
           </div>
 
           <input type="hidden" name="source" value="citetome.com/da/audit/">
@@ -626,7 +626,7 @@
           name.textContent = ({'llms.txt present':'llms.txt findes','Page title':'Sidetitel','Canonical link':'Canonical-link','JSON-LD structured data':'Strukturerede data (JSON-LD)','hreflang declared':'Hreflang angivet','Open Graph image':'Open Graph-billede'})[c.name] || c.name;
           var mark = document.createElement('span');
           mark.className = 'pmark';
-          mark.textContent = c.pass ? 'OK' : 'MISS';
+          mark.textContent = c.pass ? 'OK' : 'MANGLER';
           li.appendChild(name);
           li.appendChild(mark);
           ul.appendChild(li);
@@ -634,13 +634,15 @@
         previewBox.appendChild(ul);
         var note = document.createElement('div');
         note.className = 'preview-note';
-        note.textContent = state.note || 'Kun overfladesignaler. Indsend formularen for det fulde audit.';
+        note.textContent = 'Seks signaler fra forsiden. Indsend formularen, så sender vi dig de 3 vigtigste problemer.';
         previewBox.appendChild(note);
       }
 
       function runPreview(){
         if(!urlInput || !previewBox) return;
         var raw = urlInput.value.trim();
+        // Visitors type "example.com". Add the scheme so the scan runs.
+        if(/^[^\s\/:@]+\.[^\s.\/:@]{2,}(\/\S*)?$/.test(raw)){ raw = 'https://' + raw; urlInput.value = raw; }
         if(raw === previewLastValue) return;
         if(!/^https?:\/\/.+\..+/.test(raw)){
           previewBox.hidden = true;
@@ -655,7 +657,7 @@
         var fetchOpts = {
           method: 'POST',
           headers: { 'Content-Type':'application/json', 'Accept':'application/json' },
-          body: JSON.stringify({ url: raw })
+          body: JSON.stringify({ url: (function(u){ try { return new URL(u).href; } catch(_){ return u; } })(raw) }) // blåbær.dk is sent as xn--...
         };
         if(controller){ fetchOpts.signal = controller.signal; }
         var timeoutId = setTimeout(function(){ if(controller){ try { controller.abort(); } catch(_){} } }, 12000);
@@ -704,6 +706,9 @@
       // Preserve ?plan= on in-page nav CTAs so users who arrived with a plan
       // selection do not lose it by clicking the top "Request audit" links.
       if(planSlug){
+        // Keep the plan when the visitor switches language.
+        var langLink = document.querySelector('.lang-switch a[href="/audit/"]');
+        if(langLink) langLink.setAttribute('href', '/audit/?plan=' + encodeURIComponent(planSlug) + '#form');
         var navCtas = document.querySelectorAll('a[href="/da/audit/#form"], a[href="/da/audit/"]');
         for(var i = 0; i < navCtas.length; i++){
           var href = navCtas[i].getAttribute('href');
@@ -797,7 +802,7 @@
         }
 
         var payload = {
-          url:       url,
+          url:       (function(u){ try { return new URL(u).href; } catch(_){ return u; } })(url),
           email:     email,
           name:      field('name')      || null,
           company:   field('company')   || null,
@@ -845,16 +850,16 @@
             if(r.status === 201){
               return r.json().then(function(data){
                 var ref = (data && data.request_id) ? ' Reference #' + data.request_id + '.' : '';
-                fb.textContent = 'Modtaget.' + ref + ' Dit audit kører nu - vi gennemgår rapporten og sender den til dig på e-mail.';
+                fb.textContent = 'Modtaget.' + ref + ' En person udvælger nu dine 3 vigtigste problemer og sender dem til dig på e-mail.';
                 trackConversion('audit_request_submitted', { plan: planSlug || 'none', request_id: data && data.request_id });
                 f.reset();
               }).catch(function(){
-                fb.textContent = 'Modtaget. Dit audit kører nu - vi gennemgår rapporten og sender den til dig på e-mail.';
+                fb.textContent = 'Modtaget. En person udvælger nu dine 3 vigtigste problemer og sender dem til dig på e-mail.';
                 trackConversion('audit_request_submitted', { plan: planSlug || 'none' });
                 f.reset();
               });
             } else if(r.status === 409){
-              fb.textContent = 'Modtaget. Dit audit kører nu - vi gennemgår rapporten og sender den til dig på e-mail.';
+              fb.textContent = 'Modtaget. En person udvælger nu dine 3 vigtigste problemer og sender dem til dig på e-mail.';
               trackConversion('audit_request_submitted', { plan: planSlug || 'none', status: 409 });
               f.reset();
             } else if(r.status === 429){

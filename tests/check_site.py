@@ -88,6 +88,36 @@ def resolves(href: str, base: str) -> bool:
     return (target / "index.html").is_file()
 
 
+def blocks_everything(robots: str) -> bool:
+    """A group for any user-agent with "Disallow: /" (or "/*", "/**" or "*")
+    shuts that crawler out of the whole site, or nearly all of it, even when
+    Allow lines open a few paths again. An Allow of the whole site undoes it
+    only when it is at least as long: the longer rule wins, so "Allow: /" with
+    "Disallow: /*" still hides the site."""
+    groups, agents, rules, seen_rule = [], [], [], False
+    for raw in robots.splitlines():
+        line = raw.split("#", 1)[0].strip()
+        if ":" not in line:
+            continue
+        key, value = (x.strip() for x in line.split(":", 1))
+        key = key.casefold()
+        if key == "user-agent":
+            if seen_rule:
+                groups.append((agents, rules))
+                agents, rules, seen_rule = [], [], False
+            agents.append(value)
+        elif key in ("allow", "disallow"):
+            seen_rule = True
+            rules.append((key, value))
+    groups.append((agents, rules))
+    whole = ("/", "/*", "/**", "*")
+
+    def longest(kind, rules):
+        return max((len(v) for k, v in rules if k == kind and v in whole), default=0)
+    return any(agents and longest("disallow", rules) > longest("allow", rules)
+               for agents, rules in groups)
+
+
 def check() -> list[str]:
     problems: list[str] = []
     pages = sorted(p for p in ROOT.rglob("*.html") if ".git" not in p.parts)
@@ -138,6 +168,8 @@ def check() -> list[str]:
     robots = (ROOT / "robots.txt").read_text("utf-8")
     if "Disallow: /dashboard/" not in robots:
         problems.append("robots.txt: must keep Disallow: /dashboard/")
+    if blocks_everything(robots):
+        problems.append("robots.txt: Disallow: / would hide the whole site from a crawler")
     if f"Sitemap: https://{HOST}/sitemap.xml" not in robots:
         problems.append("robots.txt: must name the sitemap")
     if (ROOT / "CNAME").read_text("utf-8").strip() != HOST:

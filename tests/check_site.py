@@ -89,9 +89,11 @@ def resolves(href: str, base: str) -> bool:
 
 
 def blocks_everything(robots: str) -> bool:
-    """A group for any user-agent with "Disallow: /" (or "/*" or "*") shuts
-    that crawler out of the whole site, or nearly all of it, even when Allow
-    lines open a few paths again. Only an Allow of the whole site undoes it."""
+    """A group for any user-agent with "Disallow: /" (or "/*", "/**" or "*")
+    shuts that crawler out of the whole site, or nearly all of it, even when
+    Allow lines open a few paths again. An Allow of the whole site undoes it
+    only when it is at least as long: the longer rule wins, so "Allow: /" with
+    "Disallow: /*" still hides the site."""
     groups, agents, rules, seen_rule = [], [], [], False
     for raw in robots.splitlines():
         line = raw.split("#", 1)[0].strip()
@@ -108,9 +110,11 @@ def blocks_everything(robots: str) -> bool:
             seen_rule = True
             rules.append((key, value))
     groups.append((agents, rules))
-    whole = ("/", "/*", "*")
-    return any(agents and any(k == "disallow" and v in whole for k, v in rules)
-               and not any(k == "allow" and v in whole for k, v in rules)
+    whole = ("/", "/*", "/**", "*")
+
+    def longest(kind, rules):
+        return max((len(v) for k, v in rules if k == kind and v in whole), default=0)
+    return any(agents and longest("disallow", rules) > longest("allow", rules)
                for agents, rules in groups)
 
 

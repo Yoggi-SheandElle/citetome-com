@@ -20,3 +20,17 @@ Product API: <https://api.citetome.com> (Fly.io `lhr`).
 ## Brand
 
 DK-cream / charcoal editorial-tech. Light theme only. No em dashes.
+
+## Site checks
+
+`python tests/check_site.py` (Python 3.12, standard library only) runs on every pull request through `.github/workflows/site-checks.yml`. It fails on a page that does not parse, a missing title, description or canonical link, markup that does not parse, a link, sitemap entry or llms.txt link to a file that is not in the repository, a robots.txt that lets crawlers into the dashboard, or a changed CNAME.
+
+## Changes made by CiteTome
+
+CiteTome changes only public pages, `llms.txt`, `robots.txt` and `sitemap.xml`, and in them only the lines a fix approved on the dashboard. It never touches `CNAME`, `dashboard/`, `tests/`, scripts or workflows. Each change arrives as a pull request from a `citetome/fix-<id>-v<version>` branch.
+
+To undo one, with or without the engine running:
+
+1. Not merged yet: close the pull request and delete its branch. Nothing went live.
+2. Merged: open the pull request on GitHub, press **Revert**, and merge the revert pull request once the site checks pass. GitHub Pages republishes the old files within minutes.
+3. From a terminal: `git pull`, then `git revert --no-edit <commit>` with the commit named in the pull request, then push it on a branch and open a pull request.

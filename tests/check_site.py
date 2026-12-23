@@ -88,6 +88,30 @@ def resolves(href: str, base: str) -> bool:
     return (target / "index.html").is_file()
 
 
+def blocks_everything(robots: str) -> bool:
+    """A group for any user-agent with "Disallow: /" (or "/*") and no Allow
+    that opens a path again shuts that crawler out of the whole site."""
+    groups, agents, rules, seen_rule = [], [], [], False
+    for raw in robots.splitlines():
+        line = raw.split("#", 1)[0].strip()
+        if ":" not in line:
+            continue
+        key, value = (x.strip() for x in line.split(":", 1))
+        key = key.casefold()
+        if key == "user-agent":
+            if seen_rule:
+                groups.append((agents, rules))
+                agents, rules, seen_rule = [], [], False
+            agents.append(value)
+        elif key in ("allow", "disallow"):
+            seen_rule = True
+            rules.append((key, value))
+    groups.append((agents, rules))
+    return any(agents and any(k == "disallow" and v in ("/", "/*") for k, v in rules)
+               and not any(k == "allow" and v not in ("", "/") for k, v in rules)
+               for agents, rules in groups)
+
+
 def check() -> list[str]:
     problems: list[str] = []
     pages = sorted(p for p in ROOT.rglob("*.html") if ".git" not in p.parts)
@@ -138,6 +162,8 @@ def check() -> list[str]:
     robots = (ROOT / "robots.txt").read_text("utf-8")
     if "Disallow: /dashboard/" not in robots:
         problems.append("robots.txt: must keep Disallow: /dashboard/")
+    if blocks_everything(robots):
+        problems.append("robots.txt: Disallow: / would hide the whole site from a crawler")
     if f"Sitemap: https://{HOST}/sitemap.xml" not in robots:
         problems.append("robots.txt: must name the sitemap")
     if (ROOT / "CNAME").read_text("utf-8").strip() != HOST:

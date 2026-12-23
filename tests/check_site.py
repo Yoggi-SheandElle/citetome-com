@@ -89,8 +89,9 @@ def resolves(href: str, base: str) -> bool:
 
 
 def blocks_everything(robots: str) -> bool:
-    """A group for any user-agent with "Disallow: /" (or "/*") and no Allow
-    that opens a path again shuts that crawler out of the whole site."""
+    """A group for any user-agent with "Disallow: /" (or "/*" or "*") shuts
+    that crawler out of the whole site, or nearly all of it, even when Allow
+    lines open a few paths again. Only an Allow of the whole site undoes it."""
     groups, agents, rules, seen_rule = [], [], [], False
     for raw in robots.splitlines():
         line = raw.split("#", 1)[0].strip()
@@ -107,8 +108,9 @@ def blocks_everything(robots: str) -> bool:
             seen_rule = True
             rules.append((key, value))
     groups.append((agents, rules))
-    return any(agents and any(k == "disallow" and v in ("/", "/*") for k, v in rules)
-               and not any(k == "allow" and v not in ("", "/") for k, v in rules)
+    whole = ("/", "/*", "*")
+    return any(agents and any(k == "disallow" and v in whole for k, v in rules)
+               and not any(k == "allow" and v in whole for k, v in rules)
                for agents, rules in groups)
 
 

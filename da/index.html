@@ -1401,28 +1401,30 @@
     var form = document.getElementById('v3-scan');
     var input = document.getElementById('v3-url');
     var result = document.getElementById('v3-result');
-    // Quick scan: four basics on the homepage. The API's status field names pages we cannot read;
+    // Quick scan: up to four basics on the homepage. status is "scanned" (rows shown) or names a page we cannot read;
     // without it (older API) we fall back to reachable/checks and drop the retired llms.txt and hreflang rows.
     var SCAN_TEXT = {
       blocked: function () { return 'Websitet afviste vores tjek, så der er ikke noget at vise her. Et menneske kan stadig kigge på det.'; },
       blank: function () { return 'Din forside kom tom tilbage, så der var intet at tjekke. Den bliver måske bygget af scripts, der indlæses senere, eller den er ikke udgivet endnu.'; },
       robot_check: function () { return 'Din forside viste et robottjek i stedet for siden, så vi kunne ikke læse den. Et menneske kan stadig kigge på det.'; },
-      for_sale: function () { return 'Adressen viser en side, hvor domænet er til salg, ikke et virksomhedswebsite.'; },
-      other_domain: function (d) { var to = d.final_domain || ''; return to ? 'Adressen sender videre til ' + to + '. Tjek ' + to + ' i stedet.' : 'Adressen sender videre til et andet domæne. Tjek den adresse, du lander på, i stedet.'; },
+      parked: function () { return 'Adressen viser en side, hvor domænet er til salg, ikke et virksomhedswebsite.'; },
+      other_domain: function (d) { var to = d.landed || ''; return to ? 'Adressen sender videre til ' + to + '. Tjek ' + to + ' i stedet.' : 'Adressen sender videre til et andet domæne. Tjek den adresse, du lander på, i stedet.'; },
       unreachable: function () { return 'Vi kunne ikke nå det website lige nu. Tjek adressen, eller prøv igen om et minut.'; }
     };
     var SCAN_CTA = { blocked: 1, robot_check: 1, blank: 1 };
+    var SCAN_ALL = ['Page title', 'Canonical link', 'JSON-LD structured data', 'Open Graph image'];
     var SCAN_LABEL = {'Page title':'Sidetitel','Canonical link':'Canonical-link','JSON-LD structured data':'Strukturerede data','Open Graph image':'Delingsbillede'};
     var SCAN_DROP = { 'llms.txt present': 1, 'hreflang declared': 1 };
     function scanRead(d) {
       var st = d && d.status;
-      if (st && st !== 'ok') return { text: (SCAN_TEXT[st] || SCAN_TEXT.unreachable)(d), cta: !!SCAN_CTA[st] };
+      if (st && st !== 'scanned') return { text: (SCAN_TEXT[st] || SCAN_TEXT.unreachable)(d), cta: !!SCAN_CTA[st] };
       if (!d || d.reachable === false) return { text: SCAN_TEXT.unreachable(d || {}), cta: false };
       var checks = (d.checks || []).filter(function (c) { return !SCAN_DROP[c.name]; });
-      if (!checks.length) return { text: SCAN_TEXT.blank(d), cta: true };
+      if (!checks.length && !st) return { text: SCAN_TEXT.blank(d), cta: true };
       var passed = checks.filter(function (c) { return c.pass; }).length;
+      var allIn = SCAN_ALL.every(function (n) { return checks.some(function (c) { return c.name === n && c.pass; }); });
       return { domain: d.domain, checks: checks, passed: passed, total: checks.length,
-        note: passed === checks.length ? 'Det grundlæggende er på plads på din forside. Vi har ikke kigget på resten af dit website.' : 'Kun din forside. Vi har ikke kigget på resten af dit website.' };
+        note: allIn ? 'Det grundlæggende er på plads på din forside. Vi har ikke kigget på resten af dit website.' : 'Vi har tjekket nogle få grundting på din forside. Vi har ikke kigget på resten af dit website.' };
     }
     function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
     function render(nodes) {
@@ -1449,7 +1451,7 @@
           var s = scanRead(d);
           var go = el('a', 'btn', 'Få op til tre problemer fra et menneske →'); go.href = '/da/audit/?url=' + encodeURIComponent(raw) + '#form';
           if (s.text) { render(s.cta ? [el('p', 'v3-rnote', s.text), go] : [el('p', 'v3-rnote', s.text)]); return; }
-          var head = el('div', 'v3-rhead'); head.appendChild(el('span', null, s.domain)); head.appendChild(el('span', null, s.passed + ' af ' + s.total + ' på plads'));
+          var head = el('div', 'v3-rhead'); head.appendChild(el('span', null, s.domain)); head.appendChild(el('span', null, s.checks.length ? s.passed + ' fundet' : ''));
           var list = el('div');
           s.checks.forEach(function (c) { var row = el('div', 'v3-vrow'); row.appendChild(el('span', null, SCAN_LABEL[c.name] || c.name)); row.appendChild(el('span', c.pass ? 'v3-ok' : 'v3-miss', c.pass ? 'ok' : 'ikke fundet')); list.appendChild(row); });
           var note = el('p', 'v3-rnote', s.note + ' Giv os din e-mail på næste side, så læser et menneske dit website og sender dig op til tre problemer.');

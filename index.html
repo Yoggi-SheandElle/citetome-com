@@ -1400,28 +1400,30 @@
     var form = document.getElementById('v3-scan');
     var input = document.getElementById('v3-url');
     var result = document.getElementById('v3-result');
-    // Quick scan: four basics on the homepage. The API's status field names pages we cannot read;
+    // Quick scan: up to four basics on the homepage. status is "scanned" (rows shown) or names a page we cannot read;
     // without it (older API) we fall back to reachable/checks and drop the retired llms.txt and hreflang rows.
     var SCAN_TEXT = {
       blocked: function () { return 'The site turned our scan away, so there is nothing to show here. A person can still look at it.'; },
       blank: function () { return 'Your homepage came back blank, so there was nothing to check. It may be built by scripts that load later, or not be published yet.'; },
       robot_check: function () { return 'Your homepage showed a robot check instead of the page, so we could not read it. A person can still look at it.'; },
-      for_sale: function () { return 'That address shows a domain-for-sale page, not a business website.'; },
-      other_domain: function (d) { var to = d.final_domain || ''; return to ? 'That address forwards to ' + to + '. Scan ' + to + ' instead.' : 'That address forwards to another domain. Scan the address it lands on instead.'; },
+      parked: function () { return 'That address shows a domain-for-sale page, not a business website.'; },
+      other_domain: function (d) { var to = d.landed || ''; return to ? 'That address forwards to ' + to + '. Scan ' + to + ' instead.' : 'That address forwards to another domain. Scan the address it lands on instead.'; },
       unreachable: function () { return 'We could not reach that site just now. Check the address, or try again in a minute.'; }
     };
     var SCAN_CTA = { blocked: 1, robot_check: 1, blank: 1 };
+    var SCAN_ALL = ['Page title', 'Canonical link', 'JSON-LD structured data', 'Open Graph image'];
     var SCAN_LABEL = {'Page title':'Page title','Canonical link':'Canonical link','JSON-LD structured data':'Structured data','Open Graph image':'Sharing image'};
     var SCAN_DROP = { 'llms.txt present': 1, 'hreflang declared': 1 };
     function scanRead(d) {
       var st = d && d.status;
-      if (st && st !== 'ok') return { text: (SCAN_TEXT[st] || SCAN_TEXT.unreachable)(d), cta: !!SCAN_CTA[st] };
+      if (st && st !== 'scanned') return { text: (SCAN_TEXT[st] || SCAN_TEXT.unreachable)(d), cta: !!SCAN_CTA[st] };
       if (!d || d.reachable === false) return { text: SCAN_TEXT.unreachable(d || {}), cta: false };
       var checks = (d.checks || []).filter(function (c) { return !SCAN_DROP[c.name]; });
-      if (!checks.length) return { text: SCAN_TEXT.blank(d), cta: true };
+      if (!checks.length && !st) return { text: SCAN_TEXT.blank(d), cta: true };
       var passed = checks.filter(function (c) { return c.pass; }).length;
+      var allIn = SCAN_ALL.every(function (n) { return checks.some(function (c) { return c.name === n && c.pass; }); });
       return { domain: d.domain, checks: checks, passed: passed, total: checks.length,
-        note: passed === checks.length ? 'These basics are in place on your homepage. We have not looked at the rest of your site.' : 'Your homepage only. We have not looked at the rest of your site.' };
+        note: allIn ? 'These basics are in place on your homepage. We have not looked at the rest of your site.' : 'We checked a few basics on your homepage. We have not looked at the rest of your site.' };
     }
     function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
     function render(nodes) {
@@ -1448,7 +1450,7 @@
           var s = scanRead(d);
           var go = el('a', 'btn', 'Ask a person for up to three issues →'); go.href = '/audit/?url=' + encodeURIComponent(raw) + '#form';
           if (s.text) { render(s.cta ? [el('p', 'v3-rnote', s.text), go] : [el('p', 'v3-rnote', s.text)]); return; }
-          var head = el('div', 'v3-rhead'); head.appendChild(el('span', null, s.domain)); head.appendChild(el('span', null, s.passed + ' of ' + s.total + ' in place'));
+          var head = el('div', 'v3-rhead'); head.appendChild(el('span', null, s.domain)); head.appendChild(el('span', null, s.checks.length ? s.passed + ' found' : ''));
           var list = el('div');
           s.checks.forEach(function (c) { var row = el('div', 'v3-vrow'); row.appendChild(el('span', null, SCAN_LABEL[c.name] || c.name)); row.appendChild(el('span', c.pass ? 'v3-ok' : 'v3-miss', c.pass ? 'ok' : 'not found')); list.appendChild(row); });
           var note = el('p', 'v3-rnote', s.note + ' Leave your email on the next page and a person reads your site and sends you up to three issues.');

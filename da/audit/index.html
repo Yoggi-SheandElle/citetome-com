@@ -699,6 +699,7 @@
             clearTimeout(timeoutId);
             if(r.status === 200){
               return r.json().then(function(data){
+                if(previewInflight !== controller) return; // an older address: never show its result
                 var s = scanRead(data);
                 if(s.text){
                   previewRender({ cls: 'preview-info', text: s.text });

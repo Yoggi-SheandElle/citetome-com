@@ -1400,7 +1400,7 @@
     var form = document.getElementById('v3-scan');
     var input = document.getElementById('v3-url');
     var result = document.getElementById('v3-result');
-    // Quick scan: up to four basics on the homepage. status is "scanned" (rows shown) or names a page we cannot read;
+    // Quick scan: up to four basics on the homepage. status is "scanned" (rows shown) or names why we show none; an unknown status gets the unclear text;
     // without it (older API) we fall back to reachable/checks and drop the retired llms.txt and hreflang rows.
     var SCAN_TEXT = {
       blocked: function () { return 'The site turned our scan away, so there is nothing to show here. A person can still look at it.'; },
@@ -1408,15 +1408,21 @@
       robot_check: function () { return 'Your homepage showed a robot check instead of the page, so we could not read it. A person can still look at it.'; },
       parked: function () { return 'That address shows a domain-for-sale page, not a business website.'; },
       other_domain: function (d) { var to = d.landed || ''; return to ? 'That address forwards to ' + to + '. Scan ' + to + ' instead.' : 'That address forwards to another domain. Scan the address it lands on instead.'; },
-      unreachable: function () { return 'We could not reach that site just now. Check the address, or try again in a minute.'; }
+      unreachable: function () { return 'We could not reach that site just now. Check the address, or try again in a minute.'; },
+      too_large: function () { return 'Your homepage is too large for us to read whole, so we show no results rather than guess.'; },
+      too_slow: function () { return 'Your homepage took too long to answer, so we show no results rather than guess.'; },
+      not_html: function () { return 'This address does not return a web page, so there is nothing to check.'; },
+      unclear: function () { return 'We could not read your homepage clearly, so we show no results rather than guess.'; },
+      busy: function () { return 'Too many quick scans are running right now. Please try again in a minute.'; }
     };
-    var SCAN_CTA = { blocked: 1, robot_check: 1, blank: 1 };
+    var SCAN_CTA = { blocked: 1, robot_check: 1, blank: 1, too_large: 1, too_slow: 1, unclear: 1 };
     var SCAN_ALL = ['Page title', 'Canonical link', 'JSON-LD structured data', 'Open Graph image'];
     var SCAN_LABEL = {'Page title':'Page title','Canonical link':'Canonical link','JSON-LD structured data':'Structured data','Open Graph image':'Sharing image'};
     var SCAN_DROP = { 'llms.txt present': 1, 'hreflang declared': 1 };
     function scanRead(d) {
       var st = d && d.status;
-      if (st && st !== 'scanned') return { text: (SCAN_TEXT[st] || SCAN_TEXT.unreachable)(d), cta: !!SCAN_CTA[st] };
+      var known = st && Object.prototype.hasOwnProperty.call(SCAN_TEXT, st);
+      if (st && st !== 'scanned') return { text: (known ? SCAN_TEXT[st] : SCAN_TEXT.unclear)(d), cta: known ? !!SCAN_CTA[st] : true };
       if (!d || d.reachable === false) return { text: SCAN_TEXT.unreachable(d || {}), cta: false };
       var checks = (d.checks || []).filter(function (c) { return !SCAN_DROP[c.name]; });
       if (!checks.length && !st) return { text: SCAN_TEXT.blank(d), cta: true };
@@ -1458,7 +1464,7 @@
         })
         .catch(function (err) {
           clearTimeout(to);
-          render([el('p', 'v3-rnote', err && err.message === 'rate' ? 'Too many scans in a row. Try again in a minute.' : 'The scan is waking up. Try again in a few seconds, or use the audit page.')]);
+          render([el('p', 'v3-rnote', err && err.message === 'rate' ? 'Please wait a moment and try again. Your first scan may still be running.' : 'The scan is waking up. Try again in a few seconds, or use the audit page.')]);
         });
     });
     // problem switch

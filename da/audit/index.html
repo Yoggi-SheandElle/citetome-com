@@ -599,7 +599,7 @@
       var previewLastValue = '';
       var previewInflight = null;
 
-      // Quick scan: up to four basics on the homepage. status is "scanned" (rows shown) or names a page we cannot read;
+      // Quick scan: up to four basics on the homepage. status is "scanned" (rows shown) or names why we show none; an unknown status gets the unclear text;
       // without it (older API) we fall back to reachable/checks and drop the retired llms.txt and hreflang rows.
       var SCAN_TEXT = {
         blocked: function () { return 'Websitet afviste vores tjek, så der er ikke noget at vise her. Et menneske kan stadig kigge på det: giv os din e-mail nedenfor.'; },
@@ -607,15 +607,21 @@
         robot_check: function () { return 'Din forside viste et robottjek i stedet for siden, så vi kunne ikke læse den. Et menneske kan stadig kigge på det: giv os din e-mail nedenfor.'; },
         parked: function () { return 'Adressen viser en side, hvor domænet er til salg, ikke et virksomhedswebsite.'; },
         other_domain: function (d) { var to = d.landed || ''; return to ? 'Adressen sender videre til ' + to + '. Tjek ' + to + ' i stedet.' : 'Adressen sender videre til et andet domæne. Tjek den adresse, du lander på, i stedet.'; },
-        unreachable: function () { return 'Vi kunne ikke nå det website lige nu. Tjek adressen, eller prøv igen om et minut.'; }
+        unreachable: function () { return 'Vi kunne ikke nå det website lige nu. Tjek adressen, eller prøv igen om et minut.'; },
+        too_large: function () { return 'Din forside er for stor til, at vi kan læse den hel, så vi viser ingen resultater i stedet for at gætte.'; },
+        too_slow: function () { return 'Din forside var for lang tid om at svare, så vi viser ingen resultater i stedet for at gætte.'; },
+        not_html: function () { return 'Adressen giver ikke en webside, så der er intet at tjekke.'; },
+        unclear: function () { return 'Vi kunne ikke læse din forside tydeligt, så vi viser ingen resultater i stedet for at gætte.'; },
+        busy: function () { return 'Der kører for mange hurtige tjek lige nu. Prøv igen om et minut.'; }
       };
-      var SCAN_CTA = { blocked: 1, robot_check: 1, blank: 1 };
+      var SCAN_CTA = { blocked: 1, robot_check: 1, blank: 1, too_large: 1, too_slow: 1, unclear: 1 };
       var SCAN_ALL = ['Page title', 'Canonical link', 'JSON-LD structured data', 'Open Graph image'];
       var SCAN_LABEL = {'Page title':'Sidetitel','Canonical link':'Canonical-link','JSON-LD structured data':'Strukturerede data','Open Graph image':'Delingsbillede'};
       var SCAN_DROP = { 'llms.txt present': 1, 'hreflang declared': 1 };
       function scanRead(d) {
         var st = d && d.status;
-        if (st && st !== 'scanned') return { text: (SCAN_TEXT[st] || SCAN_TEXT.unreachable)(d), cta: !!SCAN_CTA[st] };
+        var known = st && Object.prototype.hasOwnProperty.call(SCAN_TEXT, st);
+        if (st && st !== 'scanned') return { text: (known ? SCAN_TEXT[st] : SCAN_TEXT.unclear)(d), cta: known ? !!SCAN_CTA[st] : true };
         if (!d || d.reachable === false) return { text: SCAN_TEXT.unreachable(d || {}), cta: false };
         var checks = (d.checks || []).filter(function (c) { return !SCAN_DROP[c.name]; });
         if (!checks.length && !st) return { text: SCAN_TEXT.blank(d), cta: true };
@@ -701,7 +707,7 @@
                 previewRender(s);
               });
             } else if(r.status === 429){
-              previewRender({ cls: 'preview-error', text: 'For mange tjek i træk. Prøv igen om et minut. Formularen nedenfor virker stadig.' });
+              previewRender({ cls: 'preview-error', text: 'Vent et øjeblik, og prøv igen. Dit første tjek kører måske stadig. Formularen nedenfor virker stadig.' });
             } else if(r.status === 422){
               previewRender({ cls: 'preview-error', text: 'Den URL kunne ikke parses. Tjek den, og prøv igen.' });
             } else {

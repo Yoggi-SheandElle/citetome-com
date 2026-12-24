@@ -1474,7 +1474,7 @@
           clearTimeout(to);
           if (seq !== scanSeq) return; scanCtrl = null;
           var why = err && err.message;
-          render([el('p', 'v3-rnote', why === 'running' ? 'Your first scan is still running. Please wait a moment.' : why === 'rate' ? 'Too many scans in a row. Please try again in a minute.' : why === 'url' ? 'That address did not look right. Try yourbusiness.dk.' : 'The scan is waking up. Try again in a few seconds, or use the audit page.')]);
+          render([el('p', 'v3-rnote', why === 'running' ? 'Your first scan is still running. Please wait a moment.' : why === 'rate' ? 'Too many scans in a row. Please try again in a minute.' : why === 'url' ? 'That address did not look right. Try yourbusiness.dk.' : 'The scan did not answer. Please try again in a minute.')]);
         });
     });
     // problem switch

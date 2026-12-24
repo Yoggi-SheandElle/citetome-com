@@ -333,7 +333,7 @@
 
           <input type="hidden" name="source" value="citetome.com/audit/">
 
-          <button class="btn" type="submit">Send me the 3 issues &rarr;</button>
+          <button class="btn" type="submit">Send me up to three issues &rarr;</button>
           <div class="audit-feedback" id="audit-feedback" aria-live="polite"></div>
           <div class="audit-meta">By submitting you agree to a one-time audit communication. We never sell your data or use it for marketing; it is processed only by us and the sub-processors listed in our <a href="/legal/">privacy policy</a>. Prefer email? <a href="mailto:hello@citetome.com">hello@citetome.com</a>.</div>
 
@@ -414,7 +414,7 @@
       <div class="timeline">
         <div class="tstep"><div class="day">Step 1</div><h4>Request received</h4><p>Your request lands in our inbox. We reply from <a href="mailto:hello@citetome.com">hello@citetome.com</a>.</p></div>
         <div class="tstep"><div class="day">Step 2</div><h4>Checks</h4><p>We run the same checks the fix packs use: structured data, titles and canonicals, languages, AI crawler access and business facts. Citations are not measured.</p></div>
-        <div class="tstep"><div class="day">Step 3</div><h4>Your 3 issues</h4><p>A person picks the 3 issues that matter most and sends them with the evidence behind each one.</p></div>
+        <div class="tstep"><div class="day">Step 3</div><h4>Up to three issues</h4><p>A person picks up to three issues that matter most and sends them with the evidence behind each one.</p></div>
         <div class="tstep"><div class="day">Step 4</div><h4>Fix, if you want</h4><p>If you want them fixed, we agree a fix pack in writing. Nothing is installed until you approve each fix.</p></div>
       </div>
     </div>
@@ -429,7 +429,7 @@
       <div class="faq">
         <details open>
           <summary>Is the check really free?</summary>
-          <p>Yes. The scan and the 3 issues cost nothing and commit you to nothing. There is no card and no subscription.</p>
+          <p>Yes. The scan and the issues we send cost nothing and commit you to nothing. There is no card and no subscription.</p>
         </details>
         <details>
           <summary>How long until I hear back?</summary>
@@ -715,17 +715,16 @@
             } else if(r.status === 422){
               previewRender({ cls: 'preview-error', text: 'That address did not look right. Please check it and try again.' });
             } else {
-              previewBox.hidden = true;
+              previewLastValue = ''; // let the same address be tried again
+              previewRender({ cls: 'preview-error', text: 'The scan did not answer. Please try again in a minute. The form below still works.' });
             }
           })
           .catch(function(err){
             clearTimeout(timeoutId);
             if(previewInflight !== controller) return; // replaced by a newer scan or cancelled by an edit
-            if(err && err.name === 'AbortError'){
-              previewBox.hidden = true;
-              return;
-            }
-            previewBox.hidden = true;
+            // Still the current scan, so this is the 12 s limit or a network failure, not an edit.
+            previewLastValue = ''; // let the same address be tried again
+            previewRender({ cls: 'preview-error', text: 'The scan did not answer. Please try again in a minute. The form below still works.' });
           });
       }
 
@@ -868,7 +867,7 @@
             fetchOpts.signal = controller.signal;
             timeoutId = setTimeout(function(){ try { controller.abort(); } catch(_){} }, FETCH_TIMEOUT_MS);
           }
-          var wakeId = setTimeout(function(){ fb.textContent = 'Our server is waking up. This can take up to a minute, please keep this page open.'; }, WAKE_NOTICE_MS);
+          var wakeId = setTimeout(function(){ fb.textContent = 'This is taking longer than usual. Please keep this page open.'; }, WAKE_NOTICE_MS);
           function done(){ if(timeoutId) clearTimeout(timeoutId); clearTimeout(wakeId); }
           return fetch(ENDPOINT, fetchOpts).then(function(r){ done(); return r; }, function(err){
             done();

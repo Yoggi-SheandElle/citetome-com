@@ -64,7 +64,7 @@
         "applicationCategory": "BusinessApplication",
         "operatingSystem": "Web",
         "provider": { "@id": "https://citetome.com/#org" },
-        "offers": [{"@type": "Offer", "name": "Gratis tjek", "price": "0", "priceCurrency": "DKK", "description": "Tjek af fire grundting på forsiden og op til tre problemer fra et menneske.", "url": "https://citetome.com/da/pricing/", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "0", "priceCurrency": "DKK", "valueAddedTaxIncluded": false}, "availability": "https://schema.org/InStock"}, {"@type": "Offer", "name": "Fix-pakke Basis", "price": "3500", "priceCurrency": "DKK", "description": "Op til 25 sider, op til 10 godkendte rettelser installeret og tjekket live.", "url": "https://citetome.com/da/pricing/", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "3500", "priceCurrency": "DKK", "valueAddedTaxIncluded": false}, "availability": "https://schema.org/InStock"}, {"@type": "Offer", "name": "Fix-pakke Plus", "price": "6500", "priceCurrency": "DKK", "description": "Op til 150 sider på dansk og engelsk, op til 25 godkendte rettelser tjekket live.", "url": "https://citetome.com/da/pricing/", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "6500", "priceCurrency": "DKK", "valueAddedTaxIncluded": false}, "availability": "https://schema.org/InStock"}, {"@type": "Offer", "name": "Overvågning", "price": "495", "priceCurrency": "DKK", "description": "Månedligt gentjek og op til 3 små rettelser om måneden. Ingen binding. I pilot.", "url": "https://citetome.com/da/pricing/", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "495", "priceCurrency": "DKK", "valueAddedTaxIncluded": false, "unitCode": "MON"}, "availability": "https://schema.org/LimitedAvailability"}, {"@type": "Offer", "name": "Vækst", "price": "2995", "priceCurrency": "DKK", "description": "Op til 6 nye rettelser om måneden ud fra Search Console-data. Ingen binding. På vej.", "url": "https://citetome.com/da/pricing/", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "2995", "priceCurrency": "DKK", "valueAddedTaxIncluded": false, "unitCode": "MON"}, "availability": "https://schema.org/PreOrder"}]
+        "offers": [{"@type": "Offer", "name": "Gratis tjek", "price": "0", "priceCurrency": "DKK", "description": "Tjek af fire grundting på forsiden, og et menneske skriver til dig om op til tre ting, der bør rettes.", "url": "https://citetome.com/da/pricing/", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "0", "priceCurrency": "DKK", "valueAddedTaxIncluded": false}, "availability": "https://schema.org/InStock"}, {"@type": "Offer", "name": "Fix-pakke Basis", "price": "3500", "priceCurrency": "DKK", "description": "Op til 25 sider, op til 10 godkendte rettelser installeret og tjekket live.", "url": "https://citetome.com/da/pricing/", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "3500", "priceCurrency": "DKK", "valueAddedTaxIncluded": false}, "availability": "https://schema.org/InStock"}, {"@type": "Offer", "name": "Fix-pakke Plus", "price": "6500", "priceCurrency": "DKK", "description": "Op til 150 sider på dansk og engelsk, op til 25 godkendte rettelser tjekket live.", "url": "https://citetome.com/da/pricing/", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "6500", "priceCurrency": "DKK", "valueAddedTaxIncluded": false}, "availability": "https://schema.org/InStock"}, {"@type": "Offer", "name": "Overvågning", "price": "495", "priceCurrency": "DKK", "description": "Månedligt gentjek og op til 3 små rettelser om måneden. Ingen binding. I pilot.", "url": "https://citetome.com/da/pricing/", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "495", "priceCurrency": "DKK", "valueAddedTaxIncluded": false, "unitCode": "MON"}, "availability": "https://schema.org/LimitedAvailability"}, {"@type": "Offer", "name": "Vækst", "price": "2995", "priceCurrency": "DKK", "description": "Op til 6 nye rettelser om måneden ud fra Search Console-data. Ingen binding. På vej.", "url": "https://citetome.com/da/pricing/", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "2995", "priceCurrency": "DKK", "valueAddedTaxIncluded": false, "unitCode": "MON"}, "availability": "https://schema.org/PreOrder"}]
       }
     ]
   }
@@ -1077,7 +1077,7 @@
           <span class="v3-pix">Trin 1</span>
           <span class="v3-pname">Gratis tjek</span>
           <span class="v3-pprice">0 kr.</span>
-          <span class="v3-pdesc">Tjek af forsiden og op til tre problemer fra et menneske.</span>
+          <span class="v3-pdesc">Tjek af forsiden, og et menneske skriver til dig om op til tre ting, der bør rettes.</span>
         </a>
         <a class="v3-pstep v3-pmain" href="/da/pricing/#fix">
           <span class="v3-pix">Trin 2</span>
@@ -1405,15 +1405,15 @@
     // without it (older API) we fall back to reachable/checks and drop the retired llms.txt and hreflang rows.
     var SCAN_TEXT = {
       blocked: function () { return 'Websitet afviste vores tjek, så der er ikke noget at vise her. Et menneske kan stadig kigge på det.'; },
-      blank: function () { return 'Din forside kom tom tilbage, så der var intet at tjekke. Den bliver måske bygget af scripts, der indlæses senere, eller den er ikke udgivet endnu.'; },
+      blank: function () { return 'Din forside var tom, da vi hentede den, så der var intet at tjekke. Den bliver måske bygget af scripts, der indlæses senere, eller den er ikke udgivet endnu.'; },
       robot_check: function () { return 'Din forside viste et robottjek i stedet for siden, så vi kunne ikke læse den. Et menneske kan stadig kigge på det.'; },
       parked: function () { return 'Adressen viser en side, hvor domænet er til salg, ikke et virksomhedswebsite.'; },
       other_domain: function (d) { var to = d.landed || ''; return to ? 'Adressen sender videre til ' + to + '. Tjek ' + to + ' i stedet.' : 'Adressen sender videre til et andet domæne. Tjek den adresse, du lander på, i stedet.'; },
-      unreachable: function () { return 'Vi kunne ikke nå det website lige nu. Tjek adressen, eller prøv igen om et minut.'; },
+      unreachable: function () { return 'Vi kunne ikke få kontakt til websitet lige nu. Tjek adressen, eller prøv igen om et minut.'; },
       too_large: function () { return 'Din forside er for stor til, at vi kan læse den hel, så vi viser ingen resultater i stedet for at gætte.'; },
       too_slow: function () { return 'Din forside var for lang tid om at svare, så vi viser ingen resultater i stedet for at gætte.'; },
-      not_html: function () { return 'Adressen giver ikke en webside, så der er intet at tjekke.'; },
-      unclear: function () { return 'Vi kunne ikke læse din forside tydeligt, så vi viser ingen resultater i stedet for at gætte.'; },
+      not_html: function () { return 'Der er ingen webside på adressen, så der er intet at tjekke.'; },
+      unclear: function () { return 'Vi kunne ikke læse din forside ordentligt, så vi viser ingen resultater i stedet for at gætte.'; },
       busy: function () { return 'Der kører for mange hurtige tjek lige nu. Prøv igen om et minut.'; }
     };
     var SCAN_CTA = { blocked: 1, robot_check: 1, blank: 1, too_large: 1, too_slow: 1, unclear: 1 };
@@ -1463,19 +1463,19 @@
         .then(function (d) {
           if (seq !== scanSeq) return; scanCtrl = null;
           var s = scanRead(d);
-          var go = el('a', 'btn', 'Få op til tre problemer fra et menneske →'); go.href = '/da/audit/?url=' + encodeURIComponent(raw) + '#form';
+          var go = el('a', 'btn', 'Få et menneske til at kigge på dit website →'); go.href = '/da/audit/?url=' + encodeURIComponent(raw) + '#form';
           if (s.text) { render(s.cta ? [el('p', 'v3-rnote', s.text), go] : [el('p', 'v3-rnote', s.text)]); return; }
           var head = el('div', 'v3-rhead'); head.appendChild(el('span', null, s.domain)); head.appendChild(el('span', null, s.checks.length ? s.passed + ' fundet' : ''));
           var list = el('div');
           s.checks.forEach(function (c) { var row = el('div', 'v3-vrow'); row.appendChild(el('span', null, SCAN_LABEL[c.name] || c.name)); row.appendChild(el('span', c.pass ? 'v3-ok' : 'v3-miss', c.pass ? 'ok' : 'ikke fundet')); list.appendChild(row); });
-          var note = el('p', 'v3-rnote', s.note + ' Giv os din e-mail på næste side, så læser et menneske dit website og sender dig op til tre problemer.');
+          var note = el('p', 'v3-rnote', s.note + ' Giv os din e-mail på næste side, så læser et menneske dit website og skriver til dig om op til tre ting, der bør rettes.');
           render([head, list, note, go]);
         })
         .catch(function (err) {
           clearTimeout(to);
           if (seq !== scanSeq) return; scanCtrl = null;
           var why = err && err.message;
-          render([el('p', 'v3-rnote', why === 'running' ? 'Dit første tjek kører stadig. Vent et øjeblik.' : why === 'rate' ? 'For mange tjek i træk. Prøv igen om et minut.' : why === 'url' ? 'Adressen ser ikke rigtig ud. Prøv dinvirksomhed.dk.' : 'Tjekket starter op. Prøv igen om få sekunder, eller brug tjeksiden.')]);
+          render([el('p', 'v3-rnote', why === 'running' ? 'Dit første tjek kører stadig. Vent et øjeblik.' : why === 'rate' ? 'For mange tjek i træk. Prøv igen om et minut.' : why === 'url' ? 'Adressen ser ikke rigtig ud. Prøv dinvirksomhed.dk.' : 'Tjekket svarede ikke. Prøv igen om et minut.')]);
         });
     });
     // problem switch

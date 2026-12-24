@@ -4,9 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Gratis tjek: hvad Google og AI overser på dit website - Citetome</title>
-  <meta name="description" content="Gratis tjek af din forside på få sekunder og de 3 vigtigste problemer på e-mail. Fix-pakker fra 3.500 kr., når du vil have dem rettet.">
+  <meta name="description" content="Gratis tjek af din forside på få sekunder og op til tre problemer på e-mail fra et menneske. Fix-pakker fra 3.500 kr., når du vil have dem rettet.">
   <meta property="og:title" content="Citetome gratis tjek">
-  <meta property="og:description" content="Seks signaler på din forside på få sekunder og de 3 vigtigste problemer på e-mail. Ingen placeringsgarantier.">
+  <meta property="og:description" content="Fire grundting på din forside på få sekunder og op til tre problemer på e-mail fra et menneske. Ingen placeringsgarantier.">
   <meta property="og:image" content="https://citetome.com/img/og-card-da.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="675">
@@ -17,7 +17,7 @@
   <meta property="og:locale" content="da_DK">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Citetome gratis tjek">
-  <meta name="twitter:description" content="Seks signaler på din forside på få sekunder og de 3 vigtigste problemer på e-mail.">
+  <meta name="twitter:description" content="Fire grundting på din forside på få sekunder og op til tre problemer på e-mail fra et menneske.">
   <meta name="theme-color" content="#FAF6EE">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta name="author" content="Yossra Benzad">
@@ -202,6 +202,7 @@
     .preview-box li.miss .pmark{color:#E6A07E}
     .preview-box .preview-note{margin-top:10px;color:var(--stone);font-family:var(--sans);font-size:11.5px;line-height:1.5}
     .preview-box.preview-loading{color:var(--stone)}
+    .preview-box.preview-info{font-family:var(--sans);font-size:13px;line-height:1.55}
     .preview-box.preview-error{color:#E6A07E;font-family:var(--sans);font-size:13px}
 
     .float-cta{position:fixed;right:18px;bottom:18px;z-index:90;background:var(--ink);color:var(--bone);border:1px solid var(--ink);border-radius:999px;padding:12px 22px;font-size:14px;font-weight:600;text-decoration:none;box-shadow:0 14px 36px -16px rgba(15,14,12,.55);opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .25s var(--ease),transform .25s var(--ease),background .2s var(--ease)}
@@ -270,7 +271,7 @@
     <div class="container">
       <span class="eyebrow">Gratis tjek · Ingen e-mail nødvendig til scanningen</span>
       <h1>Se hvad Google og AI <em>overser på dit website.</em></h1>
-      <p class="sub">Skriv din adresse, så tjekker scanningen seks signaler på din forside på få sekunder. Giv os din e-mail, så sender et menneske dig de 3 vigtigste problemer på dansk eller engelsk. Vil du have dem rettet, starter en fix-pakke ved 3.500 kr. ekskl. moms. Trafik, placeringer og citeringer bliver aldrig garanteret.</p>
+      <p class="sub">Skriv din adresse, så tjekker scanningen fire grundting på din forside på få sekunder. Giv os din e-mail, så læser et menneske dit website og sender dig op til tre problemer på dansk eller engelsk. Vil du have dem rettet, starter en fix-pakke ved 3.500 kr. ekskl. moms. Trafik, placeringer og citeringer bliver aldrig garanteret.</p>
     </div>
   </header>
 
@@ -288,7 +289,7 @@
           <div class="fld">
             <label for="url">Website-URL <span style="color:var(--oxblood)">*</span></label>
             <input id="url" name="url" type="url" placeholder="https://dit-domæne.dk" required pattern="https?://.+">
-            <span style="display:block;margin-top:6px;font-family:var(--sans);font-size:12px;line-height:1.5;color:var(--stone);">Skriv den, så kører den gratis scanning med det samme. Seks signaler, ingen e-mail.</span>
+            <span style="display:block;margin-top:6px;font-family:var(--sans);font-size:12px;line-height:1.5;color:var(--stone);">Skriv den, så kører den gratis scanning med det samme. Fire grundting på din forside, ingen e-mail.</span>
             <div id="preview-box" class="preview-box" hidden aria-live="polite"></div>
           </div>
 
@@ -343,7 +344,7 @@
         <div class="summary">
           <span class="eyebrow">02 · Det får du</span>
           <h2>Det får du med det gratis tjek.</h2>
-          <p>Scanningen er automatisk. De 3 problemer bliver valgt og skrevet af et menneske ud fra tjek, der holder det, vi så på dine sider, adskilt fra gætværk. En fix-pakke går derefter alle sider igennem og retter det, vi finder.</p>
+          <p>Scanningen er automatisk. Op til tre problemer bliver valgt og skrevet af et menneske ud fra tjek, der holder det, vi så på dine sider, adskilt fra gætværk. En fix-pakke går derefter alle sider igennem og retter det, vi finder.</p>
           <ul class="checklist">
             <li>
               <span class="ck">✓</span>
@@ -359,7 +360,7 @@
             </li>
             <li>
               <span class="ck">✓</span>
-              <span><strong>De 3 vigtigste problemer</strong><small>Skrevet af et menneske på dansk eller engelsk, med belæg for hvert problem.</small></span>
+              <span><strong>Op til tre problemer</strong><small>Skrevet af et menneske på dansk eller engelsk, med belæg for hvert problem.</small></span>
             </li>
             <li>
               <span class="ck">✓</span>
@@ -598,6 +599,29 @@
       var previewLastValue = '';
       var previewInflight = null;
 
+      // Quick scan: four basics on the homepage. The API's status field names pages we cannot read;
+      // without it (older API) we fall back to reachable/checks and drop the retired llms.txt and hreflang rows.
+      var SCAN_TEXT = {
+        blocked: function () { return 'Websitet afviste vores tjek, så der er ikke noget at vise her. Et menneske kan stadig kigge på det: giv os din e-mail nedenfor.'; },
+        blank: function () { return 'Din forside kom tom tilbage, så der var intet at tjekke. Den bliver måske bygget af scripts, der indlæses senere, eller den er ikke udgivet endnu.'; },
+        robot_check: function () { return 'Din forside viste et robottjek i stedet for siden, så vi kunne ikke læse den. Et menneske kan stadig kigge på det: giv os din e-mail nedenfor.'; },
+        for_sale: function () { return 'Adressen viser en side, hvor domænet er til salg, ikke et virksomhedswebsite.'; },
+        other_domain: function (d) { var to = d.final_domain || ''; return to ? 'Adressen sender videre til ' + to + '. Tjek ' + to + ' i stedet.' : 'Adressen sender videre til et andet domæne. Tjek den adresse, du lander på, i stedet.'; },
+        unreachable: function () { return 'Vi kunne ikke nå det website lige nu. Tjek adressen, eller prøv igen om et minut.'; }
+      };
+      var SCAN_CTA = { blocked: 1, robot_check: 1, blank: 1 };
+      var SCAN_LABEL = {'Page title':'Sidetitel','Canonical link':'Canonical-link','JSON-LD structured data':'Strukturerede data','Open Graph image':'Delingsbillede'};
+      var SCAN_DROP = { 'llms.txt present': 1, 'hreflang declared': 1 };
+      function scanRead(d) {
+        var st = d && d.status;
+        if (st && st !== 'ok') return { text: (SCAN_TEXT[st] || SCAN_TEXT.unreachable)(d), cta: !!SCAN_CTA[st] };
+        if (!d || d.reachable === false) return { text: SCAN_TEXT.unreachable(d || {}), cta: false };
+        var checks = (d.checks || []).filter(function (c) { return !SCAN_DROP[c.name]; });
+        if (!checks.length) return { text: SCAN_TEXT.blank(d), cta: true };
+        var passed = checks.filter(function (c) { return c.pass; }).length;
+        return { domain: d.domain, checks: checks, passed: passed, total: checks.length,
+          note: passed === checks.length ? 'Det grundlæggende er på plads på din forside. Vi har ikke kigget på resten af dit website.' : 'Kun din forside. Vi har ikke kigget på resten af dit website.' };
+      }
       function previewRender(state){
         if(!previewBox) return;
         previewBox.hidden = false;
@@ -614,7 +638,7 @@
         dom.textContent = state.domain;
         var score = document.createElement('span');
         score.className = 'preview-score';
-        score.textContent = state.passed + ' / ' + state.total + ' bestået';
+        score.textContent = state.passed + ' af ' + state.total + ' på plads';
         head.appendChild(dom);
         head.appendChild(score);
         previewBox.appendChild(head);
@@ -623,10 +647,10 @@
           var li = document.createElement('li');
           li.className = c.pass ? 'pass' : 'miss';
           var name = document.createElement('span');
-          name.textContent = ({'llms.txt present':'llms.txt findes','Page title':'Sidetitel','Canonical link':'Canonical-link','JSON-LD structured data':'Strukturerede data (JSON-LD)','hreflang declared':'Hreflang angivet','Open Graph image':'Open Graph-billede'})[c.name] || c.name;
+          name.textContent = SCAN_LABEL[c.name] || c.name;
           var mark = document.createElement('span');
           mark.className = 'pmark';
-          mark.textContent = c.pass ? 'OK' : 'MANGLER';
+          mark.textContent = c.pass ? 'OK' : 'IKKE FUNDET';
           li.appendChild(name);
           li.appendChild(mark);
           ul.appendChild(li);
@@ -634,7 +658,7 @@
         previewBox.appendChild(ul);
         var note = document.createElement('div');
         note.className = 'preview-note';
-        note.textContent = 'Seks signaler fra forsiden. Indsend formularen, så sender vi dig de 3 vigtigste problemer.';
+        note.textContent = state.note + ' Indsend formularen, så læser et menneske dit website og sender dig op til tre problemer.';
         previewBox.appendChild(note);
       }
 
@@ -650,7 +674,7 @@
           return;
         }
         previewLastValue = raw;
-        previewRender({ cls: 'preview-loading', text: 'Kører overflade-preview...' });
+        previewRender({ cls: 'preview-loading', text: 'Tjekker din forside...' });
         if(previewInflight){ try { previewInflight.abort(); } catch(_){} }
         var controller = (typeof AbortController === 'function') ? new AbortController() : null;
         previewInflight = controller;
@@ -667,20 +691,15 @@
             clearTimeout(timeoutId);
             if(r.status === 200){
               return r.json().then(function(data){
-                if(!data.reachable){
-                  previewRender({ cls: 'preview-error', text: 'Kunne ikke nå ' + data.domain + ' fra vores edge. Indsend alligevel, så prøver vi igen.' });
+                var s = scanRead(data);
+                if(s.text){
+                  previewRender({ cls: 'preview-info', text: s.text });
                   return;
                 }
-                previewRender({
-                  domain: data.domain,
-                  passed: data.passed,
-                  total: data.total,
-                  checks: data.checks,
-                  note: data.note,
-                });
+                previewRender(s);
               });
             } else if(r.status === 429){
-              previewRender({ cls: 'preview-error', text: 'Lidt for hurtigt - preview er rate-limited. Det fulde audit virker stadig fint.' });
+              previewRender({ cls: 'preview-error', text: 'For mange tjek i træk. Prøv igen om et minut. Formularen nedenfor virker stadig.' });
             } else if(r.status === 422){
               previewRender({ cls: 'preview-error', text: 'Den URL kunne ikke parses. Tjek den, og prøv igen.' });
             } else {
@@ -850,16 +869,16 @@
             if(r.status === 201){
               return r.json().then(function(data){
                 var ref = (data && data.request_id) ? ' Reference #' + data.request_id + '.' : '';
-                fb.textContent = 'Modtaget.' + ref + ' En person udvælger nu dine 3 vigtigste problemer og sender dem til dig på e-mail.';
+                fb.textContent = 'Modtaget.' + ref + ' Et menneske læser nu dit website og sender dig op til tre problemer på e-mail.';
                 trackConversion('audit_request_submitted', { plan: planSlug || 'none', request_id: data && data.request_id });
                 f.reset();
               }).catch(function(){
-                fb.textContent = 'Modtaget. En person udvælger nu dine 3 vigtigste problemer og sender dem til dig på e-mail.';
+                fb.textContent = 'Modtaget. Et menneske læser nu dit website og sender dig op til tre problemer på e-mail.';
                 trackConversion('audit_request_submitted', { plan: planSlug || 'none' });
                 f.reset();
               });
             } else if(r.status === 409){
-              fb.textContent = 'Modtaget. En person udvælger nu dine 3 vigtigste problemer og sender dem til dig på e-mail.';
+              fb.textContent = 'Modtaget. Et menneske læser nu dit website og sender dig op til tre problemer på e-mail.';
               trackConversion('audit_request_submitted', { plan: planSlug || 'none', status: 409 });
               f.reset();
             } else if(r.status === 429){

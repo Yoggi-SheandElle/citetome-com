@@ -4,9 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Free check: what Google and AI miss on your site - Citetome</title>
-  <meta name="description" content="Free check of your homepage in seconds, plus the 3 most important issues by email. Fix packs from 3,500 kr. when you want them fixed.">
+  <meta name="description" content="Free check of your homepage in seconds, plus up to three issues by email from a person. Fix packs from 3,500 kr. when you want them fixed.">
   <meta property="og:title" content="Citetome free check">
-  <meta property="og:description" content="Six signals on your homepage in seconds, plus the 3 most important issues by email. No ranking guarantees.">
+  <meta property="og:description" content="Four basics on your homepage in seconds, plus up to three issues by email from a person. No ranking guarantees.">
   <meta property="og:image" content="https://citetome.com/img/og-card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="675">
@@ -17,7 +17,7 @@
   <meta property="og:locale" content="en_GB">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Citetome free check">
-  <meta name="twitter:description" content="Six signals on your homepage in seconds, plus the 3 most important issues by email. No ranking guarantees.">
+  <meta name="twitter:description" content="Four basics on your homepage in seconds, plus up to three issues by email from a person. No ranking guarantees.">
   <meta name="theme-color" content="#FAF6EE">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta name="author" content="Yossra Benzad">
@@ -202,6 +202,7 @@
     .preview-box li.miss .pmark{color:#E6A07E}
     .preview-box .preview-note{margin-top:10px;color:var(--stone);font-family:var(--sans);font-size:11.5px;line-height:1.5}
     .preview-box.preview-loading{color:var(--stone)}
+    .preview-box.preview-info{font-family:var(--sans);font-size:13px;line-height:1.55}
     .preview-box.preview-error{color:#E6A07E;font-family:var(--sans);font-size:13px}
 
     .float-cta{position:fixed;right:18px;bottom:18px;z-index:90;background:var(--ink);color:var(--bone);border:1px solid var(--ink);border-radius:999px;padding:12px 22px;font-size:14px;font-weight:600;text-decoration:none;box-shadow:0 14px 36px -16px rgba(15,14,12,.55);opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .25s var(--ease),transform .25s var(--ease),background .2s var(--ease)}
@@ -269,7 +270,7 @@
     <div class="container">
       <span class="eyebrow">Free check · No email needed for the scan</span>
       <h1>See what Google and AI <em>miss on your site.</em></h1>
-      <p class="sub">Type your address and the scan checks six signals on your homepage in seconds. Leave your email and a person sends you the 3 most important issues, in Danish or English. When you want them fixed, a fix pack starts at 3,500 kr. Traffic, ranking and citation outcomes are never guaranteed.</p>
+      <p class="sub">Type your address and the scan checks four basics on your homepage in seconds. Leave your email and a person reads your site and sends you up to three issues, in Danish or English. When you want them fixed, a fix pack starts at 3,500 kr. Traffic, ranking and citation outcomes are never guaranteed.</p>
     </div>
   </header>
 
@@ -287,7 +288,7 @@
           <div class="fld">
             <label for="url">Website URL <span style="color:var(--oxblood)">*</span></label>
             <input id="url" name="url" type="url" placeholder="https://your-domain.com" required pattern="https?://.+">
-            <span style="display:block;margin-top:6px;font-family:var(--sans);font-size:12px;line-height:1.5;color:var(--stone);">Type it and the free scan runs on the spot. Six signals, no email needed.</span>
+            <span style="display:block;margin-top:6px;font-family:var(--sans);font-size:12px;line-height:1.5;color:var(--stone);">Type it and the free scan runs on the spot. Four basics on your homepage, no email needed.</span>
             <div id="preview-box" class="preview-box" hidden aria-live="polite"></div>
           </div>
 
@@ -342,7 +343,7 @@
         <div class="summary">
           <span class="eyebrow">02 · What you get</span>
           <h2>What the free check gives you.</h2>
-          <p>The scan is automatic. The 3 issues are picked and written by a person, from checks that keep what we saw on your pages separate from guesses. A fix pack then goes through every page and fixes what we find.</p>
+          <p>The scan is automatic. Up to three issues are picked and written by a person, from checks that keep what we saw on your pages separate from guesses. A fix pack then goes through every page and fixes what we find.</p>
           <ul class="checklist">
             <li>
               <span class="ck">✓</span>
@@ -358,7 +359,7 @@
             </li>
             <li>
               <span class="ck">✓</span>
-              <span><strong>The 3 most important issues</strong><small>Written up by a person, in Danish or English, with the evidence for each.</small></span>
+              <span><strong>Up to three issues</strong><small>Written up by a person, in Danish or English, with the evidence for each.</small></span>
             </li>
             <li>
               <span class="ck">✓</span>
@@ -597,6 +598,29 @@
       var previewLastValue = '';
       var previewInflight = null;
 
+      // Quick scan: four basics on the homepage. The API's status field names pages we cannot read;
+      // without it (older API) we fall back to reachable/checks and drop the retired llms.txt and hreflang rows.
+      var SCAN_TEXT = {
+        blocked: function () { return 'The site turned our scan away, so there is nothing to show here. A person can still look at it: leave your email below.'; },
+        blank: function () { return 'Your homepage came back blank, so there was nothing to check. It may be built by scripts that load later, or not be published yet.'; },
+        robot_check: function () { return 'Your homepage showed a robot check instead of the page, so we could not read it. A person can still look at it: leave your email below.'; },
+        for_sale: function () { return 'That address shows a domain-for-sale page, not a business website.'; },
+        other_domain: function (d) { var to = d.final_domain || ''; return to ? 'That address forwards to ' + to + '. Scan ' + to + ' instead.' : 'That address forwards to another domain. Scan the address it lands on instead.'; },
+        unreachable: function () { return 'We could not reach that site just now. Check the address, or try again in a minute.'; }
+      };
+      var SCAN_CTA = { blocked: 1, robot_check: 1, blank: 1 };
+      var SCAN_LABEL = {'Page title':'Page title','Canonical link':'Canonical link','JSON-LD structured data':'Structured data','Open Graph image':'Sharing image'};
+      var SCAN_DROP = { 'llms.txt present': 1, 'hreflang declared': 1 };
+      function scanRead(d) {
+        var st = d && d.status;
+        if (st && st !== 'ok') return { text: (SCAN_TEXT[st] || SCAN_TEXT.unreachable)(d), cta: !!SCAN_CTA[st] };
+        if (!d || d.reachable === false) return { text: SCAN_TEXT.unreachable(d || {}), cta: false };
+        var checks = (d.checks || []).filter(function (c) { return !SCAN_DROP[c.name]; });
+        if (!checks.length) return { text: SCAN_TEXT.blank(d), cta: true };
+        var passed = checks.filter(function (c) { return c.pass; }).length;
+        return { domain: d.domain, checks: checks, passed: passed, total: checks.length,
+          note: passed === checks.length ? 'These basics are in place on your homepage. We have not looked at the rest of your site.' : 'Your homepage only. We have not looked at the rest of your site.' };
+      }
       function previewRender(state){
         if(!previewBox) return;
         previewBox.hidden = false;
@@ -613,7 +637,7 @@
         dom.textContent = state.domain;
         var score = document.createElement('span');
         score.className = 'preview-score';
-        score.textContent = state.passed + ' / ' + state.total + ' passed';
+        score.textContent = state.passed + ' of ' + state.total + ' in place';
         head.appendChild(dom);
         head.appendChild(score);
         previewBox.appendChild(head);
@@ -622,10 +646,10 @@
           var li = document.createElement('li');
           li.className = c.pass ? 'pass' : 'miss';
           var name = document.createElement('span');
-          name.textContent = c.name;
+          name.textContent = SCAN_LABEL[c.name] || c.name;
           var mark = document.createElement('span');
           mark.className = 'pmark';
-          mark.textContent = c.pass ? 'OK' : 'MISSING';
+          mark.textContent = c.pass ? 'OK' : 'NOT FOUND';
           li.appendChild(name);
           li.appendChild(mark);
           ul.appendChild(li);
@@ -633,7 +657,7 @@
         previewBox.appendChild(ul);
         var note = document.createElement('div');
         note.className = 'preview-note';
-        note.textContent = 'Six signals from your homepage. Submit the form and we send you the 3 most important issues.';
+        note.textContent = state.note + ' Submit the form and a person reads your site and sends you up to three issues.';
         previewBox.appendChild(note);
       }
 
@@ -649,7 +673,7 @@
           return;
         }
         previewLastValue = raw;
-        previewRender({ cls: 'preview-loading', text: 'Running surface preview...' });
+        previewRender({ cls: 'preview-loading', text: 'Checking your homepage...' });
         if(previewInflight){ try { previewInflight.abort(); } catch(_){} }
         var controller = (typeof AbortController === 'function') ? new AbortController() : null;
         previewInflight = controller;
@@ -666,20 +690,15 @@
             clearTimeout(timeoutId);
             if(r.status === 200){
               return r.json().then(function(data){
-                if(!data.reachable){
-                  previewRender({ cls: 'preview-error', text: 'Could not reach ' + data.domain + ' from our edge. Submit anyway and we will retry.' });
+                var s = scanRead(data);
+                if(s.text){
+                  previewRender({ cls: 'preview-info', text: s.text });
                   return;
                 }
-                previewRender({
-                  domain: data.domain,
-                  passed: data.passed,
-                  total: data.total,
-                  checks: data.checks,
-                  note: data.note,
-                });
+                previewRender(s);
               });
             } else if(r.status === 429){
-              previewRender({ cls: 'preview-error', text: 'Slow down a touch - preview rate-limited. The full audit still works fine.' });
+              previewRender({ cls: 'preview-error', text: 'Too many scans in a row. Try again in a minute. The form below still works.' });
             } else if(r.status === 422){
               previewRender({ cls: 'preview-error', text: 'That URL did not parse. Please check it and try again.' });
             } else {
@@ -849,16 +868,16 @@
             if(r.status === 201){
               return r.json().then(function(data){
                 var ref = (data && data.request_id) ? ' Reference #' + data.request_id + '.' : '';
-                fb.textContent = 'Received.' + ref + ' A person now picks your 3 most important issues and emails them to you.';
+                fb.textContent = 'Received.' + ref + ' A person now reads your site and emails you up to three issues.';
                 trackConversion('audit_request_submitted', { plan: planSlug || 'none', request_id: data && data.request_id });
                 f.reset();
               }).catch(function(){
-                fb.textContent = 'Received. A person now picks your 3 most important issues and emails them to you.';
+                fb.textContent = 'Received. A person now reads your site and emails you up to three issues.';
                 trackConversion('audit_request_submitted', { plan: planSlug || 'none' });
                 f.reset();
               });
             } else if(r.status === 409){
-              fb.textContent = 'Received. A person now picks your 3 most important issues and emails them to you.';
+              fb.textContent = 'Received. A person now reads your site and emails you up to three issues.';
               trackConversion('audit_request_submitted', { plan: planSlug || 'none', status: 409 });
               f.reset();
             } else if(r.status === 429){

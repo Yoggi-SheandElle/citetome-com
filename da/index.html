@@ -1441,6 +1441,12 @@
       result.hidden = false; result.textContent = '';
       nodes.forEach(function (n) { result.appendChild(n); });
     }
+    // The API answers 429 for two reasons; its detail tells them apart. 422 means the address was not accepted.
+    function scanError(r) { return r.json().catch(function () { return {}; }).then(function (j) { var e = new Error(r.status === 422 ? 'url' : /one quick scan/i.test((j && j.detail) || '') ? 'running' : 'rate'); throw e; }); }
+    var scanCtrl = null, scanSeq = 0;
+    function stopScan() { scanSeq++; if (scanCtrl) { try { scanCtrl.abort(); } catch (_) {} scanCtrl = null; return true; } return false; }
+    // A changed address cancels the running scan, so the engine frees this visitor's place.
+    if (input) input.addEventListener('input', function () { if (stopScan()) render([el('p', 'v3-rnote', 'Tjekket blev stoppet, fordi adressen blev ændret.')]); });
     if (form) form.addEventListener('submit', function (e) {
       e.preventDefault();
       var raw = (input.value || '').trim();
@@ -1449,11 +1455,13 @@
       if (!/^https?:\/\/[^\s/]+\.[^\s]+/.test(raw)) { render([el('p', 'v3-rnote', 'Adressen ser ikke rigtig ud. Prøv dinvirksomhed.dk.')]); return; }
       render([el('p', 'v3-rnote', 'Læser ' + raw.replace(/^https?:\/\//, '') + ' ...')]);
       if (demo.scrollIntoView && window.innerWidth < 920) demo.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
-      var ctrl = typeof AbortController === 'function' ? new AbortController() : null;
-      var to = setTimeout(function () { if (ctrl) ctrl.abort(); }, 20000);
+      stopScan(); var seq = scanSeq;
+      var ctrl = typeof AbortController === 'function' ? new AbortController() : null; scanCtrl = ctrl;
+      var to = setTimeout(function () { if (ctrl) ctrl.abort(); }, 12000);
       fetch('https://api.citetome.com/public/preview', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify({ url: (function(u){ try { return new URL(u).href; } catch(_){ return u; } })(raw) }), signal: ctrl ? ctrl.signal : undefined })
-        .then(function (r) { clearTimeout(to); if (r.status === 429) throw new Error('rate'); if (!r.ok) throw new Error('bad'); return r.json(); })
+        .then(function (r) { clearTimeout(to); if (r.status === 429 || r.status === 422) return scanError(r); if (!r.ok) throw new Error('bad'); return r.json(); })
         .then(function (d) {
+          if (seq !== scanSeq) return; scanCtrl = null;
           var s = scanRead(d);
           var go = el('a', 'btn', 'Få op til tre problemer fra et menneske →'); go.href = '/da/audit/?url=' + encodeURIComponent(raw) + '#form';
           if (s.text) { render(s.cta ? [el('p', 'v3-rnote', s.text), go] : [el('p', 'v3-rnote', s.text)]); return; }
@@ -1465,7 +1473,9 @@
         })
         .catch(function (err) {
           clearTimeout(to);
-          render([el('p', 'v3-rnote', err && err.message === 'rate' ? 'Vent et øjeblik, og prøv igen. Dit første tjek kører måske stadig.' : 'Tjekket starter op. Prøv igen om få sekunder, eller brug tjeksiden.')]);
+          if (seq !== scanSeq) return; scanCtrl = null;
+          var why = err && err.message;
+          render([el('p', 'v3-rnote', why === 'running' ? 'Dit første tjek kører stadig. Vent et øjeblik.' : why === 'rate' ? 'For mange tjek i træk. Prøv igen om et minut.' : why === 'url' ? 'Adressen ser ikke rigtig ud. Prøv dinvirksomhed.dk.' : 'Tjekket starter op. Prøv igen om få sekunder, eller brug tjeksiden.')]);
         });
     });
     // problem switch

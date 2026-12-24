@@ -706,15 +706,20 @@
                 previewRender(s);
               });
             } else if(r.status === 429){
-              previewRender({ cls: 'preview-error', text: 'Please wait a moment and try again. Your first scan may still be running. The form below still works.' });
+              // Two reasons, told apart by the detail: a scan already running, or too many in a minute.
+              return r.json().catch(function(){ return {}; }).then(function(j){
+                var running = /one quick scan/i.test((j && j.detail) || '');
+                previewRender({ cls: 'preview-error', text: (running ? 'Your first scan is still running. Please wait a moment.' : 'Too many scans in a row. Please try again in a minute. The form below still works.') });
+              });
             } else if(r.status === 422){
-              previewRender({ cls: 'preview-error', text: 'That URL did not parse. Please check it and try again.' });
+              previewRender({ cls: 'preview-error', text: 'That address did not look right. Please check it and try again.' });
             } else {
               previewBox.hidden = true;
             }
           })
           .catch(function(err){
             clearTimeout(timeoutId);
+            if(previewInflight !== controller) return; // replaced by a newer scan or cancelled by an edit
             if(err && err.name === 'AbortError'){
               previewBox.hidden = true;
               return;
@@ -727,6 +732,10 @@
         urlInput.addEventListener('blur', runPreview);
         if (urlInput.value) { runPreview(); }
         urlInput.addEventListener('change', runPreview);
+        // A changed address cancels the running scan, so the engine frees this visitor's place.
+        urlInput.addEventListener('input', function(){
+          if(previewInflight){ try { previewInflight.abort(); } catch(_){} previewInflight = null; previewLastValue = ''; previewBox.hidden = true; }
+        });
       }
 
       // Preserve ?plan= on in-page nav CTAs so users who arrived with a plan
